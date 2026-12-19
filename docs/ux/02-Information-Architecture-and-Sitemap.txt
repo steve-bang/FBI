@@ -1,0 +1,3137 @@
+BUSINESS FINANCIAL OS
+
+Information Architecture & Sitemap Specification
+
+Version: 1.0
+Document Type: Product Information Architecture & Navigation Specification
+Product: Business Financial OS
+Design Direction: Stripe-inspired Modern Enterprise SaaS
+Primary Platform: Desktop Web
+Secondary Platform: Mobile Web
+Status: Proposed Baseline
+Scope: Universal Business Financial Management
+
+⸻
+
+1. DOCUMENT OVERVIEW
+
+1.1. Purpose
+
+Tài liệu này xác định cấu trúc thông tin (Information Architecture), hệ thống điều hướng (Navigation System), phân cấp trang (Page Hierarchy) và tổ chức module của Business Financial OS.
+
+Mục tiêu là tạo ra một cấu trúc sản phẩm thống nhất để làm cơ sở cho:
+
+* UX Design.
+* UI Design.
+* Sitemap.
+* Wireframe.
+* User Journey.
+* User Flow.
+* Screen Inventory.
+* Design System.
+* Frontend Architecture.
+* Role-based Navigation.
+* Future Product Expansion.
+
+Tài liệu này phải giúp Product Owner, Business Analyst, Designer và Developer hiểu rõ:
+
+1. Sản phẩm có những module nào?
+2. Mỗi module giải quyết nghiệp vụ gì?
+3. Mỗi module có những trang nào?
+4. Các trang được tổ chức theo cấp độ nào?
+5. Người dùng di chuyển giữa các chức năng như thế nào?
+6. Những chức năng nào được truy cập từ Global Navigation?
+7. Những chức năng nào chỉ xuất hiện trong ngữ cảnh của một nghiệp vụ?
+8. Cách tổ chức menu theo Business, Store/Branch và User Permission như thế nào?
+
+1.2. Product Context
+
+Business Financial OS là nền tảng quản trị tài chính dành cho nhiều loại hình kinh doanh.
+
+Sản phẩm bao gồm các nhóm chức năng chính:
+
+* Financial Overview.
+* Revenue Management.
+* Expense Management.
+* Payment Management.
+* Financial Accounts.
+* Receivables.
+* Payables.
+* Inventory & COGS.
+* Budgets & Forecasting.
+* Financial Reporting & Analytics.
+* Tax & Fees.
+* Assets & Liabilities.
+* Organization Management.
+* Configuration Management.
+
+Sản phẩm hướng đến Management Accounting và Tax Tracking, không định vị là phần mềm lập báo cáo kế toán pháp định hoặc khai thuế điện tử đầy đủ.
+
+1.3. Design Reference
+
+Primary reference: Stripe Dashboard.
+
+Secondary reference: Linear.
+
+Các nguyên tắc áp dụng:
+
+* Compact and structured sidebar.
+* Clear module grouping.
+* Consistent page hierarchy.
+* Context-aware navigation.
+* Minimal navigation depth.
+* Search-oriented discovery.
+* Reusable page patterns.
+* Professional data management.
+* Consistent detail pages.
+
+Không sao chép nguyên trạng cấu trúc hoặc nhận diện thương hiệu của các sản phẩm tham khảo.
+
+⸻
+
+2. INFORMATION ARCHITECTURE PRINCIPLES
+
+IA-P01 — Business-oriented Navigation
+
+Menu được tổ chức theo nghiệp vụ quản trị tài chính, không theo cấu trúc database hoặc technical architecture.
+
+Ví dụ:
+
+Người dùng nhìn thấy Receivables, không nhìn thấy Receivable Entity Management.
+
+IA-P02 — Clear Module Boundaries
+
+Mỗi module cần có trách nhiệm rõ ràng.
+
+Ví dụ:
+
+* Revenue quản lý doanh thu.
+* Payments quản lý các dòng tiền thanh toán.
+* Receivables quản lý khoản phải thu.
+* Financial Accounts quản lý tài khoản tài chính.
+
+Các module có quan hệ với nhau nhưng không được trùng lặp trách nhiệm.
+
+IA-P03 — Shallow Navigation
+
+Ưu tiên cấu trúc:
+
+Module → Page → Detail
+
+Hạn chế nhiều cấp menu lồng nhau.
+
+Không yêu cầu người dùng phải mở nhiều submenu mới tìm được một chức năng phổ biến.
+
+IA-P04 — Context-aware Navigation
+
+Các thao tác phụ thuộc nghiệp vụ nên được đặt trong ngữ cảnh phù hợp.
+
+Ví dụ:
+
+* Record Collection xuất hiện trong Receivables.
+* Record Payment xuất hiện trong Payables.
+* Reverse Transaction xuất hiện trong Transaction Detail.
+* Reconcile Account xuất hiện trong Financial Account Detail.
+
+Không đưa tất cả hành động vào một menu tổng hợp khổng lồ.
+
+IA-P05 — Role-aware Navigation
+
+Navigation phải phản ánh quyền truy cập của người dùng.
+
+* Chỉ hiển thị module người dùng có quyền truy cập.
+* Không hiển thị action không được phép thực hiện.
+* Không xem việc ẩn menu là cơ chế bảo mật.
+* Backend vẫn phải kiểm tra quyền truy cập cho từng API và nghiệp vụ.
+
+IA-P06 — Scalable Architecture
+
+Cấu trúc phải hỗ trợ:
+
+* Nhiều Business.
+* Nhiều Store/Branch.
+* Nhiều ngành nghề.
+* Nhiều người dùng.
+* Nhiều vai trò.
+* Nhiều đơn vị tiền tệ.
+* Nhiều dimension quản trị.
+* Các module mới trong tương lai.
+
+IA-P07 — Consistent Page Patterns
+
+Các trang cùng loại phải sử dụng chung một cấu trúc.
+
+Ví dụ:
+
+Các trang Revenue, Expenses và Payments có thể dùng chung List Page Pattern, Filter Pattern và Detail Page Pattern.
+
+IA-P08 — Configuration-driven Experience
+
+Không hardcode menu, danh mục, dimension hoặc nghiệp vụ theo một ngành nghề duy nhất.
+
+Các cấu hình có thể ảnh hưởng đến cách hiển thị module và dữ liệu, nhưng không được tự ý làm thay đổi cấu trúc điều hướng cốt lõi.
+
+⸻
+
+3. GLOBAL INFORMATION ARCHITECTURE
+
+3.1. Top-level Module Structure
+
+Business Financial OS được chia thành 10 nhóm navigation chính.
+
+ID	Navigation Group	Responsibility
+IA-001	Overview	Tổng quan tình hình tài chính
+IA-002	Revenue	Quản lý doanh thu
+IA-003	Expenses	Quản lý chi phí
+IA-004	Finance	Tài khoản, thanh toán và công nợ
+IA-005	Inventory	Hàng tồn kho và giá vốn
+IA-006	Planning	Ngân sách và dự báo
+IA-007	Reports & Analytics	Phân tích và báo cáo
+IA-008	Organization	Quản lý tổ chức và người dùng
+IA-009	Approvals	Quản lý nghiệp vụ chờ phê duyệt
+IA-010	Settings	Cấu hình hệ thống và chính sách
+
+3.2. Recommended Sidebar
+
+Cấu trúc sidebar đề xuất:
+
+BUSINESS FINANCIAL OS
+[Business Selector]
+OVERVIEW
+  Dashboard
+  Financial Health
+BUSINESS OPERATIONS
+  Revenue
+  Expenses
+  Inventory
+FINANCE
+  Financial Accounts
+  Payments
+  Receivables
+  Payables
+  Assets & Liabilities
+PLANNING
+  Budgets
+  Forecasts
+ANALYTICS
+  Reports & Analytics
+WORKSPACE
+  Approvals
+  Organization
+SETTINGS
+[Help & Support]
+[User Profile]
+
+Lưu ý:
+
+* Sidebar chỉ thể hiện các mục điều hướng cấp cao.
+* Những trang con được truy cập từ bên trong module.
+* Không cần hiển thị tất cả submenu cùng lúc.
+* Một số mục có thể bị ẩn theo permission hoặc feature availability.
+* Nhóm menu có thể được thu gọn.
+* Sidebar hỗ trợ collapsed mode.
+
+3.3. Navigation Priority
+
+Thứ tự trên là đề xuất ban đầu, cần được kiểm chứng bằng user research và task frequency.
+
+Ưu tiên hiển thị các chức năng được sử dụng thường xuyên.
+
+Không nên đưa những chức năng cấu hình chuyên sâu lên vị trí cao hơn các nghiệp vụ hằng ngày.
+
+⸻
+
+4. GLOBAL APPLICATION SHELL
+
+4.1. Application Layout
+
+Toàn bộ sản phẩm sử dụng chung một Application Shell.
+
+Cấu trúc:
+
++-------------------------------------------------------+
+| SIDEBAR        | TOPBAR                               |
+|                |--------------------------------------|
+| Brand          | Business Context | Search | User     |
+|                |--------------------------------------|
+| Overview       | Breadcrumb                            |
+|                | Page Title              Primary Action|
+| Revenue        |--------------------------------------|
+| Expenses       |                                      |
+| Finance        | Main Content                         |
+| Inventory      |                                      |
+| Planning       |                                      |
+| Reports        |                                      |
+| Organization   |                                      |
+| Approvals      |                                      |
+| Settings       |                                      |
+|                |                                      |
+| Help / Profile |                                      |
++-------------------------------------------------------+
+
+4.2. Sidebar Specification
+
+Sidebar bao gồm:
+
+1. Brand Logo.
+2. Business Context Indicator.
+3. Navigation Groups.
+4. Active Navigation State.
+5. Expand/Collapse Control.
+6. Help & Support.
+7. User Profile Entry.
+
+Sidebar Behavior
+
+* Expanded mode: icon và text.
+* Collapsed mode: icon.
+* Active item được đánh dấu rõ.
+* Menu con mở rộng khi cần.
+* Hover icon có tooltip.
+* Nhớ trạng thái mở rộng/thu gọn phù hợp.
+* Không để sidebar chiếm quá nhiều diện tích màn hình.
+
+4.3. Topbar Specification
+
+Topbar gồm:
+
+A. Business Context
+
+Hiển thị:
+
+* Current Business.
+* Current Store/Branch hoặc All Branches.
+* Business context switching.
+
+B. Global Search
+
+Tìm kiếm:
+
+* Revenue.
+* Expenses.
+* Payments.
+* Customers.
+* Vendors.
+* Accounts.
+* Reports.
+* Products.
+* Branches.
+
+C. Notifications
+
+* Pending Approvals.
+* Overdue Receivables.
+* Upcoming Payables.
+* Financial Alerts.
+* System Notifications.
+
+D. Help
+
+* Documentation.
+* Support.
+* Product Updates.
+
+E. User Profile
+
+* Profile.
+* Preferences.
+* Language.
+* Personal Settings.
+* Sign Out.
+
+4.4. Breadcrumb
+
+Breadcrumb phản ánh vị trí hiện tại.
+
+Ví dụ:
+
+Finance / Receivables / Invoice #AR-00125
+
+Quy tắc:
+
+* Hiển thị cấp trang quan trọng.
+* Không hiển thị toàn bộ URL.
+* Có thể điều hướng về trang cha.
+* Không tạo breadcrumb quá dài.
+* Detail Page luôn có đường quay về danh sách hoặc ngữ cảnh nguồn.
+
+⸻
+
+5. BUSINESS CONTEXT & SCOPE NAVIGATION
+
+Đây là thành phần quan trọng của toàn bộ hệ thống.
+
+5.1. Organizational Hierarchy
+
+Cấu trúc:
+
+System
+  |
+  +-- Business A
+  |     |
+  |     +-- Store A1
+  |     +-- Store A2
+  |     +-- Store A3
+  |
+  +-- Business B
+        |
+        +-- Store B1
+        +-- Store B2
+
+5.2. Context Selector
+
+Business Selector đặt tại khu vực Topbar hoặc vị trí dễ nhận biết trong Application Shell.
+
+Khi mở selector, người dùng có thể:
+
+* Chọn Business.
+* Chọn All Stores/Branches.
+* Chọn một Store/Branch cụ thể.
+* Tìm kiếm đơn vị.
+* Xem đơn vị hiện tại.
+
+5.3. Scope Behavior
+
+Selected Context	Data Scope
+Business	Toàn bộ dữ liệu trong Business
+All Stores	Tổng hợp dữ liệu các Store/Branch thuộc Business
+Specific Store	Chỉ dữ liệu của Store/Branch được chọn
+
+Các giới hạn permission vẫn được áp dụng.
+
+All Stores không có nghĩa người dùng mặc nhiên được xem toàn bộ chi nhánh.
+
+5.4. Context Switching Rules
+
+Khi đổi Business hoặc Store:
+
+1. Xác định quyền truy cập ở scope mới.
+2. Cập nhật dữ liệu của trang hiện tại.
+3. Kiểm tra filter có còn hợp lệ không.
+4. Loại bỏ các lựa chọn không còn phù hợp.
+5. Giữ lại các filter có thể tái sử dụng.
+6. Hiển thị context hiện tại rõ ràng.
+
+Nếu người dùng đang tạo hoặc chỉnh sửa một giao dịch chưa lưu:
+
+* Không tự động loại bỏ dữ liệu đang nhập.
+* Cảnh báo khi thay đổi context có thể làm mất dữ liệu.
+* Yêu cầu xác nhận khi cần thiết.
+
+Không cho phép giao dịch đang được tạo bị chuyển nhầm sang Business khác.
+
+5.5. Context Persistence
+
+Hệ thống có thể ghi nhớ context gần nhất theo user.
+
+Tuy nhiên:
+
+* Không ghi đè permission.
+* Không dùng context cũ nếu người dùng đã mất quyền.
+* Không mặc định context cũ khi truy cập một Business mới mà chưa được phép.
+
+⸻
+
+6. DETAILED SITEMAP
+
+6.1. OVERVIEW MODULE
+
+Purpose: Cung cấp cái nhìn tổng quan về tình hình tài chính và sức khỏe kinh doanh.
+
+IA-OV-001 — Dashboard
+
+Route:
+
+/dashboard
+
+Sections:
+
+* Financial Overview.
+* Revenue Summary.
+* Expense Summary.
+* Profitability.
+* Cash Position.
+* Cash Flow.
+* Receivables.
+* Payables.
+* Budget Performance.
+* Financial Trends.
+* Action Center.
+
+Sub-pages / Detail Views:
+
+* KPI Detail.
+* Revenue Trend Detail.
+* Expense Breakdown.
+* Profit Breakdown.
+* Cash Flow Breakdown.
+* Financial Alert Detail.
+
+Primary Actions:
+
+* Record Revenue.
+* Record Expense.
+* View Reports.
+* View Receivables.
+* View Payables.
+
+IA-OV-002 — Financial Health
+
+Route:
+
+/financial-health
+
+Sections:
+
+* Profitability Health.
+* Liquidity Health.
+* Cash Position.
+* Receivables Health.
+* Payables Health.
+* Expense Control.
+* Budget Health.
+* Financial Risk Indicators.
+
+Primary Actions:
+
+* View Related Reports.
+* View Underlying Transactions.
+* View Financial Alerts.
+
+UX Rules
+
+* Dashboard có thể khác nhau theo Role.
+* Financial Health cần giải thích các chỉ số.
+* Không đánh đồng Profitability với Cash Position.
+* Không hiển thị dữ liệu dự báo như dữ liệu thực tế.
+* KPI phải hỗ trợ drill-down khi có dữ liệu nguồn.
+
+⸻
+
+6.2. REVENUE MODULE
+
+Purpose: Quản lý doanh thu được ghi nhận và các giao dịch liên quan.
+
+Route Root:
+
+/revenue
+
+Sitemap
+
+Revenue
+  |
+  +-- Revenue Overview
+  |
+  +-- Revenue Transactions
+  |     |
+  |     +-- Revenue Detail
+  |     +-- Create Revenue
+  |     +-- Edit Draft Revenue
+  |
+  +-- Revenue Categories
+  |
+  +-- Revenue Channels
+  |
+  +-- Customers
+        |
+        +-- Customer Detail
+
+IA-REV-001 — Revenue Overview
+
+/revenue
+
+Sections:
+
+* Total Revenue.
+* Net Revenue.
+* Revenue Trend.
+* Revenue by Category.
+* Revenue by Channel.
+* Revenue by Branch.
+* Recent Transactions.
+
+IA-REV-002 — Revenue Transactions
+
+/revenue/transactions
+
+Features:
+
+* Transaction List.
+* Search.
+* Date Filter.
+* Category Filter.
+* Channel Filter.
+* Customer Filter.
+* Branch Filter.
+* Recognition Basis.
+* Status Filter.
+* Export.
+
+IA-REV-003 — Revenue Detail
+
+/revenue/transactions/:id
+
+Sections:
+
+* Revenue Summary.
+* Customer Information.
+* Revenue Classification.
+* Recognition Information.
+* Payment Summary.
+* Related Receivable.
+* Related Payments.
+* Attachments.
+* Audit History.
+
+Actions:
+
+* Edit Draft.
+* Submit for Approval.
+* Approve.
+* Post.
+* Reverse.
+* View Related Payments.
+
+Actions chỉ xuất hiện khi phù hợp với trạng thái và quyền truy cập.
+
+IA-REV-004 — Create Revenue
+
+/revenue/new
+
+Form sections:
+
+* Basic Information.
+* Revenue Amount.
+* Category.
+* Customer.
+* Channel.
+* Recognition Date.
+* Due Date.
+* Payment Information.
+* Organization Dimensions.
+* Tax & Fees.
+* Attachments.
+* Notes.
+
+Payment Information là tùy chọn tùy nghiệp vụ.
+
+Giao dịch có thể tạo doanh thu chưa thu tiền, thu tiền một phần hoặc thu ngay.
+
+IA-REV-005 — Revenue Categories
+
+/revenue/categories
+
+Features:
+
+* Category List.
+* Category Hierarchy.
+* Active/Inactive.
+* Configuration Source.
+* Override Information.
+
+IA-REV-006 — Revenue Channels
+
+/revenue/channels
+
+Features:
+
+* Channel List.
+* Channel Classification.
+* Channel Performance Entry.
+* Configuration Source.
+
+IA-REV-007 — Customers
+
+/revenue/customers
+
+Customer Detail:
+
+/revenue/customers/:id
+
+Sections:
+
+* Customer Profile.
+* Revenue History.
+* Receivables.
+* Collections.
+* Outstanding Balance.
+* Attachments.
+* Notes.
+
+Customer management ở MVP có thể chỉ là hồ sơ cơ bản phục vụ giao dịch và công nợ, chưa cần CRM đầy đủ.
+
+⸻
+
+6.3. EXPENSE MODULE
+
+Purpose: Quản lý chi phí, phân loại chi phí và kiểm soát ảnh hưởng đến lợi nhuận.
+
+Route Root:
+
+/expenses
+
+Sitemap
+
+Expenses
+  |
+  +-- Expense Overview
+  |
+  +-- Expense Transactions
+  |     |
+  |     +-- Expense Detail
+  |     +-- Create Expense
+  |     +-- Edit Draft Expense
+  |
+  +-- Expense Categories
+  |
+  +-- Cost Analysis
+  |
+  +-- Recurring Expenses
+  |
+  +-- Vendors
+        |
+        +-- Vendor Detail
+
+IA-EXP-001 — Expense Overview
+
+/expenses
+
+Sections:
+
+* Total Expenses.
+* Expense Trend.
+* Expense by Category.
+* Expense by Vendor.
+* Expense by Branch.
+* Fixed vs Variable Costs.
+* Recent Expenses.
+
+IA-EXP-002 — Expense Transactions
+
+/expenses/transactions
+
+Features:
+
+* Expense List.
+* Search.
+* Date Filter.
+* Category Filter.
+* Vendor Filter.
+* Branch Filter.
+* Cost Behavior Filter.
+* Payment Status.
+* Export.
+
+IA-EXP-003 — Expense Detail
+
+/expenses/transactions/:id
+
+Sections:
+
+* Expense Summary.
+* Expense Classification.
+* Vendor.
+* Recognition Information.
+* Payment Summary.
+* Related Payments.
+* Tax & Fees.
+* Cost Allocation.
+* Attachments.
+* Audit History.
+
+IA-EXP-004 — Create Expense
+
+/expenses/new
+
+Form sections:
+
+* Basic Information.
+* Amount.
+* Expense Category.
+* Vendor.
+* Transaction Date.
+* Recognition Date.
+* Due Date.
+* Cost Behavior.
+* Payment Information.
+* Organization Dimensions.
+* Tax & Fees.
+* Cost Allocation.
+* Attachments.
+* Notes.
+
+IA-EXP-005 — Expense Categories
+
+/expenses/categories
+
+IA-EXP-006 — Cost Analysis
+
+/expenses/cost-analysis
+
+Sections:
+
+* Fixed Costs.
+* Variable Costs.
+* Semi-variable Costs.
+* Cost by Category.
+* Cost by Branch.
+* Cost Trends.
+* Cost Composition.
+
+Cost Behavior không được nhầm lẫn với Recurring Schedule.
+
+IA-EXP-007 — Recurring Expenses
+
+/expenses/recurring
+
+Features:
+
+* Recurring Schedule List.
+* Schedule Detail.
+* Create Schedule.
+* Edit Schedule.
+* Pause/Resume.
+* Generated Drafts.
+* Execution History.
+
+Recurring Schedule không tự động đồng nghĩa với một khoản chi phí đã thực tế được ghi nhận.
+
+IA-EXP-008 — Vendors
+
+/expenses/vendors
+
+Vendor Detail:
+
+/expenses/vendors/:id
+
+Sections:
+
+* Vendor Profile.
+* Expense History.
+* Payables.
+* Payments.
+* Outstanding Balance.
+* Documents.
+
+⸻
+
+6.4. FINANCE MODULE
+
+Purpose: Quản lý tài khoản tài chính, các dòng tiền, thanh toán và công nợ.
+
+Finance được chia thành bốn module nghiệp vụ chính.
+
+A. Financial Accounts
+
+Root:
+
+/finance/accounts
+
+Sitemap
+
+Financial Accounts
+  |
+  +-- Account Overview
+  |
+  +-- Account List
+  |     |
+  |     +-- Account Detail
+  |     +-- Create Account
+  |     +-- Edit Account
+  |
+  +-- Account Transactions
+  |
+  +-- Transfers
+  |
+  +-- Reconciliation
+
+IA-FIN-001 — Account Overview
+
+/finance/accounts
+
+Sections:
+
+* Total Cash Balance.
+* Account Balances.
+* Account Distribution.
+* Recent Account Transactions.
+
+IA-FIN-002 — Account List
+
+/finance/accounts/list
+
+Account types:
+
+* Cash.
+* Bank.
+* E-wallet.
+* Other Supported Financial Accounts.
+
+IA-FIN-003 — Account Detail
+
+/finance/accounts/:id
+
+Sections:
+
+* Account Summary.
+* Current Balance.
+* Transaction History.
+* Inflows.
+* Outflows.
+* Reconciliation Status.
+* Account Information.
+* Audit History.
+
+IA-FIN-004 — Account Transactions
+
+/finance/accounts/transactions
+
+IA-FIN-005 — Transfers
+
+/finance/transfers
+
+Features:
+
+* Transfer List.
+* Transfer Detail.
+* Create Transfer.
+* Transfer Fee.
+* Transfer History.
+
+IA-FIN-006 — Reconciliation
+
+/finance/reconciliation
+
+Features:
+
+* Reconciliation List.
+* Reconciliation Detail.
+* Reconciliation Differences.
+* Adjustment Records.
+
+Advanced bank statement import and automatic bank reconciliation may be post-MVP.
+
+B. Payments
+
+Root:
+
+/finance/payments
+
+Sitemap
+
+Payments
+  |
+  +-- Payment Overview
+  |
+  +-- All Payments
+  |     |
+  |     +-- Payment Detail
+  |
+  +-- Collections
+  |
+  +-- Disbursements
+
+IA-PAY-001 — Payment Overview
+
+/finance/payments
+
+Sections:
+
+* Total Collections.
+* Total Disbursements.
+* Payment Trends.
+* Payment Methods.
+* Recent Payments.
+
+IA-PAY-002 — All Payments
+
+/finance/payments/list
+
+Features:
+
+* Payment Register.
+* Payment Type.
+* Payment Method.
+* Account.
+* Date.
+* Status.
+* Related Transaction.
+* Export.
+
+IA-PAY-003 — Payment Detail
+
+/finance/payments/:id
+
+Sections:
+
+* Payment Summary.
+* Payment Type.
+* Financial Account.
+* Amount.
+* Payment Date.
+* Allocations.
+* Related Revenue/Expense.
+* Related Receivable/Payable.
+* Attachments.
+* Audit History.
+
+IA-PAY-004 — Collections
+
+/finance/payments/collections
+
+Danh sách các khoản tiền thu vào.
+
+IA-PAY-005 — Disbursements
+
+/finance/payments/disbursements
+
+Danh sách các khoản tiền chi ra.
+
+Payment là dòng tiền thực tế. Không xem mọi Revenue hoặc Expense là một Payment.
+
+C. Receivables
+
+Root:
+
+/finance/receivables
+
+Sitemap
+
+Receivables
+  |
+  +-- Receivables Overview
+  |
+  +-- All Receivables
+  |     |
+  |     +-- Receivable Detail
+  |
+  +-- Aging Analysis
+  |
+  +-- Collections
+  |
+  +-- Write-offs
+
+IA-AR-001 — Receivables Overview
+
+/finance/receivables
+
+Sections:
+
+* Outstanding Receivables.
+* Overdue Amount.
+* Current Receivables.
+* Aging Distribution.
+* Collection Trend.
+* Top Outstanding Customers.
+
+IA-AR-002 — All Receivables
+
+/finance/receivables/list
+
+IA-AR-003 — Receivable Detail
+
+/finance/receivables/:id
+
+Sections:
+
+* Original Receivable.
+* Outstanding Amount.
+* Customer.
+* Due Date.
+* Aging.
+* Allocated Collections.
+* Adjustments.
+* Related Revenue.
+* Audit History.
+
+IA-AR-004 — Aging Analysis
+
+/finance/receivables/aging
+
+IA-AR-005 — Collections
+
+/finance/receivables/collections
+
+Features:
+
+* Collection Records.
+* Allocate Payment.
+* Partial Collection.
+* Overpayment Handling.
+* Unapplied Credit.
+
+IA-AR-006 — Write-offs
+
+/finance/receivables/write-offs
+
+Write-off actions phải có permission, lý do và audit history.
+
+D. Payables
+
+Root:
+
+/finance/payables
+
+Sitemap
+
+Payables
+  |
+  +-- Payables Overview
+  |
+  +-- All Payables
+  |     |
+  |     +-- Payable Detail
+  |
+  +-- Aging Analysis
+  |
+  +-- Payment Planning
+  |
+  +-- Write-offs
+
+IA-AP-001 — Payables Overview
+
+/finance/payables
+
+Sections:
+
+* Outstanding Payables.
+* Overdue Payables.
+* Upcoming Payments.
+* Aging Distribution.
+* Vendor Exposure.
+
+IA-AP-002 — All Payables
+
+/finance/payables/list
+
+IA-AP-003 — Payable Detail
+
+/finance/payables/:id
+
+Sections:
+
+* Original Payable.
+* Outstanding Amount.
+* Vendor.
+* Due Date.
+* Aging.
+* Allocated Payments.
+* Adjustments.
+* Related Expense.
+* Audit History.
+
+IA-AP-004 — Aging Analysis
+
+/finance/payables/aging
+
+IA-AP-005 — Payment Planning
+
+/finance/payables/payment-planning
+
+Features:
+
+* Upcoming Payments.
+* Due Date.
+* Priority.
+* Cash Availability Context.
+* Payment Status.
+
+IA-AP-006 — Write-offs
+
+/finance/payables/write-offs
+
+⸻
+
+6.5. INVENTORY MODULE
+
+Purpose: Quản lý số lượng tồn kho và giá vốn cơ bản.
+
+Route Root:
+
+/inventory
+
+Sitemap
+
+Inventory
+  |
+  +-- Inventory Overview
+  |
+  +-- Items
+  |     |
+  |     +-- Item Detail
+  |     +-- Create Item
+  |
+  +-- Stock Movements
+  |     |
+  |     +-- Movement Detail
+  |
+  +-- Stock Adjustments
+  |
+  +-- COGS
+  |
+  +-- Inventory Settings
+
+IA-INV-001 — Inventory Overview
+
+/inventory
+
+Sections:
+
+* Total Inventory Quantity.
+* Inventory Value.
+* Low Stock Items.
+* Stock Movement Summary.
+* COGS Summary.
+
+Inventory Value chỉ được hiển thị như giá trị quản trị theo phương pháp định giá đang áp dụng.
+
+IA-INV-002 — Items
+
+/inventory/items
+
+Features:
+
+* Item List.
+* SKU.
+* Item Name.
+* Category.
+* Unit.
+* Current Quantity.
+* Cost Information.
+* Status.
+
+IA-INV-003 — Item Detail
+
+/inventory/items/:id
+
+Sections:
+
+* Item Information.
+* Stock by Location.
+* Stock Movement History.
+* Cost Information.
+* COGS History.
+* Related Transactions.
+
+IA-INV-004 — Stock Movements
+
+/inventory/movements
+
+Các loại nghiệp vụ:
+
+* Purchase Receipt.
+* Sale/Issue.
+* Return.
+* Stock Adjustment.
+* Stock Loss.
+* Transfer.
+
+IA-INV-005 — Stock Adjustments
+
+/inventory/adjustments
+
+IA-INV-006 — COGS
+
+/inventory/cogs
+
+Sections:
+
+* COGS Summary.
+* COGS Trend.
+* COGS by Product.
+* COGS by Category.
+* Cost Adjustments.
+
+IA-INV-007 — Inventory Settings
+
+/inventory/settings
+
+Cấu hình:
+
+* Units.
+* Stock Policies.
+* Costing Method.
+* Negative Stock Policy.
+* Adjustment Reasons.
+
+Các phương pháp định giá nâng cao có thể được triển khai ở giai đoạn sau.
+
+⸻
+
+6.6. PLANNING MODULE
+
+Purpose: Hỗ trợ lập kế hoạch, ngân sách và dự báo tài chính.
+
+Route Root:
+
+/planning
+
+Sitemap
+
+Planning
+  |
+  +-- Planning Overview
+  |
+  +-- Budgets
+  |     |
+  |     +-- Budget List
+  |     +-- Budget Detail
+  |     +-- Create Budget
+  |     +-- Budget vs Actual
+  |
+  +-- Forecasts
+  |     |
+  |     +-- Cash Forecast
+  |     +-- Revenue Forecast
+  |     +-- Expense Forecast
+  |     +-- Profit Forecast
+  |     +-- Scenario Analysis
+  |
+  +-- Financial Goals
+
+IA-PLN-001 — Planning Overview
+
+/planning
+
+IA-PLN-002 — Budgets
+
+/planning/budgets
+
+Features:
+
+* Budget List.
+* Budget Period.
+* Budget Status.
+* Budget Owner.
+* Budget Scope.
+* Budget Version.
+
+IA-PLN-003 — Budget Detail
+
+/planning/budgets/:id
+
+Sections:
+
+* Budget Summary.
+* Budget Lines.
+* Actual.
+* Variance.
+* Approval Status.
+* Version History.
+
+IA-PLN-004 — Create Budget
+
+/planning/budgets/new
+
+IA-PLN-005 — Budget vs Actual
+
+/planning/budget-vs-actual
+
+IA-PLN-006 — Forecasts
+
+/planning/forecasts
+
+IA-PLN-007 — Cash Forecast
+
+/planning/forecasts/cash
+
+IA-PLN-008 — Revenue Forecast
+
+/planning/forecasts/revenue
+
+IA-PLN-009 — Expense Forecast
+
+/planning/forecasts/expenses
+
+IA-PLN-010 — Profit Forecast
+
+/planning/forecasts/profit
+
+IA-PLN-011 — Scenario Analysis
+
+/planning/scenarios
+
+IA-PLN-012 — Financial Goals
+
+/planning/goals
+
+Forecasts phải được đánh dấu là dự báo, có thông tin giả định và không trộn lẫn với dữ liệu Actual.
+
+⸻
+
+6.7. REPORTS & ANALYTICS MODULE
+
+Purpose: Cung cấp hệ thống báo cáo và phân tích chuyên sâu.
+
+Route Root:
+
+/reports
+
+Sitemap
+
+Reports & Analytics
+  |
+  +-- Report Overview
+  |
+  +-- Financial Overview
+  |
+  +-- Revenue Reports
+  |
+  +-- Expense Reports
+  |
+  +-- Profitability Reports
+  |
+  +-- Cash Flow Reports
+  |
+  +-- Financial Account Reports
+  |
+  +-- Receivable Reports
+  |
+  +-- Payable Reports
+  |
+  +-- Tax & Fee Reports
+  |
+  +-- Inventory & COGS Reports
+  |
+  +-- Budget Reports
+  |
+  +-- Financial Position Reports
+  |
+  +-- Financial Ratio Reports
+  |
+  +-- Forecasting Reports
+  |
+  +-- Transaction Registers
+  |
+  +-- Reconciliation Reports
+  |
+  +-- Period Closing Reports
+  |
+  +-- Audit Reports
+  |
+  +-- Custom Report Builder
+  |
+  +-- Export & Distribution
+
+IA-RPT-001 — Report Overview
+
+/reports
+
+IA-RPT-002 — Financial Overview
+
+/reports/financial-overview
+
+IA-RPT-003 — Revenue Reports
+
+/reports/revenue
+
+Sub-reports:
+
+* Revenue Summary.
+* Revenue by Category.
+* Revenue by Channel.
+* Revenue by Branch.
+* Revenue by Customer.
+* Revenue by Product/Service.
+* Collection Report.
+
+IA-RPT-004 — Expense Reports
+
+/reports/expenses
+
+Sub-reports:
+
+* Expense Summary.
+* Expense by Category.
+* Expense by Vendor.
+* Expense by Branch.
+* Expense by Department.
+* Expense by Project.
+* Cost Behavior Analysis.
+* Recurring Expense Report.
+
+IA-RPT-005 — Profitability Reports
+
+/reports/profitability
+
+Sub-reports:
+
+* Profit & Loss.
+* Gross Profit.
+* Contribution Margin.
+* Break-even Analysis.
+* Profit by Branch.
+* Profit by Channel.
+* Profit by Product/Service.
+
+IA-RPT-006 — Cash Flow Reports
+
+/reports/cash-flow
+
+Sub-reports:
+
+* Cash Flow Summary.
+* Cash Flow by Category.
+* Cash Flow by Account.
+* Cash Forecast.
+
+IA-RPT-007 — Financial Account Reports
+
+/reports/accounts
+
+Sub-reports:
+
+* Account Summary.
+* Account Transaction Register.
+* Account Reconciliation.
+
+IA-RPT-008 — Receivable Reports
+
+/reports/receivables
+
+Sub-reports:
+
+* AR Summary.
+* AR Aging.
+* Collection Performance.
+
+IA-RPT-009 — Payable Reports
+
+/reports/payables
+
+Sub-reports:
+
+* AP Summary.
+* AP Aging.
+* Payment Planning.
+
+IA-RPT-010 — Tax & Fee Reports
+
+/reports/tax-fees
+
+Sub-reports:
+
+* Tax Summary.
+* Tax Obligation Detail.
+* Fee Analysis.
+
+IA-RPT-011 — Inventory & COGS Reports
+
+/reports/inventory
+
+Sub-reports:
+
+* Inventory Summary.
+* Inventory Valuation.
+* COGS Report.
+
+IA-RPT-012 — Budget Reports
+
+/reports/budgets
+
+Sub-reports:
+
+* Budget Summary.
+* Budget vs Actual.
+* Budget by Branch.
+* Budget by Department.
+
+IA-RPT-013 — Financial Position Reports
+
+/reports/financial-position
+
+Sub-reports:
+
+* Management Balance Sheet.
+* Asset Report.
+* Loan & Liability Report.
+
+IA-RPT-014 — Financial Ratio Reports
+
+/reports/ratios
+
+Sub-reports:
+
+* Profitability Ratios.
+* Liquidity Ratios.
+* Efficiency Ratios.
+
+IA-RPT-015 — Forecasting Reports
+
+/reports/forecasting
+
+Sub-reports:
+
+* Revenue Forecast.
+* Expense Forecast.
+* Profit Forecast.
+* Cash Forecast.
+* Scenario Analysis.
+
+IA-RPT-016 — Transaction Registers
+
+/reports/registers
+
+Sub-reports:
+
+* Financial Event Register.
+* Transaction Detail Register.
+* Payment Register.
+
+IA-RPT-017 — Reconciliation Reports
+
+/reports/reconciliation
+
+IA-RPT-018 — Period Closing Reports
+
+/reports/period-closing
+
+IA-RPT-019 — Audit Reports
+
+/reports/audit
+
+IA-RPT-020 — Custom Report Builder
+
+/reports/custom
+
+Features:
+
+* Dataset Selection.
+* Dimensions.
+* Metrics.
+* Filters.
+* Grouping.
+* Sorting.
+* Visualization.
+* Preview.
+* Save Report.
+
+Custom Report Builder không được phép thực thi công thức hoặc code tùy ý của người dùng.
+
+IA-RPT-021 — Export & Distribution
+
+/reports/exports
+
+Features:
+
+* Export History.
+* Download.
+* Scheduled Reports.
+* Report Recipients.
+* Distribution Settings.
+
+Scheduled Distribution và các định dạng export nâng cao có thể triển khai theo phase.
+
+Reporting Navigation Rules
+
+* Báo cáo có thể truy cập trực tiếp từ Reports.
+* Dashboard KPI có thể dẫn đến báo cáo tương ứng.
+* Report có thể drill-down đến transaction register.
+* Transaction register có thể dẫn đến Transaction Detail.
+* Bộ lọc và period context cần được duy trì khi drill-down phù hợp.
+* Báo cáo cần phân biệt Accrual View và Cash View.
+* Không coi Management Balance Sheet là báo cáo pháp định đầy đủ.
+
+⸻
+
+6.8. ORGANIZATION MODULE
+
+Purpose: Quản lý cấu trúc tổ chức và người dùng.
+
+Route Root:
+
+/organization
+
+Sitemap
+
+Organization
+  |
+  +-- Organization Overview
+  |
+  +-- Businesses
+  |
+  +-- Stores & Branches
+  |
+  +-- Departments
+  |
+  +-- Projects
+  |
+  +-- Users
+  |     |
+  |     +-- User Detail
+  |
+  +-- Roles & Permissions
+  |
+  +-- Invitations
+
+IA-ORG-001 — Organization Overview
+
+/organization
+
+IA-ORG-002 — Businesses
+
+/organization/businesses
+
+Business Detail:
+
+/organization/businesses/:id
+
+IA-ORG-003 — Stores & Branches
+
+/organization/branches
+
+Branch Detail:
+
+/organization/branches/:id
+
+IA-ORG-004 — Departments
+
+/organization/departments
+
+IA-ORG-005 — Projects
+
+/organization/projects
+
+IA-ORG-006 — Users
+
+/organization/users
+
+User Detail:
+
+/organization/users/:id
+
+IA-ORG-007 — Roles & Permissions
+
+/organization/roles
+
+Features:
+
+* Role List.
+* Role Detail.
+* Permission Matrix.
+* Scope Assignment.
+* User Assignment.
+
+IA-ORG-008 — Invitations
+
+/organization/invitations
+
+Organization management không được nhầm lẫn với việc lựa chọn context đang hoạt động. Context switching thuộc Global Application Shell.
+
+⸻
+
+6.9. APPROVALS MODULE
+
+Purpose: Tập trung các nghiệp vụ cần phê duyệt.
+
+Route Root:
+
+/approvals
+
+Sitemap
+
+Approvals
+  |
+  +-- Approval Overview
+  |
+  +-- My Pending Approvals
+  |
+  +-- Submitted by Me
+  |
+  +-- Approval History
+  |
+  +-- Approval Detail
+
+IA-APR-001 — Approval Overview
+
+/approvals
+
+Sections:
+
+* Pending Items.
+* Items Assigned to Me.
+* Items Submitted by Me.
+* Recent Decisions.
+
+IA-APR-002 — My Pending Approvals
+
+/approvals/pending
+
+IA-APR-003 — Submitted by Me
+
+/approvals/submitted
+
+IA-APR-004 — Approval History
+
+/approvals/history
+
+IA-APR-005 — Approval Detail
+
+/approvals/:id
+
+Sections:
+
+* Request Summary.
+* Financial Information.
+* Submitted By.
+* Approval Rules.
+* Related Documents.
+* Decision History.
+
+Actions:
+
+* Approve.
+* Reject.
+* Request Changes.
+* Add Comment.
+
+Chỉ hiển thị action được phép theo workflow và permission.
+
+Approval module là nơi tập trung các yêu cầu chờ xử lý. Người dùng vẫn có thể phê duyệt từ context của transaction detail khi phù hợp.
+
+⸻
+
+6.10. SETTINGS MODULE
+
+Purpose: Quản lý cấu hình và chính sách vận hành.
+
+Route Root:
+
+/settings
+
+Settings cần được chia thành nhóm rõ ràng, tránh tạo một trang cấu hình khổng lồ.
+
+Sitemap
+
+Settings
+  |
+  +-- General
+  |     |
+  |     +-- Business Profile
+  |     +-- Localization
+  |     +-- Currency
+  |     +-- Financial Calendar
+  |
+  +-- Financial Configuration
+  |     |
+  |     +-- Revenue Categories
+  |     +-- Expense Categories
+  |     +-- Transaction Types
+  |     +-- Financial Accounts
+  |     +-- Payment Methods
+  |     +-- Cost Behavior
+  |
+  +-- Financial Policies
+  |     |
+  |     +-- Recognition Policies
+  |     +-- Calculation Policies
+  |     +-- Rounding Policies
+  |     +-- Inventory Policies
+  |
+  +-- Tax & Fees
+  |     |
+  |     +-- Tax Profiles
+  |     +-- Tax Rules
+  |     +-- Fee Categories
+  |
+  +-- Organization Settings
+  |     |
+  |     +-- Dimensions
+  |     +-- Branch Configuration
+  |
+  +-- Approval Settings
+  |     |
+  |     +-- Approval Workflows
+  |     +-- Approval Limits
+  |
+  +-- Reporting Settings
+  |     |
+  |     +-- Report Templates
+  |     +-- Reporting Preferences
+  |
+  +-- Notifications
+  |
+  +-- Configuration Management
+        |
+        +-- Configuration Registry
+        +-- Inheritance & Overrides
+        +-- Configuration Versions
+        +-- Effective Policies
+        +-- Configuration Audit
+
+IA-SET-001 — General Settings
+
+/settings/general
+
+Sub-pages:
+
+* Business Profile.
+* Localization.
+* Currency.
+* Timezone.
+* Financial Calendar.
+* Week Start.
+
+IA-SET-002 — Financial Configuration
+
+/settings/financial
+
+Sub-pages:
+
+* Revenue Categories.
+* Expense Categories.
+* Transaction Types.
+* Financial Account Types.
+* Payment Methods.
+* Cost Behavior.
+* Financial Classifications.
+
+IA-SET-003 — Financial Policies
+
+/settings/policies
+
+Sub-pages:
+
+* Recognition Policies.
+* Calculation Policies.
+* Rounding Policies.
+* Inventory Policies.
+* Financial Period Policies.
+
+IA-SET-004 — Tax & Fees
+
+/settings/tax-fees
+
+Sub-pages:
+
+* Tax Profiles.
+* Tax Types.
+* Tax Methods.
+* Tax Rules.
+* Tax Periods.
+* Fee Categories.
+* Fee Treatment.
+
+IA-SET-005 — Organization Settings
+
+/settings/organization
+
+Sub-pages:
+
+* Organization Dimensions.
+* Branch Settings.
+* Department Settings.
+* Project Settings.
+
+IA-SET-006 — Approval Settings
+
+/settings/approvals
+
+Sub-pages:
+
+* Approval Workflows.
+* Approval Limits.
+* Approval Rules.
+
+IA-SET-007 — Reporting Settings
+
+/settings/reporting
+
+Sub-pages:
+
+* Report Templates.
+* Groupings.
+* Reporting Preferences.
+
+IA-SET-008 — Notifications
+
+/settings/notifications
+
+Sub-pages:
+
+* Notification Preferences.
+* Financial Alerts.
+* Scheduled Notification Rules.
+
+IA-SET-009 — Configuration Management
+
+/settings/configuration
+
+Sub-pages:
+
+* Configuration Registry.
+* Inheritance & Overrides.
+* Configuration Versions.
+* Effective Policies.
+* Configuration Audit.
+
+Configuration UX Rules
+
+Mỗi cấu hình cần thể hiện:
+
+* Configuration Name.
+* Configuration Type.
+* Scope.
+* Current Effective Value.
+* Source.
+* Override Status.
+* Version.
+* Effective Date.
+* Status.
+* Audit History.
+
+Ba nhóm cấu hình:
+
+1. Reference Configuration.
+2. Business Policy Configuration.
+3. Financial Integrity Rules.
+
+Financial Integrity Rules không được tùy ý override bởi người dùng.
+
+Các thay đổi cấu hình tài chính phải tuân thủ effective date và lịch sử phiên bản. Không được âm thầm thay đổi dữ liệu của kỳ đã đóng.
+
+⸻
+
+7. GLOBAL PAGES & SHARED FEATURES
+
+Ngoài các module chính, sản phẩm có các trang và chức năng dùng chung.
+
+7.1. Global Search
+
+Route:
+
+/search
+
+Searchable entities:
+
+* Revenue.
+* Expenses.
+* Payments.
+* Receivables.
+* Payables.
+* Accounts.
+* Customers.
+* Vendors.
+* Inventory Items.
+* Branches.
+* Reports.
+
+Search Results cần phân nhóm theo entity type.
+
+7.2. Notifications
+
+Route:
+
+/notifications
+
+Sections:
+
+* All Notifications.
+* Unread.
+* Financial Alerts.
+* Approvals.
+* System Notifications.
+
+7.3. User Profile
+
+Route:
+
+/profile
+
+Sub-pages:
+
+* Personal Information.
+* Preferences.
+* Language.
+* Notification Preferences.
+* Security Settings.
+
+7.4. Help & Support
+
+Route:
+
+/help
+
+Sub-pages:
+
+* Documentation.
+* Getting Started.
+* Frequently Asked Questions.
+* Contact Support.
+* Product Updates.
+
+7.5. Not Found / Error Pages
+
+Các trang dùng chung:
+
+* 404 Not Found.
+* 403 Forbidden.
+* 500 Internal Error.
+* Service Unavailable.
+* Session Expired.
+
+Các trang lỗi cần có đường quay lại khu vực hợp lệ.
+
+⸻
+
+8. PAGE TYPES & REUSABLE PAGE ARCHITECTURE
+
+Không nên thiết kế từng trang hoàn toàn độc lập.
+
+Business Financial OS cần một hệ thống Page Patterns dùng chung.
+
+8.1. Page Type A — Overview Page
+
+Dùng cho:
+
+* Dashboard.
+* Revenue Overview.
+* Expense Overview.
+* Receivables Overview.
+* Payables Overview.
+
+Cấu trúc:
+
+Page Header
+  |
+  +-- Title
+  +-- Description
+  +-- Primary Actions
+  |
+Context & Filters
+  |
+KPI Summary
+  |
+Charts & Analytics
+  |
+Breakdowns
+  |
+Recent Records
+
+8.2. Page Type B — List Page
+
+Dùng cho:
+
+* Revenue Transactions.
+* Expense Transactions.
+* Payments.
+* Receivables.
+* Payables.
+* Accounts.
+* Inventory Items.
+
+Cấu trúc:
+
+Page Header
+  |
+  +-- Title
+  +-- Primary Action
+  |
+Search & Filters
+  |
+Saved Views (when supported)
+  |
+Data Table
+  |
+Pagination
+
+8.3. Page Type C — Detail Page
+
+Dùng cho:
+
+* Transaction Detail.
+* Account Detail.
+* Receivable Detail.
+* Payable Detail.
+* Customer Detail.
+* Vendor Detail.
+
+Cấu trúc:
+
+Breadcrumb
+  |
+Page Header
+  |
+  +-- Title / Identifier
+  +-- Status
+  +-- Primary Actions
+  |
+Summary
+  |
+Tabs / Sections
+  |
+  +-- Overview
+  +-- Financial Information
+  +-- Related Records
+  +-- Documents
+  +-- Activity / Audit History
+
+Không bắt buộc mọi Detail Page đều có cùng số lượng tab. Chỉ sử dụng tab khi có nhiều nhóm nội dung độc lập.
+
+8.4. Page Type D — Create / Edit Page
+
+Dùng cho:
+
+* Create Revenue.
+* Create Expense.
+* Create Budget.
+* Create Financial Account.
+* Create Inventory Item.
+
+Cấu trúc:
+
+Page Header
+  |
+Form Sections
+  |
+Supporting Information
+  |
+Sticky Action Area
+  |
+  +-- Cancel
+  +-- Save Draft
+  +-- Submit / Post
+
+Create và Edit có thể dùng chung component nhưng phải phân biệt trạng thái và permission.
+
+8.5. Page Type E — Analytics Page
+
+Dùng cho:
+
+* Profitability.
+* Cost Analysis.
+* Cash Flow.
+* Financial Ratios.
+* Budget vs Actual.
+
+Cấu trúc:
+
+Page Header
+  |
+Global Filters
+  |
+KPI Summary
+  |
+Main Visualization
+  |
+Breakdown
+  |
+Supporting Table
+  |
+Drill-down
+
+8.6. Page Type F — Configuration Page
+
+Dùng cho:
+
+* Categories.
+* Policies.
+* Tax Rules.
+* Approval Workflows.
+* Configuration Management.
+
+Cấu trúc:
+
+Page Header
+  |
+Configuration Context
+  |
+Current Effective Settings
+  |
+Configuration Sections
+  |
+Inheritance Information
+  |
+Version & Effective Date
+  |
+Audit History
+
+8.7. Page Type G — Workflow Page
+
+Dùng cho:
+
+* Approvals.
+* Reconciliation.
+* Period Closing.
+* Write-offs.
+
+Cấu trúc:
+
+Page Header
+  |
+Workflow Status
+  |
+Current Step
+  |
+Required Information
+  |
+Actions
+  |
+History
+
+⸻
+
+9. GLOBAL FILTER & CONTEXT ARCHITECTURE
+
+9.1. Filter Hierarchy
+
+Hệ thống sử dụng hai cấp filter:
+
+Global Context
+
+* Business.
+* Store/Branch.
+* Currency Context.
+* Reporting Period khi phù hợp.
+
+Page-level Filters
+
+* Date Range.
+* Category.
+* Status.
+* Customer.
+* Vendor.
+* Channel.
+* Department.
+* Project.
+* Account.
+* Transaction Type.
+
+Không phải mọi filter đều cần xuất hiện trên mọi trang.
+
+9.2. Date Filter Standard
+
+Các lựa chọn tiêu chuẩn:
+
+* Today.
+* Yesterday.
+* This Week.
+* Last Week.
+* This Month.
+* Last Month.
+* This Quarter.
+* Last Quarter.
+* This Year.
+* Last Year.
+* Custom Range.
+
+Hỗ trợ:
+
+* Comparison Period.
+* Previous Period.
+* Previous Year.
+* Custom Comparison.
+
+9.3. Filter Persistence
+
+Quy tắc:
+
+* Giữ filter khi drill-down nếu filter còn hợp lệ.
+* Không giữ filter không phù hợp khi đổi Business.
+* Có thể ghi nhớ filter theo user và page.
+* Cần có nút Reset Filters.
+* Phải hiển thị filter đang được áp dụng.
+* Không để filter ngầm ảnh hưởng số liệu mà người dùng không nhận biết.
+
+9.4. Filter Scope
+
+Phân biệt rõ:
+
+* Global Scope.
+* Report Scope.
+* Page Scope.
+* Table Scope.
+
+Ví dụ: Global Business = Business A; Report Branch = All Branches; Table Status = Overdue.
+
+Các cấp filter phải được thể hiện rõ để tránh hiểu nhầm.
+
+⸻
+
+10. CROSS-MODULE NAVIGATION & ENTITY RELATIONSHIPS
+
+Một hệ thống tài chính cần liên kết nghiệp vụ xuyên module.
+
+Không được tổ chức các module như những khu vực dữ liệu độc lập.
+
+10.1. Revenue Navigation
+
+Revenue Transaction
+  |
+  +-- Customer
+  |
+  +-- Receivable
+  |     |
+  |     +-- Collections
+  |           |
+  |           +-- Payment
+  |                 |
+  |                 +-- Financial Account
+  |
+  +-- Inventory / COGS (when applicable)
+  |
+  +-- Reports
+
+10.2. Expense Navigation
+
+Expense Transaction
+  |
+  +-- Vendor
+  |
+  +-- Payable
+  |     |
+  |     +-- Disbursements
+  |           |
+  |           +-- Payment
+  |                 |
+  |                 +-- Financial Account
+  |
+  +-- Inventory / Asset (when applicable)
+  |
+  +-- Reports
+
+10.3. Payment Navigation
+
+Payment
+  |
+  +-- Related Revenue / Expense
+  |
+  +-- Receivable / Payable Allocation
+  |
+  +-- Financial Account
+  |
+  +-- Payment Method
+  |
+  +-- Audit History
+
+10.4. Inventory Navigation
+
+Inventory Item
+  |
+  +-- Purchase
+  |
+  +-- Stock Movement
+  |
+  +-- Sale / Issue
+  |
+  +-- COGS
+  |
+  +-- Adjustment
+
+10.5. Report Drill-down Navigation
+
+Financial Report
+  |
+  +-- KPI / Chart
+        |
+        +-- Breakdown
+              |
+              +-- Transaction Register
+                    |
+                    +-- Transaction Detail
+                          |
+                          +-- Related Records
+
+10.6. Navigation Rules
+
+* Related entity phải có link điều hướng khi user có quyền.
+* Không hiển thị link dẫn đến trang người dùng không được phép truy cập.
+* Giữ lại context hợp lệ khi di chuyển giữa các module.
+* Detail Page phải cho phép truy cập ngược về nghiệp vụ nguồn.
+* Không tạo vòng điều hướng khó hiểu.
+* Không sử dụng modal cho mọi Detail Page.
+
+⸻
+
+11. GLOBAL ACTION ARCHITECTURE
+
+11.1. Primary Actions
+
+Các hành động chính được đặt tại Page Header hoặc vị trí dễ tiếp cận.
+
+Ví dụ:
+
+Page	Primary Action
+Dashboard	Record Revenue / Expense
+Revenue	Create Revenue
+Expenses	Create Expense
+Financial Accounts	Create Account
+Payments	Record Payment
+Receivables	Record Collection
+Payables	Record Payment
+Inventory	Create Item
+Budgets	Create Budget
+Reports	Export / Save Report
+Organization	Invite User
+Approvals	Review Pending Items
+
+11.2. Quick Create
+
+Có thể cung cấp một Quick Create Menu tại Application Shell.
+
+Đề xuất các thao tác:
+
+* Record Revenue.
+* Record Expense.
+* Record Payment.
+* Create Transfer.
+* Add Customer.
+* Add Vendor.
+* Create Budget.
+
+Quick Create không thay thế các trang nghiệp vụ đầy đủ.
+
+Mọi action phải kiểm tra:
+
+* Permission.
+* Business Scope.
+* Branch Scope.
+* Required Configuration.
+* Financial Period.
+* Transaction Status.
+
+11.3. Contextual Actions
+
+Các action liên quan đến một entity nên nằm ở trang Detail.
+
+Ví dụ:
+
+* Reverse Revenue.
+* Refund.
+* Allocate Collection.
+* Record Payment.
+* Write-off Receivable.
+* Reopen Period.
+
+Không hiển thị mọi hành động tại List Page.
+
+⸻
+
+12. ROLE-BASED INFORMATION ARCHITECTURE
+
+12.1. Navigation by Role
+
+Các vai trò được dùng làm ví dụ tổ chức trải nghiệm:
+
+Role	Primary Navigation
+Business Owner	Overview, Revenue, Expenses, Finance, Reports
+Accountant	Revenue, Expenses, Finance, Inventory, Reports
+Finance Manager	Overview, Finance, Planning, Reports, Approvals
+Branch Manager	Overview, Revenue, Expenses, Finance, Approvals
+Executive	Overview, Reports, Planning, Organization
+System / Business Admin	Organization, Approvals, Settings, Finance
+
+Đây là navigation presets, không phải permission definitions cố định.
+
+12.2. Permission Matrix
+
+Mỗi module cần hỗ trợ các permission độc lập:
+
+* View.
+* Create.
+* Edit.
+* Delete Draft.
+* Submit.
+* Approve.
+* Reject.
+* Post.
+* Reverse.
+* Export.
+* Configure.
+
+Không mặc định người có quyền View sẽ có quyền Export hoặc Edit.
+
+12.3. Scope-based Permission
+
+Permission có thể giới hạn theo:
+
+* Business.
+* Store/Branch.
+* Department.
+* Project.
+* Financial Account.
+* Other configured dimensions.
+
+12.4. Restricted Experience
+
+Khi người dùng không có quyền:
+
+* Không hiển thị action không hợp lệ.
+* Nếu truy cập trực tiếp route, hiển thị 403.
+* Không tiết lộ dữ liệu ngoài phạm vi.
+* Có hướng dẫn liên hệ quản trị viên khi phù hợp.
+
+⸻
+
+13. SEARCH, SAVED VIEWS & RECENT ITEMS
+
+13.1. Global Search
+
+Global Search phục vụ tìm kiếm nhanh.
+
+Hỗ trợ:
+
+* Search by name.
+* Search by transaction ID.
+* Search by customer/vendor.
+* Search by amount khi có hỗ trợ.
+* Search by reference.
+* Search by report name.
+
+Kết quả được phân nhóm:
+
+* Transactions.
+* Accounts.
+* Contacts.
+* Inventory.
+* Reports.
+* Organization.
+
+13.2. Saved Views
+
+Có thể hỗ trợ Saved Views cho các trang List.
+
+Ví dụ:
+
+* All Transactions.
+* My Branch Expenses.
+* Overdue Receivables.
+* Pending Payments.
+* Recent Revenue.
+
+Saved View có thể lưu:
+
+* Filter.
+* Sorting.
+* Visible Columns.
+* Density Preference.
+
+Phân biệt:
+
+* Personal View.
+* Shared Business View.
+
+Quyền chia sẻ phải được kiểm soát.
+
+13.3. Recent Items
+
+Recent Items có thể hỗ trợ người dùng quay lại các trang hoặc entity đã xem gần đây.
+
+Không hiển thị dữ liệu mà người dùng đã mất quyền truy cập.
+
+⸻
+
+14. MOBILE INFORMATION ARCHITECTURE
+
+Mobile Web không sử dụng nguyên trạng Sidebar Desktop.
+
+14.1. Mobile Navigation
+
+Đề xuất Bottom Navigation cho những khu vực thường xuyên sử dụng:
+
++----------------------------------+
+|                                  |
+|          MAIN CONTENT            |
+|                                  |
++----------------------------------+
+| Home | Revenue | Expenses | More |
++----------------------------------+
+
+Trong More:
+
+* Finance.
+* Receivables.
+* Payables.
+* Inventory.
+* Planning.
+* Reports.
+* Approvals.
+* Organization.
+* Settings.
+
+Cấu trúc cuối cùng cần được kiểm chứng theo tần suất sử dụng và vai trò người dùng.
+
+14.2. Mobile Context Selector
+
+Business/Branch Selector phải dễ truy cập.
+
+Khi thay đổi context:
+
+* Cập nhật phạm vi dữ liệu.
+* Hiển thị context hiện tại.
+* Giữ nguyên quy tắc permission.
+* Cảnh báo nếu đang có form chưa lưu.
+
+14.3. Mobile Page Adaptation
+
+Desktop	Mobile
+Sidebar	Bottom Navigation / More
+Multi-column Dashboard	Single-column Dashboard
+Full Data Table	Responsive Row / Card
+Side Filter Panel	Filter Drawer / Bottom Sheet
+Multi-column Form	Single-column Form
+Large Chart Grid	Stacked Charts
+Contextual Panel	Dedicated Detail Section
+
+14.4. Mobile Priority
+
+Ưu tiên:
+
+1. View Dashboard.
+2. Record Revenue.
+3. Record Expense.
+4. View Transactions.
+5. View Receivables.
+6. View Payables.
+7. View Account Balance.
+8. Approve Transactions.
+9. View Summary Reports.
+
+Cấu hình nâng cao và Custom Report Builder có thể tối ưu chủ yếu cho desktop.
+
+⸻
+
+15. MVP INFORMATION ARCHITECTURE
+
+Không phải tất cả sitemap đều phải xuất hiện trong MVP.
+
+Cần phân chia theo khả năng triển khai.
+
+15.1. P0 — Financial Core
+
+Module	Pages
+Overview	Dashboard
+Revenue	Overview, Transactions, Create, Detail, Categories
+Expenses	Overview, Transactions, Create, Detail, Categories
+Finance	Accounts, Account Detail, Payments, Payment Detail
+Receivables	Overview, List, Detail, Collections
+Payables	Overview, List, Detail, Disbursements
+Inventory	Items, Stock Movements, Basic COGS
+Reports	Financial Overview, Revenue, Expenses, P&L, Cash Flow, AR/AP
+Organization	Business, Branches, Users, Roles
+Settings	General, Categories, Financial Configuration
+
+P0 cần có các chức năng:
+
+* Search.
+* Basic Filters.
+* Date Range.
+* Pagination.
+* Export cơ bản.
+* Transaction Detail.
+* Audit History.
+* Basic Permission.
+* Business/Branch Context.
+
+15.2. P1 — Financial Control
+
+Module	Additional Pages
+Planning	Budgets, Budget vs Actual
+Finance	Reconciliation
+Expenses	Recurring Expenses, Cost Analysis
+Inventory	Stock Adjustments, Inventory Reports
+Reports	Advanced Analytics, Tax & Fee Reports
+Organization	Departments, Projects
+Approvals	Approval Dashboard, Pending, History
+Settings	Advanced Policies, Approval Configuration
+Finance	Assets & Liabilities
+Reports	Financial Position, Ratios
+
+15.3. P2 — Advanced Management
+
+* Advanced Forecasting.
+* Scenario Analysis.
+* Custom Report Builder.
+* Scheduled Reports.
+* Advanced Inventory Valuation.
+* Advanced Reconciliation.
+* Multi-currency Reporting.
+* Consolidated Reporting.
+* Advanced Cost Allocation.
+* AI Financial Assistant.
+* External Integrations.
+
+15.4. MVP Navigation Rules
+
+* Không hiển thị module chưa được triển khai như thể đã hoạt động.
+* Feature chưa được kích hoạt có thể không xuất hiện.
+* Nếu cần giới thiệu tính năng tương lai, phải có trạng thái rõ ràng.
+* Không để menu dẫn đến trang trống.
+* Không tạo placeholder giả cho nghiệp vụ tài chính quan trọng.
+
+⸻
+
+16. ROUTING & URL CONVENTIONS
+
+16.1. General Principles
+
+URL phải:
+
+* Dễ đọc.
+* Có ý nghĩa nghiệp vụ.
+* Nhất quán.
+* Không phụ thuộc tên database table.
+* Không chứa dữ liệu nhạy cảm.
+* Hỗ trợ deep-linking.
+* Có thể mở trực tiếp khi user đủ quyền.
+
+16.2. Naming Convention
+
+Sử dụng:
+
+* Lowercase.
+* Kebab-case khi có nhiều từ.
+* Resource-oriented paths.
+* Stable identifiers cho entity detail.
+
+Ví dụ:
+
+/dashboard
+/revenue
+/revenue/transactions
+/revenue/transactions/:id
+/revenue/new
+/expenses
+/expenses/transactions
+/expenses/transactions/:id
+/expenses/new
+/finance/accounts
+/finance/accounts/:id
+/finance/payments
+/finance/payments/:id
+/finance/receivables
+/finance/receivables/:id
+/finance/payables
+/finance/payables/:id
+/inventory/items
+/inventory/items/:id
+/planning/budgets
+/planning/budgets/:id
+/reports
+/reports/profitability
+/reports/cash-flow
+/organization/users
+/organization/roles
+/approvals
+/approvals/:id
+/settings
+/settings/configuration
+
+16.3. Query Parameters
+
+Các filter có thể được biểu diễn trong query parameters.
+
+Ví dụ:
+
+/revenue/transactions
+  ?from=2026-12-01
+  &to=2026-12-31
+  &status=posted
+  &branch=branch-01
+
+Quy tắc:
+
+* Chỉ đưa filter cần thiết vào URL.
+* Không đưa thông tin nhạy cảm vào URL.
+* Có thể chia sẻ link nếu người nhận có quyền.
+* Không phụ thuộc URL để thực thi permission.
+* Không lưu các dữ liệu form nhạy cảm trong query string.
+
+16.4. Deep Linking
+
+Hệ thống phải hỗ trợ:
+
+* Open Detail Page directly.
+* Open Filtered Report.
+* Open Pending Approval.
+* Open Related Transaction.
+* Return to Previous List Context.
+
+Nếu truy cập deep-link mà không có quyền, hiển thị trang 403 phù hợp.
+
+⸻
+
+17. INFORMATION ARCHITECTURE GOVERNANCE
+
+17.1. Module Ownership
+
+Mỗi module phải có định nghĩa:
+
+* Module ID.
+* Module Name.
+* Purpose.
+* Business Scope.
+* Page Inventory.
+* Required Permissions.
+* Dependencies.
+* Related Modules.
+* MVP Phase.
+* Navigation Group.
+
+17.2. Page Ownership
+
+Mỗi Page cần xác định:
+
+* Page ID.
+* Page Name.
+* Route.
+* Parent Module.
+* Page Type.
+* Purpose.
+* Entry Points.
+* Exit Points.
+* Required Permissions.
+* Data Dependencies.
+* Primary Actions.
+* Responsive Requirements.
+
+17.3. Change Management
+
+Khi thêm module hoặc page mới:
+
+1. Xác định nghiệp vụ.
+2. Kiểm tra module hiện tại có thể chứa chức năng không.
+3. Kiểm tra khả năng tái sử dụng Page Pattern.
+4. Xác định permission.
+5. Xác định navigation position.
+6. Xác định URL.
+7. Kiểm tra cross-module relationships.
+8. Kiểm tra responsive.
+9. Cập nhật sitemap và screen inventory.
+
+Không tạo menu mới chỉ vì một nghiệp vụ có thêm một action.
+
+17.4. Navigation Governance
+
+Các thay đổi navigation phải đảm bảo:
+
+* Không làm người dùng mất khả năng tìm chức năng cũ.
+* Không phá vỡ URL đã được sử dụng.
+* Không làm thay đổi permission ngoài ý muốn.
+* Không tạo menu trùng lặp.
+* Không gây nhầm lẫn giữa nghiệp vụ và báo cáo.
+
+⸻
+
+18. ACCEPTANCE CRITERIA
+
+Tài liệu IA được xem là đạt yêu cầu khi đáp ứng:
+
+AC-IA-001
+
+Tất cả module nghiệp vụ chính đã được xác định.
+
+AC-IA-002
+
+Mỗi module có mục đích và phạm vi rõ ràng.
+
+AC-IA-003
+
+Các page quan trọng có Page ID và Route.
+
+AC-IA-004
+
+Cấu trúc navigation có thể mở rộng.
+
+AC-IA-005
+
+Business/Branch Context được xác định rõ.
+
+AC-IA-006
+
+Navigation hỗ trợ role-based và scope-based permission.
+
+AC-IA-007
+
+Các entity tài chính có liên kết điều hướng xuyên module.
+
+AC-IA-008
+
+Các trang cùng loại có thể sử dụng reusable page patterns.
+
+AC-IA-009
+
+Global Filters và Page Filters được phân biệt.
+
+AC-IA-010
+
+Desktop và Mobile có chiến lược điều hướng riêng.
+
+AC-IA-011
+
+MVP và Post-MVP được phân chia rõ ràng.
+
+AC-IA-012
+
+URL có quy tắc nhất quán và hỗ trợ deep-linking.
+
+AC-IA-013
+
+Không có chức năng quan trọng chỉ xuất hiện trong menu nhưng không có nghiệp vụ thực tế.
+
+AC-IA-014
+
+Các module không chồng lấn trách nhiệm nghiệp vụ.
+
+AC-IA-015
+
+Cấu trúc IA nhất quán với Financial Business Rules và Financial Reporting Specification.
+
+⸻
+
+19. DESIGN HANDOFF REQUIREMENTS
+
+Tài liệu này là đầu vào cho các bước thiết kế tiếp theo.
+
+Designer cần nhận được:
+
+1. UX Strategy & Design Foundation v1.0.
+2. Information Architecture & Sitemap v1.0.
+3. Business Rules & Financial Scenarios Specification.
+4. Financial Reporting & Analytics Specification.
+
+Designer phải sử dụng các tài liệu này để tạo:
+
+* Sitemap Visualization.
+* Navigation Wireframe.
+* Application Shell.
+* Page Inventory.
+* User Journey.
+* Core User Flow.
+* Desktop Navigation.
+* Mobile Navigation.
+
+Developer phải sử dụng tài liệu để xác định:
+
+* Route Structure.
+* Layout Structure.
+* Navigation Components.
+* Permission-aware Navigation.
+* Context Switching.
+* Page Components.
+* Deep Linking.
+* Shared Page Patterns.
+
+⸻
+
+20. FINAL INFORMATION ARCHITECTURE DECISIONS
+
+Các quyết định kiến trúc thông tin được đề xuất khóa cho phiên bản 1.0:
+
+Area	Decision
+Navigation Style	Sidebar + Topbar
+Navigation Model	Business-oriented
+Main Hierarchy	Module → Page → Detail
+Primary Context	Business
+Secondary Context	Store/Branch
+Navigation Permission	Role + Scope based
+Page Architecture	Reusable Page Patterns
+Global Search	Enabled
+Date Filters	Standardized
+Filter Persistence	Context-aware
+Desktop	Primary
+Mobile	Responsive navigation
+Reporting	Dedicated Reports module
+Approvals	Dedicated Approval Center
+Configuration	Dedicated Settings module
+Design Reference	Stripe-inspired SaaS
+
+Final Sitemap Summary
+
+BUSINESS FINANCIAL OS
+|
++-- Overview
+|   +-- Dashboard
+|   +-- Financial Health
+|
++-- Revenue
+|   +-- Overview
+|   +-- Transactions
+|   +-- Categories
+|   +-- Channels
+|   +-- Customers
+|
++-- Expenses
+|   +-- Overview
+|   +-- Transactions
+|   +-- Categories
+|   +-- Cost Analysis
+|   +-- Recurring Expenses
+|   +-- Vendors
+|
++-- Finance
+|   +-- Financial Accounts
+|   +-- Payments
+|   +-- Receivables
+|   +-- Payables
+|   +-- Transfers
+|   +-- Reconciliation
+|   +-- Assets & Liabilities
+|
++-- Inventory
+|   +-- Overview
+|   +-- Items
+|   +-- Stock Movements
+|   +-- Stock Adjustments
+|   +-- COGS
+|
++-- Planning
+|   +-- Budgets
+|   +-- Budget vs Actual
+|   +-- Forecasts
+|   +-- Scenario Analysis
+|   +-- Financial Goals
+|
++-- Reports & Analytics
+|   +-- Financial Overview
+|   +-- Revenue Reports
+|   +-- Expense Reports
+|   +-- Profitability
+|   +-- Cash Flow
+|   +-- Financial Accounts
+|   +-- Receivables
+|   +-- Payables
+|   +-- Tax & Fees
+|   +-- Inventory & COGS
+|   +-- Budget
+|   +-- Financial Position
+|   +-- Financial Ratios
+|   +-- Forecasting
+|   +-- Transaction Registers
+|   +-- Reconciliation
+|   +-- Period Closing
+|   +-- Audit
+|   +-- Custom Reports
+|   +-- Export & Distribution
+|
++-- Organization
+|   +-- Businesses
+|   +-- Stores & Branches
+|   +-- Departments
+|   +-- Projects
+|   +-- Users
+|   +-- Roles & Permissions
+|   +-- Invitations
+|
++-- Approvals
+|   +-- Overview
+|   +-- Pending
+|   +-- Submitted
+|   +-- History
+|
++-- Settings
+    +-- General
+    +-- Financial Configuration
+    +-- Financial Policies
+    +-- Tax & Fees
+    +-- Organization Settings
+    +-- Approval Settings
+    +-- Reporting Settings
+    +-- Notifications
+    +-- Configuration Management
+
+⸻
+
+END OF DOCUMENT
+
+Business Financial OS — Information Architecture & Sitemap Specification v1.0

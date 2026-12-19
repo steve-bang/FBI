@@ -1,0 +1,153 @@
+Được. Với Business Financial OS, bước tiếp theo nên là xây dựng một bộ tài liệu UI/UX Design Specification làm nền tảng trước khi bắt đầu thiết kế trên Figma hoặc triển khai giao diện.
+
+Tôi đề xuất không bắt đầu bằng việc vẽ Dashboard ngay. Trước tiên cần xác định trải nghiệm tổng thể, cấu trúc điều hướng, phân cấp thông tin và cách người dùng thao tác với dữ liệu tài chính. Nếu bỏ qua bước này, sản phẩm rất dễ có nhiều màn hình nhưng thiếu tính nhất quán, đặc biệt khi phải phục vụ cả cửa hàng nhỏ lẫn doanh nghiệp SME.
+
+1. Mục tiêu thiết kế UI/UX
+
+Thiết kế phải giải quyết được 4 bài toán:
+
+* Dễ sử dụng: Chủ cửa hàng không có kiến thức kế toán vẫn có thể ghi nhận và hiểu tình hình tài chính.
+* Đủ chuyên nghiệp: Người quản lý tài chính có thể phân tích doanh thu, chi phí, lợi nhuận, dòng tiền và công nợ.
+* Có khả năng mở rộng: Hỗ trợ nhiều ngành nghề, nhiều chi nhánh, nhiều cấp quản lý mà không phải thiết kế lại toàn bộ.
+* Nhất quán: Các module sử dụng chung quy tắc về bảng dữ liệu, biểu mẫu, bộ lọc, biểu đồ, trạng thái và thao tác.
+
+2. Bộ tài liệu UI/UX cần chuẩn bị
+
+Tôi đề xuất chia thành 8 phần:
+
+* UX Strategy & Design Principles
+    Định hướng trải nghiệm, đối tượng người dùng, UX principles, mức độ phức tạp và triết lý thiết kế.
+* Information Architecture (IA)
+    Sitemap, module hierarchy, navigation, phân cấp menu và cấu trúc trang.
+* User Roles & User Journeys
+    Personas, quyền hạn, các hành trình chính và các tình huống sử dụng thực tế.
+* Core UX Flows
+    Luồng tạo doanh thu, chi phí, thanh toán, thu hồi công nợ, quản lý tài khoản, xem báo cáo và cấu hình.
+* Design System
+    Màu sắc, typography, spacing, grid, iconography, component, form, table, chart và trạng thái.
+* UI Screen Specification
+    Danh sách màn hình, mục đích, layout, thành phần, dữ liệu, hành động và trạng thái của từng màn hình.
+* Responsive & Mobile UX
+    Quy tắc thiết kế desktop, tablet, mobile web và cách tối ưu thao tác trên màn hình nhỏ.
+* Interaction & Usability Specification
+    Validation, loading, empty state, error state, confirmation, permission, feedback và accessibility.
+
+3. Định hướng trải nghiệm đề xuất
+
+Desktop-first, responsive
+
+Desktop là môi trường làm việc chính cho quản lý và phân tích. Mobile web tập trung vào thao tác nhanh, theo dõi và phê duyệt.
+
+Data-dense nhưng dễ đọc
+
+Sử dụng bảng dữ liệu chuyên nghiệp, bộ lọc rõ ràng, phân cấp thông tin tốt; không nhồi nhét quá nhiều KPI trên một màn hình.
+
+Action-oriented
+
+Các thao tác thường xuyên như tạo khoản thu, khoản chi, ghi nhận thanh toán phải dễ tìm và ít bước.
+
+Progressive disclosure
+
+Người dùng chỉ nhìn thấy những thông tin cần thiết ở bước hiện tại. Các trường nâng cao và cấu hình chuyên sâu được mở rộng khi cần.
+
+4. Thứ tự triển khai tôi khuyến nghị
+
+Không nên làm cả 8 phần cùng lúc. Nên triển khai theo trình tự sau:
+
+Giai đoạn	Nội dung	Kết quả
+1	UX Foundation	Xác định nguyên tắc và trải nghiệm sản phẩm
+2	Information Architecture	Hoàn thiện Sitemap và Navigation
+3	User Journey & UX Flow	Xác định luồng thao tác chính
+4	Wireframe	Phác thảo cấu trúc các màn hình
+5	Design System	Xây dựng ngôn ngữ thiết kế và component
+6	High-fidelity UI	Thiết kế giao diện hoàn chỉnh trên Figma
+7	Responsive & Interaction	Hoàn thiện trải nghiệm đa thiết bị
+8	Design Handoff	Bàn giao đặc tả cho đội phát triển
+
+Lưu ý: Design System có thể được xây dựng song song với Wireframe ở giai đoạn đầu, sau đó hoàn thiện khi đã kiểm chứng các màn hình chính.
+
+5. Đề xuất cấu trúc sản phẩm
+
+Dựa trên các module nghiệp vụ và báo cáo đã xây dựng, tôi đề xuất sitemap cấp cao ban đầu như sau:
+
+Business Financial OS
+
+PROPOSED INFORMATION ARCHITECTURE
+
+Overview
+
+DashboardFinancial Health
+
+Transactions
+
+RevenueExpensesPaymentsTransfersTransaction Register
+
+Finance
+
+Financial AccountsReceivablesPayablesAssets & Liabilities
+
+Inventory
+
+Products & ItemsStock MovementsCOGS
+
+Planning
+
+BudgetsForecastsFinancial Goals
+
+Reports & Analytics
+
+Financial ReportsProfitabilityCash FlowTax & Fees
+
+Organization
+
+Businesses & BranchesDepartmentsUsers & Roles
+
+Settings
+
+Categories & ClassificationsFinancial PoliciesTax ConfigurationApproval WorkflowsGeneral Settings
+
+Đây mới là cấu trúc cấp cao để thảo luận, chưa phải sitemap cuối cùng. Ví dụ, một số chức năng có thể cần gộp hoặc tách tùy theo vai trò người dùng và tần suất sử dụng.
+
+6. Một số nguyên tắc thiết kế cần chốt
+
+Tôi đề xuất các quyết định ban đầu:
+
+Hạng mục	Định hướng
+Design style	Modern SaaS, Minimal, Professional
+Layout	Sidebar + Topbar + Main Content
+Primary platform	Desktop Web
+Secondary platform	Mobile Web
+UI language	Hỗ trợ tiếng Việt và tiếng Anh
+Color	Neutral foundation + một màu thương hiệu chủ đạo
+Typography	Sans-serif, ưu tiên khả năng đọc số liệu
+Data visualization	Charts kết hợp bảng dữ liệu
+Form design	Progressive disclosure
+Navigation	Theo module nghiệp vụ
+Dashboard	Cá nhân hóa theo quyền và vai trò
+
+Đặc biệt, tôi muốn nhấn mạnh một điểm: không nên thiết kế sản phẩm như một phần mềm kế toán truyền thống. Nên thiết kế theo hướng Financial Management Platform: người dùng nhìn thấy tình hình kinh doanh, biết vấn đề nằm ở đâu và có thể thực hiện hành động ngay.
+
+7. Bước đầu tiên: UX Foundation
+
+Tôi đề xuất tài liệu đầu tiên sẽ có tên:
+
+Business Financial OS – UX Strategy & Design Foundation v1.0
+
+Nội dung sẽ gồm:
+
+* Product UX Vision.
+* Target Users & Personas.
+* User Goals & Pain Points.
+* UX Principles.
+* Design Philosophy.
+* Information Hierarchy.
+* Navigation Principles.
+* Desktop & Mobile Experience Strategy.
+* Accessibility & Usability Standards.
+* UX Success Metrics.
+
+Sau đó chúng ta mới xây dựng Information Architecture chi tiết và User Journey.
+
+Tôi đề xuất giữ định hướng thiết kế theo phong cách Stripe / Linear / modern enterprise SaaS: sạch, tinh gọn, chuyên nghiệp, dữ liệu rõ ràng và không mang cảm giác của phần mềm kế toán cũ.
+
+Bước tiếp theo, tôi sẽ xây dựng hoàn chỉnh tài liệu UX Strategy & Design Foundation v1.0, dùng làm nền tảng thống nhất cho toàn bộ quá trình thiết kế UI/UX.

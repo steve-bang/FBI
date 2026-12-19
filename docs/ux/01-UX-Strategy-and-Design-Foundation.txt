@@ -1,0 +1,1836 @@
+BUSINESS FINANCIAL OS
+
+UX Strategy & Design Foundation
+
+Version: 1.0
+Document Type: UX Strategy & Product Design Foundation
+Product: Business Financial OS
+Design Direction: Stripe-inspired Modern Enterprise SaaS
+Primary Platform: Desktop Web
+Secondary Platform: Mobile Web
+Product Scope: Universal Business Financial Management
+Accounting Scope: Management Accounting
+Tax Scope: Tax Tracking
+
+⸻
+
+1. Document Overview
+
+1.1. Purpose
+
+Tài liệu này xác định chiến lược trải nghiệm người dùng (UX Strategy) và những nguyên tắc thiết kế nền tảng cho Business Financial OS.
+
+Mục tiêu là tạo ra một định hướng thống nhất để tất cả các hoạt động thiết kế UI/UX sau này đều tuân theo cùng một triết lý, bao gồm:
+
+* Product discovery và UX research.
+* Information Architecture.
+* User Journey và User Flow.
+* Wireframe và prototype.
+* Design System.
+* UI Component Library.
+* Screen Design.
+* Responsive Design.
+* Interaction Design.
+* Design Handoff cho đội phát triển.
+
+Tài liệu này đóng vai trò là nguồn tham chiếu UX cấp cao. Những tài liệu thiết kế chi tiết sau này không được tự ý mâu thuẫn với các nguyên tắc đã được xác định ở đây.
+
+1.2. Product Overview
+
+Business Financial OS là nền tảng quản lý tài chính dành cho doanh nghiệp, cửa hàng và các đơn vị kinh doanh thuộc nhiều ngành nghề.
+
+Sản phẩm giúp người dùng:
+
+* Theo dõi doanh thu và chi phí.
+* Quản lý dòng tiền và tài khoản tài chính.
+* Quản lý khoản phải thu và phải trả.
+* Theo dõi lợi nhuận và hiệu quả kinh doanh.
+* Quản lý chi phí, giá vốn và hàng tồn kho cơ bản.
+* Theo dõi thuế và phí.
+* Lập ngân sách và dự báo tài chính.
+* Phân tích hiệu quả theo chi nhánh, bộ phận, danh mục và kênh kinh doanh.
+* Theo dõi tình hình tài chính thông qua báo cáo và dashboard.
+
+Sản phẩm không được định vị đơn thuần là phần mềm ghi chép thu chi hoặc phần mềm kế toán truyền thống.
+
+Product positioning:
+
+Business Financial OS là hệ thống quản trị tài chính kinh doanh giúp doanh nghiệp hiểu rõ tình hình tài chính, kiểm soát hoạt động và đưa ra quyết định dựa trên dữ liệu.
+
+1.3. UX Vision
+
+Make business finances clear, actionable, and accessible.
+
+Biến dữ liệu tài chính phức tạp thành thông tin dễ hiểu, dễ kiểm soát và có thể hành động.
+
+Người dùng không cần phải hiểu sâu về kế toán mới có thể sử dụng sản phẩm. Tuy nhiên, những người làm quản lý tài chính vẫn phải có đủ công cụ để phân tích và kiểm soát chuyên sâu.
+
+1.4. Design Direction
+
+Stripe-inspired Modern Enterprise SaaS
+
+Tham khảo ngôn ngữ thiết kế và trải nghiệm của Stripe, kết hợp với sự tinh gọn trong các sản phẩm SaaS hiện đại như Linear.
+
+Các đặc điểm:
+
+* Clean and minimal.
+* Professional and trustworthy.
+* Data-driven.
+* Structured information hierarchy.
+* Consistent component system.
+* Subtle visual treatments.
+* Clear interaction patterns.
+* Efficient workflows.
+* High information readability.
+
+Stripe là nguồn tham chiếu thiết kế chính, không phải tài sản thương hiệu để sao chép.
+
+⸻
+
+2. Product UX Goals
+
+2.1. Primary UX Goals
+
+UXG-001: Financial Clarity
+
+Người dùng phải hiểu được tình hình tài chính mà không cần phải tự tổng hợp nhiều nguồn dữ liệu.
+
+Ví dụ:
+
+* Doanh thu trong kỳ là bao nhiêu?
+* Chi phí đang tăng hay giảm?
+* Lợi nhuận thực tế như thế nào?
+* Tiền hiện có trong các tài khoản là bao nhiêu?
+* Bao nhiêu tiền khách hàng còn nợ?
+* Doanh nghiệp còn những khoản phải thanh toán nào?
+* Những khoản chi nào đang ảnh hưởng lớn nhất đến lợi nhuận?
+
+UXG-002: Operational Efficiency
+
+Các nghiệp vụ thường xuyên phải được thực hiện nhanh chóng.
+
+Ví dụ:
+
+* Ghi nhận doanh thu.
+* Ghi nhận chi phí.
+* Ghi nhận thanh toán.
+* Thu hồi công nợ.
+* Tạo giao dịch chuyển tiền.
+* Tra cứu giao dịch.
+* Xuất báo cáo.
+
+UXG-003: Analytical Capability
+
+Người dùng có thể chuyển từ dữ liệu tổng quan sang phân tích chi tiết.
+
+Ví dụ:
+
+Dashboard → Revenue → Revenue by Category → Transaction Details.
+
+Người dùng không nên phải quay lại nhiều màn hình hoặc thực hiện nhiều thao tác tìm kiếm thủ công để hiểu một con số.
+
+UXG-004: Scalability
+
+Hệ thống phải hỗ trợ nhiều cấp độ vận hành:
+
+* Một cửa hàng nhỏ.
+* Một doanh nghiệp có nhiều cửa hàng.
+* Doanh nghiệp có nhiều bộ phận.
+* Doanh nghiệp có nhiều người quản lý.
+* Doanh nghiệp có nhu cầu phân tích tài chính chuyên sâu.
+
+UX không được phụ thuộc vào một ngành nghề hoặc một mô hình kinh doanh cố định.
+
+UXG-005: Trust & Financial Accuracy
+
+Giao diện phải giúp người dùng tin tưởng dữ liệu tài chính.
+
+Mọi thông tin quan trọng cần có:
+
+* Định nghĩa rõ ràng.
+* Khoảng thời gian áp dụng.
+* Đơn vị tiền tệ.
+* Trạng thái dữ liệu.
+* Nguồn dữ liệu khi cần thiết.
+* Khả năng truy xuất giao dịch gốc.
+* Phân biệt số liệu thực tế, ước tính và dự báo.
+
+Không được dùng giao diện đẹp để che giấu sự thiếu chính xác của dữ liệu.
+
+⸻
+
+3. Target Users & Personas
+
+Sản phẩm phục vụ nhiều đối tượng, nhưng không nên thiết kế một giao diện hoàn toàn riêng cho từng nhóm.
+
+Thay vào đó, sử dụng một hệ thống giao diện thống nhất với khả năng phân quyền, cấu hình và hiển thị thông tin theo vai trò.
+
+3.1. Persona A — Business Owner
+
+Vai trò: Chủ doanh nghiệp, chủ cửa hàng.
+
+Đặc điểm:
+
+* Có thể không có kiến thức kế toán chuyên sâu.
+* Quan tâm đến doanh thu, chi phí, lợi nhuận và tiền mặt.
+* Thường xuyên kiểm tra hoạt động kinh doanh.
+* Muốn nhanh chóng biết doanh nghiệp đang hoạt động tốt hay có vấn đề.
+
+Goals:
+
+* Nắm bắt tình hình tài chính.
+* Biết doanh nghiệp đang lãi hay lỗ.
+* Kiểm soát chi phí.
+* Theo dõi tiền và công nợ.
+* So sánh hiệu quả giữa các kỳ.
+* Phát hiện vấn đề cần xử lý.
+
+Pain Points:
+
+* Dữ liệu phân tán ở nhiều nơi.
+* Không hiểu các thuật ngữ kế toán phức tạp.
+* Khó biết lợi nhuận thực tế.
+* Khó phân biệt doanh thu với tiền đã thu.
+* Không có báo cáo tổng hợp dễ hiểu.
+
+UX Requirements:
+
+* Dashboard trực quan.
+* KPI có tên gọi dễ hiểu.
+* Các chỉ số quan trọng được ưu tiên.
+* Có giải thích cho các chỉ số chuyên môn.
+* Có thể xem chi tiết từ số liệu tổng quan.
+* Cảnh báo rõ ràng khi có vấn đề tài chính.
+
+3.2. Persona B — Accountant / Finance Staff
+
+Vai trò: Nhân viên kế toán quản trị, nhân viên tài chính.
+
+Đặc điểm:
+
+* Thường xuyên nhập và kiểm tra giao dịch.
+* Quan tâm đến tính chính xác của dữ liệu.
+* Làm việc với nhiều danh mục, tài khoản và chứng từ.
+* Cần các công cụ tìm kiếm và lọc dữ liệu chuyên sâu.
+
+Goals:
+
+* Ghi nhận nghiệp vụ chính xác.
+* Kiểm tra giao dịch.
+* Quản lý công nợ.
+* Đối chiếu tài khoản.
+* Theo dõi thuế và phí.
+* Chuẩn bị báo cáo.
+* Kiểm soát giao dịch sai lệch.
+
+Pain Points:
+
+* Nhập liệu nhiều bước.
+* Thiếu thông tin liên kết giữa các giao dịch.
+* Khó tìm kiếm giao dịch cũ.
+* Khó kiểm tra lịch sử chỉnh sửa.
+* Báo cáo không đồng nhất với dữ liệu giao dịch.
+
+UX Requirements:
+
+* Data tables chuyên nghiệp.
+* Bộ lọc nâng cao.
+* Tìm kiếm nhanh.
+* Form nhập liệu có cấu trúc.
+* Validation rõ ràng.
+* Audit trail.
+* Export dữ liệu.
+* Drill-down từ báo cáo đến giao dịch.
+
+3.3. Persona C — Finance Manager
+
+Vai trò: Quản lý tài chính, quản lý kế toán.
+
+Goals:
+
+* Phân tích hiệu quả kinh doanh.
+* Theo dõi P&L.
+* Kiểm soát dòng tiền.
+* Theo dõi công nợ.
+* Phân tích chi phí.
+* Lập ngân sách.
+* Đánh giá hiệu quả chi nhánh và bộ phận.
+
+UX Requirements:
+
+* Dashboard phân tích.
+* Báo cáo đa chiều.
+* Period comparison.
+* Advanced filters.
+* Budget vs Actual.
+* Financial forecasting.
+* Approval workflows.
+* Period closing và audit.
+
+3.4. Persona D — Branch Manager
+
+Vai trò: Quản lý chi nhánh hoặc cửa hàng.
+
+Goals:
+
+* Theo dõi doanh thu chi nhánh.
+* Kiểm soát chi phí.
+* Theo dõi các khoản thu và chi.
+* Quản lý hoạt động tài chính tại đơn vị.
+* So sánh hiệu quả với mục tiêu.
+
+UX Requirements:
+
+* Hiển thị dữ liệu theo phạm vi chi nhánh.
+* Không hiển thị dữ liệu ngoài quyền truy cập.
+* Dashboard theo đơn vị.
+* Báo cáo theo kỳ.
+* Quy trình phê duyệt phù hợp.
+* Thao tác nghiệp vụ nhanh.
+
+3.5. Persona E — Executive / Business Director
+
+Vai trò: Giám đốc, người điều hành doanh nghiệp.
+
+Goals:
+
+* Theo dõi hiệu quả toàn doanh nghiệp.
+* Đánh giá sức khỏe tài chính.
+* So sánh các đơn vị kinh doanh.
+* Theo dõi ngân sách.
+* Phát hiện rủi ro.
+* Đưa ra quyết định chiến lược.
+
+UX Requirements:
+
+* Executive Dashboard.
+* Consolidated reporting.
+* Trend analysis.
+* Profitability analysis.
+* Financial forecasting.
+* Multi-branch comparison.
+* High-level alerts.
+
+3.6. Persona và quyền truy cập
+
+Không mặc định một người dùng chỉ có một vai trò.
+
+Hệ thống phải hỗ trợ:
+
+* Một người có nhiều vai trò.
+* Một vai trò có nhiều quyền.
+* Phạm vi quyền theo Business, Store/Branch và các dimension được cấp phép.
+* Dashboard và navigation được điều chỉnh theo quyền.
+* Quyền xem, tạo, sửa, xóa, duyệt, đăng sổ quản trị và xuất dữ liệu được kiểm soát riêng.
+
+Không được chỉ ẩn nút trên UI rồi xem đó là cơ chế bảo mật. Backend vẫn phải thực thi quyền truy cập.
+
+⸻
+
+4. UX Design Principles
+
+Đây là những nguyên tắc bắt buộc áp dụng trong toàn bộ sản phẩm.
+
+UX-P01 — Clarity Over Complexity
+
+Ưu tiên sự rõ ràng hơn là thể hiện quá nhiều chức năng.
+
+* Không hiển thị tất cả thông tin cùng một lúc.
+* Hạn chế thuật ngữ chuyên môn khi không cần thiết.
+* Các chỉ số phải có định nghĩa.
+* Nội dung quan trọng phải có thứ tự ưu tiên.
+* Không tạo nhiều cấp menu không cần thiết.
+
+UX-P02 — Professional Simplicity
+
+Giao diện phải đơn giản nhưng không được thiếu chiều sâu.
+
+Đơn giản không đồng nghĩa với:
+
+* Ít dữ liệu.
+* Ít tính năng.
+* Chỉ có những biểu đồ cơ bản.
+* Loại bỏ các công cụ chuyên nghiệp.
+
+Thay vào đó, giao diện phải tổ chức thông tin tốt để người dùng dễ tiếp cận các chức năng nâng cao.
+
+UX-P03 — Data First
+
+Dữ liệu tài chính là nội dung quan trọng nhất.
+
+Mỗi màn hình cần xác định:
+
+1. Người dùng cần biết thông tin gì?
+2. Chỉ số nào quan trọng nhất?
+3. Dữ liệu nào cần so sánh?
+4. Có cần phân tích xu hướng không?
+5. Người dùng có thể thực hiện hành động gì?
+6. Có thể truy xuất nguồn dữ liệu không?
+
+Không tạo biểu đồ chỉ để trang trí.
+
+UX-P04 — Action-Oriented
+
+Mỗi màn hình cần giúp người dùng thực hiện công việc.
+
+Ví dụ:
+
+* Dashboard: xem tình hình và chuyển đến vấn đề cần xử lý.
+* Revenue: ghi nhận doanh thu và quản lý giao dịch.
+* Expenses: kiểm soát chi phí.
+* Receivables: theo dõi và thu hồi công nợ.
+* Reports: phân tích và xuất dữ liệu.
+
+Thông tin và hành động cần được đặt gần nhau.
+
+UX-P05 — Progressive Disclosure
+
+Chỉ hiển thị thông tin cần thiết tại thời điểm người dùng cần.
+
+Ví dụ form tạo chi phí:
+
+Thông tin cơ bản:
+
+* Tên khoản chi.
+* Số tiền.
+* Danh mục.
+* Ngày giao dịch.
+* Tài khoản thanh toán.
+
+Thông tin mở rộng:
+
+* Nhà cung cấp.
+* Chi nhánh.
+* Bộ phận.
+* Dự án.
+* Thuế.
+* Phí.
+* Phân bổ chi phí.
+* Tài liệu đính kèm.
+
+Người dùng có thể mở rộng phần nâng cao mà không bị buộc phải nhập tất cả thông tin ngay từ đầu.
+
+UX-P06 — Consistency Everywhere
+
+Một nghiệp vụ giống nhau phải có cách tương tác nhất quán trong toàn hệ thống.
+
+Ví dụ:
+
+* Bộ lọc ngày phải thống nhất.
+* Trạng thái giao dịch phải có cách hiển thị nhất quán.
+* Form tạo và chỉnh sửa phải dùng cùng quy tắc.
+* Table phải có cùng hành vi cơ bản.
+* Currency formatting phải thống nhất.
+* Modal và drawer phải có mục đích sử dụng rõ ràng.
+
+Không để từng module tự tạo một kiểu giao diện riêng.
+
+UX-P07 — Transparency & Explainability
+
+Người dùng phải hiểu số liệu được hình thành như thế nào.
+
+Ví dụ khi xem Profit:
+
+* Hiển thị kỳ báo cáo.
+* Hiển thị Recognition Basis.
+* Giải thích Gross Profit và Net Profit.
+* Cho phép xem các thành phần cấu thành.
+* Liên kết đến giao dịch nguồn.
+
+Khi dữ liệu là ước tính hoặc dự báo, phải thể hiện rõ trạng thái đó.
+
+UX-P08 — Safe Financial Operations
+
+Các thao tác ảnh hưởng đến dữ liệu tài chính phải được thiết kế cẩn thận.
+
+Ví dụ:
+
+* Posting.
+* Reversal.
+* Refund.
+* Payment.
+* Period Closing.
+* Reopening Period.
+* Approval.
+
+Cần có confirmation phù hợp, cảnh báo hậu quả và thông tin về trạng thái giao dịch.
+
+Không được cho phép người dùng vô tình sửa hoặc xóa dữ liệu tài chính đã ghi nhận mà không có cơ chế kiểm soát.
+
+UX-P09 — Responsive by Design
+
+Desktop và mobile không chỉ là cùng một giao diện được thu nhỏ.
+
+Desktop ưu tiên:
+
+* Phân tích dữ liệu.
+* Bảng nhiều cột.
+* Quản lý nghiệp vụ.
+* Cấu hình.
+* Báo cáo chuyên sâu.
+
+Mobile ưu tiên:
+
+* Theo dõi tình hình.
+* Xem thông báo.
+* Ghi nhận giao dịch nhanh.
+* Tra cứu.
+* Phê duyệt.
+* Xem báo cáo tổng quan.
+
+UX-P10 — Accessible & Inclusive
+
+Giao diện phải có khả năng sử dụng tốt đối với người dùng có nhu cầu và trình độ công nghệ khác nhau.
+
+* Không dùng màu sắc làm tín hiệu duy nhất.
+* Có nhãn và trạng thái rõ ràng.
+* Độ tương phản tốt.
+* Có focus state.
+* Có keyboard navigation.
+* Form có label rõ ràng.
+* Thông báo lỗi phải giải thích được cách khắc phục.
+
+⸻
+
+5. Design Philosophy — Stripe-inspired
+
+5.1. Core Design Philosophy
+
+Business Financial OS sẽ áp dụng ngôn ngữ thiết kế lấy cảm hứng từ Stripe.
+
+Các đặc điểm cần đạt:
+
+Dimension	Design Direction
+Visual Style	Clean, minimal, premium
+Layout	Structured and spacious
+Typography	Modern, readable, hierarchical
+Color	Neutral foundation with restrained accents
+Borders	Subtle and consistent
+Shadows	Minimal, purposeful
+Cards	Functional, not decorative
+Tables	High readability, data-dense
+Charts	Analytical and restrained
+Forms	Structured and predictable
+Interaction	Subtle and responsive
+Navigation	Clear and compact
+
+5.2. Visual Characteristics
+
+Background
+
+Ưu tiên các màu nền trung tính:
+
+* White.
+* Very light gray.
+* Subtle neutral surfaces.
+
+Tránh sử dụng nhiều màu nền mạnh trên cùng một trang.
+
+Borders
+
+* Đường viền nhẹ.
+* Phân cách nội dung bằng spacing và border.
+* Không lạm dụng shadow.
+* Border phải có tính nhất quán.
+
+Cards
+
+Card được dùng để nhóm nội dung có quan hệ với nhau.
+
+Không tạo card cho mọi thành phần chỉ để trang trí.
+
+Typography
+
+Phải có hierarchy rõ ràng giữa:
+
+* Page Title.
+* Section Title.
+* Card Title.
+* KPI Value.
+* Body Text.
+* Label.
+* Caption.
+* Metadata.
+
+Số liệu tài chính cần dễ đọc, đặc biệt đối với số lớn, số âm và tỷ lệ phần trăm.
+
+Icons
+
+* Sử dụng một bộ icon thống nhất.
+* Ưu tiên icon đơn giản.
+* Không dùng icon chỉ để trang trí.
+* Icon hành động cần có tooltip khi nhãn không đủ rõ.
+
+5.3. Stripe Reference Usage
+
+Các sản phẩm và khu vực giao diện của Stripe có thể được sử dụng làm reference cho:
+
+* Dashboard layout.
+* Navigation.
+* Payment and transaction tables.
+* Search and filters.
+* Forms.
+* Analytics.
+* Settings.
+* Account management.
+* Notifications.
+* Detail pages.
+
+Nguồn tham khảo chính thức:
+
+* Stripe Dashboard: https://dashboard.stripe.com/
+* Stripe Documentation: https://docs.stripe.com/
+* Stripe Design: https://stripe.com/
+
+Các reference này phục vụ nghiên cứu trải nghiệm. Không sao chép nguyên trạng logo, nhận diện thương hiệu, nội dung độc quyền hoặc tài sản thiết kế của Stripe.
+
+5.4. Product Brand Independence
+
+Business Financial OS cần có:
+
+* Logo riêng.
+* Brand identity riêng.
+* Brand color riêng.
+* Design tokens riêng.
+* Typography configuration riêng.
+* Component library riêng.
+
+Stripe-inspired không có nghĩa là sử dụng logo hoặc nhận diện màu thương hiệu Stripe làm nhận diện chính thức.
+
+⸻
+
+6. Information Hierarchy
+
+6.1. Global Information Hierarchy
+
+Các màn hình cần tổ chức theo thứ tự ưu tiên:
+
+Level 1 — Business Context
+
+* Business.
+* Store/Branch.
+* Reporting Period.
+* Currency.
+* Current User.
+
+Level 2 — Primary Information
+
+* KPI.
+* Financial Summary.
+* Transaction Summary.
+* Financial Status.
+
+Level 3 — Analytical Information
+
+* Charts.
+* Comparisons.
+* Trends.
+* Breakdowns.
+* Ratios.
+
+Level 4 — Operational Information
+
+* Transaction Tables.
+* Detailed Records.
+* Actions.
+* Filters.
+* Statuses.
+
+Level 5 — Supporting Information
+
+* Metadata.
+* Notes.
+* Attachments.
+* Audit History.
+* Configuration Details.
+
+Không phải tất cả màn hình đều cần đủ năm cấp. Hierarchy phải được xác định theo mục đích của từng màn hình.
+
+6.2. Page Information Hierarchy
+
+Cấu trúc tiêu chuẩn:
+
+1. Breadcrumb hoặc page context.
+2. Page title.
+3. Page description nếu cần.
+4. Primary actions.
+5. Global hoặc page-level filters.
+6. Main information.
+7. Supporting information.
+8. Secondary actions.
+
+Không bắt buộc mọi màn hình đều có cùng một layout cứng nhắc. Tuy nhiên, các thành phần cùng loại phải nhất quán.
+
+6.3. Financial Information Hierarchy
+
+Khi hiển thị thông tin tài chính, cần ưu tiên:
+
+1. Amount.
+2. Financial Meaning.
+3. Time Period.
+4. Comparison.
+5. Status.
+6. Source / Breakdown.
+
+Ví dụ không chỉ hiển thị:
+
+250.000.000 ₫
+
+Mà phải cho biết:
+
+* Đây là doanh thu hay dòng tiền?
+* Tính trong khoảng thời gian nào?
+* Theo cơ sở ghi nhận nào?
+* So với kỳ trước như thế nào?
+* Có thể xem những giao dịch nào tạo nên số liệu?
+
+6.4. Distinction of Financial Concepts
+
+Đây là yêu cầu UX đặc biệt quan trọng.
+
+Không được dùng những thuật ngữ gây nhầm lẫn:
+
+Concept	UI phải phân biệt
+Revenue	Doanh thu được ghi nhận
+Collection	Tiền đã thu từ khách hàng
+Expense	Chi phí được ghi nhận
+Payment	Tiền đã thanh toán
+Profit	Lợi nhuận
+Cash Flow	Dòng tiền
+Inventory Purchase	Mua hàng tồn kho
+COGS	Giá vốn hàng đã bán
+Loan Receipt	Tiền vay nhận được
+Owner Contribution	Vốn chủ sở hữu góp vào
+
+Đối với các báo cáo, cần phân biệt rõ:
+
+* Accrual View: dựa trên thời điểm ghi nhận doanh thu và chi phí.
+* Cash View: dựa trên dòng tiền thực tế.
+
+Không gọi Cash View là báo cáo P&L theo chuẩn kế toán.
+
+⸻
+
+7. Navigation Strategy
+
+7.1. Navigation Philosophy
+
+Navigation cần:
+
+* Dễ hiểu.
+* Dễ tìm.
+* Có cấu trúc.
+* Không quá nhiều cấp.
+* Nhất quán giữa các module.
+* Có khả năng mở rộng.
+
+Ưu tiên Sidebar Navigation kết hợp Topbar.
+
+7.2. Global Layout
+
+Layout tổng thể gồm:
+
+Sidebar
+
+* Brand Logo.
+* Primary Navigation.
+* Module Groups.
+* Collapse / Expand.
+* Settings entry.
+
+Topbar
+
+* Business / Store Selector.
+* Global Search.
+* Date Context khi phù hợp.
+* Notifications.
+* Help.
+* User Profile.
+
+Main Content
+
+* Breadcrumb.
+* Page Header.
+* Actions.
+* Filters.
+* Main Content Area.
+
+Sidebar có thể hỗ trợ chế độ thu gọn để tăng diện tích làm việc.
+
+7.3. Proposed Navigation Structure
+
+Overview
+
+* Dashboard.
+* Financial Health.
+
+Transactions
+
+* Revenue.
+* Expenses.
+* Payments.
+* Transfers.
+* Transaction Register.
+
+Finance
+
+* Financial Accounts.
+* Receivables.
+* Payables.
+* Assets & Liabilities.
+
+Inventory
+
+* Products & Items.
+* Stock Movements.
+* COGS.
+
+Planning
+
+* Budgets.
+* Forecasts.
+* Financial Goals.
+
+Reports & Analytics
+
+* Financial Reports.
+* Profitability.
+* Cash Flow.
+* Tax & Fees.
+
+Organization
+
+* Businesses & Branches.
+* Departments.
+* Users & Roles.
+
+Settings
+
+* Categories & Classifications.
+* Financial Policies.
+* Tax Configuration.
+* Approval Workflows.
+* General Settings.
+
+Đây là cấu trúc navigation cấp cao. Việc nhóm menu cuối cùng cần được kiểm chứng qua Information Architecture và User Journey.
+
+7.4. Navigation Behavior
+
+* Active module phải được nhận diện rõ.
+* Menu con có thể mở rộng hoặc thu gọn.
+* Trạng thái menu cần được duy trì hợp lý khi chuyển trang.
+* Breadcrumb giúp xác định vị trí hiện tại.
+* Không hiển thị module người dùng không có quyền truy cập.
+* Menu không được thay đổi khó hiểu khi đổi Business hoặc Branch.
+* Khi đổi phạm vi dữ liệu, giao diện phải thông báo rõ context hiện tại.
+
+7.5. Global Search
+
+Global Search cần hỗ trợ tra cứu các đối tượng quan trọng:
+
+* Transactions.
+* Customers.
+* Vendors.
+* Financial Accounts.
+* Products.
+* Branches.
+* Reports.
+
+Kết quả phải giới hạn theo quyền truy cập.
+
+⸻
+
+8. Dashboard Experience Strategy
+
+8.1. Dashboard Purpose
+
+Dashboard không phải nơi hiển thị tất cả dữ liệu của hệ thống.
+
+Dashboard phải giúp người dùng trả lời nhanh:
+
+1. Doanh nghiệp đang hoạt động như thế nào?
+2. Tình hình doanh thu và lợi nhuận ra sao?
+3. Tiền hiện có và dòng tiền thế nào?
+4. Có công nợ hoặc nghĩa vụ tài chính nào cần quan tâm?
+5. Vấn đề nào cần xử lý ngay?
+
+8.2. Dashboard Structure
+
+Đề xuất các khu vực:
+
+A. Page Context
+
+* Business selector.
+* Store/Branch selector.
+* Reporting period.
+* Comparison period.
+
+B. Financial Overview
+
+* Revenue.
+* Expenses.
+* Gross Profit.
+* Operating Profit.
+* Net Profit.
+
+Các KPI cần thể hiện đúng cơ sở ghi nhận.
+
+C. Cash Position
+
+* Total Cash Balance.
+* Cash Inflows.
+* Cash Outflows.
+* Net Cash Flow.
+
+D. Revenue & Expense Trends
+
+* Revenue Trend.
+* Expense Trend.
+* Profit Trend.
+
+E. Receivables & Payables
+
+* Outstanding Receivables.
+* Outstanding Payables.
+* Overdue Amounts.
+
+F. Financial Insights
+
+* Major Expense Categories.
+* Revenue Breakdown.
+* Profitability by Branch.
+* Budget Variance.
+
+G. Action Center
+
+* Pending Approvals.
+* Overdue Receivables.
+* Upcoming Payments.
+* Financial Warnings.
+
+8.3. Dashboard Personalization
+
+Dashboard có thể thay đổi theo:
+
+* User Role.
+* Business Scope.
+* Store/Branch Scope.
+* Permission.
+* Available Modules.
+* Configured Financial Dimensions.
+
+Cho phép mở rộng khả năng tùy chỉnh widget trong các giai đoạn sau.
+
+Không được để người dùng tùy chỉnh widget khiến các chỉ số tài chính mất định nghĩa hoặc sai lệch.
+
+8.4. Dashboard States
+
+Phải thiết kế:
+
+* Loading.
+* Empty.
+* No Data.
+* Partial Data.
+* Error.
+* Permission Restricted.
+* No Previous Period Data.
+* Forecast Available.
+* Forecast Unavailable.
+
+Phải phân biệt giá trị bằng 0 với dữ liệu chưa có hoặc không áp dụng.
+
+⸻
+
+9. Interaction & Workflow Strategy
+
+9.1. Core Interaction Patterns
+
+Các pattern chính:
+
+* Page Navigation.
+* Dropdown.
+* Select.
+* Date Picker.
+* Search.
+* Filter.
+* Sorting.
+* Pagination.
+* Tabs.
+* Modal.
+* Drawer.
+* Tooltip.
+* Popover.
+* Confirmation Dialog.
+* Toast / Notification.
+* Inline Editing.
+* Expandable Section.
+* Table Row Actions.
+
+Mỗi pattern phải có cách hoạt động nhất quán trong Design System.
+
+9.2. Form Experience
+
+Form là một trong những thành phần được sử dụng nhiều nhất.
+
+Nguyên tắc:
+
+* Chia nhóm trường theo mục đích.
+* Các trường bắt buộc phải được nhận diện.
+* Label không được phụ thuộc hoàn toàn vào placeholder.
+* Validation ngay khi phù hợp.
+* Thông báo lỗi cụ thể.
+* Hỗ trợ giá trị mặc định từ cấu hình.
+* Hỗ trợ dữ liệu được kế thừa từ Business hoặc Store.
+* Có thể mở rộng trường nâng cao.
+* Không xóa dữ liệu người dùng đã nhập khi có lỗi.
+* Có cơ chế cảnh báo khi rời form chưa lưu.
+
+Financial Amount Input
+
+Các trường tiền tệ cần hỗ trợ:
+
+* Currency symbol/code.
+* Thousands separator.
+* Decimal precision theo currency.
+* Negative amount khi nghiệp vụ cho phép.
+* Clear validation.
+* Proper formatting.
+
+Không lưu số tiền bằng cách dựa vào chuỗi hiển thị đã format.
+
+9.3. Table Experience
+
+Data table là thành phần trọng tâm.
+
+Các chức năng tiêu chuẩn:
+
+* Sorting.
+* Filtering.
+* Search.
+* Pagination.
+* Column visibility.
+* Column resizing khi phù hợp.
+* Row selection.
+* Bulk actions khi an toàn.
+* Export.
+* Row detail.
+* Status indicators.
+* Empty state.
+* Loading state.
+
+Table Density
+
+Hỗ trợ mật độ dữ liệu phù hợp:
+
+* Comfortable.
+* Compact.
+
+Không làm bảng quá chật khiến dữ liệu khó đọc.
+
+Table Navigation
+
+Người dùng phải dễ dàng chuyển từ:
+
+Table Row → Transaction Detail → Related Payments → Related Receivable/Payable → Audit History.
+
+9.4. Financial Detail Page
+
+Các đối tượng tài chính quan trọng nên có trang chi tiết riêng.
+
+Ví dụ Transaction Detail:
+
+* Transaction Summary.
+* Financial Information.
+* Payment Status.
+* Related Accounts.
+* Related Documents.
+* Related Transactions.
+* Audit History.
+* Available Actions.
+
+Thông tin phải được nhóm theo logic nghiệp vụ thay vì hiển thị thành một danh sách dài.
+
+9.5. Confirmation Strategy
+
+Không phải mọi thao tác đều cần confirmation.
+
+Action	UX Behavior
+View	Không cần xác nhận
+Search	Không cần xác nhận
+Filter	Không cần xác nhận
+Create Draft	Thông báo kết quả
+Edit Draft	Thông báo kết quả
+Delete Draft	Confirmation tùy mức độ ảnh hưởng
+Post Transaction	Confirmation theo nghiệp vụ
+Reverse Transaction	Confirmation + lý do
+Refund	Confirmation + thông tin số tiền
+Close Period	Confirmation + kiểm tra điều kiện
+Reopen Period	Confirmation + cảnh báo hậu quả
+
+9.6. Status Design
+
+Trạng thái phải được biểu diễn bằng:
+
+* Text label.
+* Appropriate visual indicator.
+* Tooltip hoặc explanation khi cần.
+
+Không chỉ dùng màu sắc.
+
+Các nhóm trạng thái gồm:
+
+* Draft.
+* Pending Approval.
+* Approved.
+* Posted.
+* Reversed.
+* Cancelled.
+* Unpaid.
+* Partially Paid.
+* Paid.
+* Overdue.
+* Settled.
+
+Financial Event Status và Payment Status phải là hai thông tin riêng biệt, không gộp thành một trạng thái duy nhất.
+
+⸻
+
+10. Financial Data Visualization Strategy
+
+10.1. Core Principle
+
+Biểu đồ phải phục vụ phân tích, không chỉ làm giao diện đẹp.
+
+Mỗi chart cần trả lời một câu hỏi cụ thể.
+
+Ví dụ:
+
+* Line Chart: Doanh thu thay đổi theo thời gian như thế nào?
+* Stacked Bar: Cơ cấu doanh thu theo danh mục thay đổi ra sao?
+* Waterfall: Các thành phần nào tạo ra lợi nhuận?
+* Donut: Tỷ trọng chi phí theo danh mục là bao nhiêu?
+* Heatmap: Hoạt động kinh doanh tập trung vào thời điểm nào?
+
+10.2. Chart Guidelines
+
+Chart Type	Primary Usage
+Line	Time-series trends
+Area	Cumulative values and balances
+Bar	Category comparison
+Grouped Bar	Period comparison
+Stacked Bar	Composition over time
+Donut	Category proportions
+Waterfall	Profit bridge
+Combo	Multiple related metrics
+Heatmap	Time-based activity patterns
+Scatter	Relationship analysis
+Treemap	Hierarchical distribution
+Gauge	Progress toward a defined target
+Forecast	Actual versus projected values
+
+10.3. Visualization Rules
+
+* Mỗi chart phải có title rõ ràng.
+* Đơn vị đo phải được thể hiện.
+* Khoảng thời gian phải được xác định.
+* Legend phải dễ hiểu.
+* Không sử dụng quá nhiều màu.
+* Không dùng 3D chart.
+* Không làm sai lệch tỷ lệ trục.
+* Không hiển thị phần trăm khi mẫu số bằng 0.
+* Forecast phải phân biệt với Actual.
+* Zero, Null và N/A phải được phân biệt.
+* Chart và table phải sử dụng cùng nguồn dữ liệu và cùng bộ lọc.
+
+10.4. Chart Interaction
+
+Khi phù hợp, hỗ trợ:
+
+* Hover tooltip.
+* Click data point.
+* Legend toggle.
+* Cross-filter.
+* Drill-down.
+* View underlying records.
+* Export.
+* Fullscreen.
+
+Không phải chart nào cũng cần tất cả các tương tác trên.
+
+⸻
+
+11. Configuration & Multi-Organization UX
+
+Đây là yêu cầu quan trọng vì sản phẩm hỗ trợ nhiều loại hình kinh doanh và nhiều cấp tổ chức.
+
+11.1. Configuration Hierarchy
+
+Hệ thống sử dụng:
+
+System → Business → Store/Branch
+
+* System cung cấp cấu hình mặc định.
+* Business kế thừa và có thể override cấu hình được cho phép.
+* Store/Branch kế thừa Business và có thể override các cấu hình được cho phép.
+* Industry Template là cấu hình khởi tạo, không phải một cấp phân cấp cao hơn.
+
+11.2. UX Requirements
+
+Người dùng phải phân biệt được:
+
+* Inherited Value.
+* Custom Override.
+* System Default.
+* Business Default.
+* Store Override.
+
+Giao diện cấu hình cần hiển thị:
+
+* Current Effective Value.
+* Source of Value.
+* Scope.
+* Override Status.
+* Effective Date.
+* Version.
+* Audit History.
+
+11.3. Inheritance Interaction
+
+Các hành vi:
+
+Inherit
+
+* Sử dụng giá trị từ cấp cha.
+* Hiển thị nguồn kế thừa.
+
+Override
+
+* Cho phép thiết lập giá trị riêng nếu quyền cho phép.
+* Không làm thay đổi cấu hình của cấp cha.
+
+Reset to Inherited
+
+* Xóa override.
+* Khôi phục giá trị kế thừa hiện hành.
+
+Parent Configuration Update
+
+* Các đơn vị còn kế thừa sẽ nhận giá trị mới theo effective policy.
+* Đơn vị có override tiếp tục sử dụng giá trị riêng.
+
+11.4. Financial Configuration Safety
+
+Các thay đổi ảnh hưởng tài chính phải hiển thị:
+
+* Phạm vi ảnh hưởng.
+* Thời điểm hiệu lực.
+* Phiên bản cấu hình.
+* Các giao dịch tương lai bị ảnh hưởng.
+* Ảnh hưởng đến kỳ đã đóng nếu có.
+
+Không được thiết kế hành vi khiến lịch sử tài chính bị thay đổi âm thầm.
+
+⸻
+
+12. Desktop & Mobile Experience Strategy
+
+12.1. Desktop Web — Primary Experience
+
+Desktop là nền tảng chính cho:
+
+* Quản lý nghiệp vụ.
+* Phân tích báo cáo.
+* Quản lý dữ liệu.
+* Cấu hình hệ thống.
+* Đối chiếu.
+* Kiểm soát tài chính.
+
+Desktop Layout
+
+* Persistent Sidebar.
+* Topbar.
+* Main Content.
+* Optional Contextual Panel.
+* Responsive content grid.
+
+Desktop Priorities
+
+* Hiển thị nhiều dữ liệu có tổ chức.
+* Tối ưu khả năng so sánh.
+* Table nhiều cột.
+* Filter linh hoạt.
+* Chart và bảng kết hợp.
+* Keyboard shortcuts khi phù hợp.
+
+12.2. Mobile Web — Secondary Experience
+
+Mobile ưu tiên các tác vụ thường xuyên:
+
+* Xem dashboard.
+* Theo dõi doanh thu và chi phí.
+* Ghi nhận khoản thu/chi.
+* Tra cứu giao dịch.
+* Theo dõi công nợ.
+* Nhận thông báo.
+* Phê duyệt.
+* Xem báo cáo tổng quan.
+
+Mobile Priorities
+
+* Một cột nội dung chính.
+* Navigation phù hợp màn hình nhỏ.
+* Form dễ thao tác bằng một tay.
+* Button có kích thước phù hợp.
+* Filter sử dụng bottom sheet hoặc drawer phù hợp.
+* Tables chuyển sang responsive rows/cards hoặc horizontal scrolling có kiểm soát.
+* Chart được tối ưu cho chiều rộng nhỏ.
+
+Không được ép toàn bộ bảng desktop vào màn hình mobile bằng cách thu nhỏ font chữ.
+
+12.3. Responsive Breakpoints
+
+Các breakpoint ban đầu để tham khảo:
+
+Device	Width
+Small Mobile	320–374 px
+Mobile	375–767 px
+Tablet	768–1023 px
+Small Desktop	1024–1279 px
+Desktop	1280–1439 px
+Large Desktop	1440 px trở lên
+
+Đây là điểm bắt đầu. Breakpoint thực tế phải được điều chỉnh theo nội dung và layout, không chỉ dựa trên tên thiết bị.
+
+12.4. Cross-Device Consistency
+
+Các thiết bị phải dùng chung:
+
+* Brand identity.
+* Design tokens.
+* Component behavior.
+* Financial terminology.
+* Business rules.
+* Permission rules.
+* Data definitions.
+
+Chỉ thay đổi cách trình bày và tương tác theo không gian màn hình.
+
+⸻
+
+13. Accessibility & Usability Standards
+
+13.1. Accessibility Target
+
+Mục tiêu thiết kế là hướng đến WCAG 2.2 Level AA.
+
+Các yêu cầu:
+
+* Text contrast phù hợp.
+* Keyboard accessibility.
+* Visible focus state.
+* Semantic labels.
+* Accessible form errors.
+* Không dùng màu sắc làm tín hiệu duy nhất.
+* Screen reader support ở các thành phần quan trọng.
+* Tooltip và interactive controls có cách truy cập phù hợp.
+
+13.2. Financial Readability
+
+Đặc biệt chú trọng:
+
+* Số tiền không bị cắt.
+* Số âm được thể hiện rõ.
+* Đơn vị tiền tệ thống nhất.
+* Phân cách hàng nghìn.
+* Phân biệt số tiền và phần trăm.
+* Tránh màu chữ quá nhạt đối với dữ liệu quan trọng.
+* Hỗ trợ dữ liệu lớn.
+* Hỗ trợ tên danh mục dài.
+* Hỗ trợ tiếng Việt có dấu và tiếng Anh.
+
+13.3. Localization
+
+Sản phẩm cần hỗ trợ tối thiểu:
+
+* Vietnamese.
+* English.
+
+Localization phải bao gồm:
+
+* Date Format.
+* Number Format.
+* Currency Format.
+* Timezone.
+* Week Start.
+* Financial Calendar.
+* Text Length Adaptation.
+
+Không hardcode định dạng ngày tháng hoặc tiền tệ trong component.
+
+⸻
+
+14. UX States & Feedback Standards
+
+Mỗi màn hình và component cần xác định các trạng thái phù hợp.
+
+14.1. General States
+
+* Default.
+* Hover.
+* Focus.
+* Active.
+* Selected.
+* Disabled.
+* Loading.
+* Success.
+* Warning.
+* Error.
+
+14.2. Data States
+
+* Empty.
+* No Results.
+* No Permission.
+* Partial Data.
+* Stale Data.
+* Unavailable Data.
+* Zero Value.
+* Not Applicable.
+
+14.3. Feedback Principles
+
+Success
+
+* Ngắn gọn.
+* Nêu hành động đã hoàn thành.
+* Cung cấp bước tiếp theo khi cần.
+
+Error
+
+* Nêu vấn đề.
+* Nêu nguyên nhân nếu xác định được.
+* Hướng dẫn khắc phục.
+* Không hiển thị lỗi kỹ thuật nội bộ không cần thiết.
+
+Warning
+
+* Nêu rủi ro.
+* Giải thích hậu quả.
+* Cho phép người dùng đưa ra quyết định có đủ thông tin.
+
+Loading
+
+* Tránh giao diện trống.
+* Dùng skeleton hoặc loading indicator phù hợp.
+* Không hiển thị số liệu giả để lấp chỗ trống.
+
+⸻
+
+15. UX Performance & Quality Expectations
+
+Trải nghiệm cần được thiết kế với hiệu năng thực tế.
+
+15.1. Perceived Performance
+
+* Navigation phản hồi nhanh.
+* Loading state xuất hiện đúng lúc.
+* Không block toàn bộ trang nếu chỉ một khu vực đang tải.
+* Giữ lại context bộ lọc hợp lý khi chuyển màn hình.
+* Không render quá nhiều dữ liệu cùng lúc.
+
+15.2. Data-heavy Interface
+
+Đối với bảng và báo cáo lớn:
+
+* Server-side pagination.
+* Server-side filtering khi phù hợp.
+* Lazy loading.
+* Virtualization khi cần.
+* Progressive loading.
+* Export bất đồng bộ đối với dữ liệu lớn.
+
+15.3. Suggested UX Performance Targets
+
+Các mục tiêu dưới đây là mục tiêu sản phẩm ban đầu, cần được kiểm chứng trong môi trường thực tế.
+
+Metric	Target
+Primary navigation response	Under 1 second perceived response
+Common form interaction	Immediate feedback
+Dashboard initial display	Within 3 seconds under target conditions
+Filter interaction	Under 2 seconds under target conditions
+Table interaction	Responsive without noticeable blocking
+Error feedback	Immediate when locally detectable
+
+Hiệu năng thực tế phụ thuộc vào network, dữ liệu, API và hạ tầng. UX không được cam kết thời gian tuyệt đối khi hệ thống chưa có cơ sở đo lường.
+
+⸻
+
+16. UX Success Metrics
+
+UX cần được đo lường thay vì chỉ đánh giá bằng cảm nhận.
+
+16.1. Usability Metrics
+
+Metric	Objective
+Task Completion Rate	Người dùng hoàn thành tác vụ thành công
+Time on Task	Thời gian hoàn thành tác vụ
+Error Rate	Tỷ lệ thao tác sai
+Form Completion Rate	Tỷ lệ hoàn thành form
+Navigation Success Rate	Khả năng tìm đúng chức năng
+User Satisfaction	Mức độ hài lòng
+
+16.2. Product Adoption Metrics
+
+* Weekly Active Users.
+* Monthly Active Users.
+* Feature Adoption.
+* Dashboard Usage.
+* Report Usage.
+* Transaction Creation.
+* Repeat Usage.
+* Multi-Branch Adoption.
+
+16.3. Suggested Initial Targets
+
+Đây là mục tiêu tham khảo để kiểm chứng sau khi có dữ liệu usability testing, không phải số liệu hiệu năng đã được chứng minh.
+
+Metric	Initial Target
+Core task completion	≥ 90%
+Revenue creation completion	≥ 95%
+Expense creation completion	≥ 95%
+Common task error rate	≤ 5%
+User satisfaction	≥ 4/5
+Dashboard information comprehension	≥ 85%
+
+16.4. Core Usability Test Scenarios
+
+Các tình huống cần kiểm thử:
+
+1. Người dùng mới tạo Business.
+2. Người dùng thiết lập Financial Accounts.
+3. Người dùng ghi nhận doanh thu.
+4. Người dùng ghi nhận chi phí.
+5. Người dùng ghi nhận thanh toán.
+6. Người dùng tìm kiếm giao dịch.
+7. Người dùng xem công nợ khách hàng.
+8. Người dùng xem P&L.
+9. Người dùng xem Cash Flow.
+10. Người dùng so sánh doanh thu giữa hai kỳ.
+11. Người dùng xem báo cáo theo chi nhánh.
+12. Người dùng thay đổi cấu hình kế thừa.
+13. Người dùng xử lý giao dịch cần phê duyệt.
+14. Người dùng sử dụng các chức năng chính trên mobile.
+
+⸻
+
+17. UX Governance & Design Consistency
+
+17.1. Design System as Single Source of Truth
+
+Toàn bộ sản phẩm phải sử dụng chung một Design System.
+
+Không tạo component riêng trong từng module nếu đã có component tương đương.
+
+Các thành phần cần dùng chung:
+
+* Buttons.
+* Inputs.
+* Selects.
+* Date Pickers.
+* Tables.
+* Cards.
+* Modals.
+* Drawers.
+* Tabs.
+* Badges.
+* Tooltips.
+* Charts.
+* Navigation.
+* Notifications.
+* Empty States.
+* Loading States.
+
+17.2. Design Tokens
+
+Mọi giá trị thiết kế quan trọng phải được quản lý bằng Design Tokens.
+
+Ví dụ:
+
+* Color Tokens.
+* Typography Tokens.
+* Spacing Tokens.
+* Radius Tokens.
+* Border Tokens.
+* Shadow Tokens.
+* Layout Tokens.
+* Breakpoint Tokens.
+* Z-index Tokens.
+* Motion Tokens.
+
+Không sử dụng các giá trị màu, spacing hoặc radius tùy tiện trong từng màn hình.
+
+Thông số cụ thể sẽ được quy định trong Stripe-inspired Design System Specification.
+
+17.3. Component Governance
+
+Mỗi component cần xác định:
+
+* Component Name.
+* Purpose.
+* Anatomy.
+* Variants.
+* Sizes.
+* States.
+* Interaction Behavior.
+* Responsive Behavior.
+* Accessibility.
+* Usage Guidelines.
+* Do / Don’t.
+* Design Tokens.
+
+17.4. Design Review Checklist
+
+Trước khi phê duyệt một màn hình, cần kiểm tra:
+
+* Có tuân thủ UX Vision không?
+* Có đúng Design System không?
+* Có hierarchy rõ ràng không?
+* Có sử dụng đúng financial terminology không?
+* Có đủ trạng thái giao diện không?
+* Có responsive không?
+* Có accessibility không?
+* Có đúng permission scope không?
+* Có thể truy xuất dữ liệu nguồn không?
+* Có xử lý empty/error/loading không?
+* Có tái sử dụng component hiện có không?
+
+⸻
+
+18. UX Constraints & Non-Negotiable Rules
+
+Những nguyên tắc sau không được vi phạm trong quá trình thiết kế.
+
+UX-NN-001
+
+Không thiết kế sản phẩm giống phần mềm kế toán truyền thống.
+
+UX-NN-002
+
+Không hy sinh tính chính xác của thông tin tài chính để đổi lấy giao diện đơn giản.
+
+UX-NN-003
+
+Không dùng màu sắc làm cách duy nhất để truyền đạt trạng thái.
+
+UX-NN-004
+
+Không tạo biểu đồ nếu không có mục đích phân tích cụ thể.
+
+UX-NN-005
+
+Không hiển thị số liệu tài chính mà thiếu ngữ cảnh về kỳ báo cáo và cơ sở tính toán khi các thông tin này ảnh hưởng đến cách hiểu số liệu.
+
+UX-NN-006
+
+Không gộp Revenue với Collection, Expense với Payment hoặc Profit với Cash Flow.
+
+UX-NN-007
+
+Không hiển thị số liệu dự báo như dữ liệu thực tế.
+
+UX-NN-008
+
+Không cho phép chỉnh sửa giao dịch đã Posted theo cách phá vỡ lịch sử tài chính.
+
+UX-NN-009
+
+Không để cấu hình tại Store/Branch âm thầm thay đổi cấu hình của Business hoặc System.
+
+UX-NN-010
+
+Không xây dựng một giao diện riêng biệt cho từng ngành nghề nếu có thể giải quyết bằng configuration và reusable components.
+
+UX-NN-011
+
+Không tạo nhiều component có cùng mục đích nhưng hành vi khác nhau giữa các module.
+
+UX-NN-012
+
+Không giả định mọi người dùng đều có cùng quyền truy cập.
+
+UX-NN-013
+
+Không thiết kế mobile bằng cách đơn thuần thu nhỏ desktop.
+
+UX-NN-014
+
+Không sao chép nguyên trạng nhận diện thương hiệu hoặc tài sản độc quyền của Stripe.
+
+UX-NN-015
+
+Không dùng hardcoded labels hoặc category names thay cho cấu hình và localization.
+
+⸻
+
+19. Deliverables & Next Design Phases
+
+Tài liệu UX Strategy & Design Foundation là bước đầu tiên trong quy trình thiết kế.
+
+Các tài liệu tiếp theo:
+
+Phase 1 — UX Foundation
+
+Deliverable: UX Strategy & Design Foundation v1.0.
+
+Trạng thái: Completed.
+
+Phase 2 — Information Architecture
+
+Deliverable: Information Architecture & Sitemap Specification.
+
+Nội dung:
+
+* Module Hierarchy.
+* Navigation Structure.
+* Page Hierarchy.
+* Menu Grouping.
+* Business Context Switching.
+* Permission-based Navigation.
+* Page Inventory.
+
+Phase 3 — User Journey & Core UX Flows
+
+Deliverable: User Journey & UX Flow Specification.
+
+Nội dung:
+
+* User Personas.
+* Task Analysis.
+* End-to-end User Journeys.
+* Revenue Workflow.
+* Expense Workflow.
+* Payment Workflow.
+* Receivable/Payable Workflow.
+* Reporting Workflow.
+* Configuration Workflow.
+* Approval Workflow.
+
+Phase 4 — Design System
+
+Deliverable: Stripe-inspired Design System Specification.
+
+Nội dung:
+
+* Visual Identity.
+* Color Palette.
+* Typography.
+* Spacing.
+* Grid.
+* Layout.
+* Borders.
+* Shadows.
+* Radius.
+* Icons.
+* Motion.
+* Responsive Tokens.
+
+Phase 5 — Component Library
+
+Deliverable: UI Component Library Specification.
+
+Nội dung:
+
+* Navigation Components.
+* Buttons.
+* Inputs.
+* Selects.
+* Tables.
+* Cards.
+* Modals.
+* Drawers.
+* Charts.
+* Status Indicators.
+* Feedback Components.
+* Empty States.
+* Loading States.
+
+Phase 6 — Screen Design
+
+Deliverable: Screen-by-Screen UI Specification.
+
+Nội dung:
+
+* Screen Inventory.
+* Screen Purpose.
+* Layout.
+* Components.
+* Data Requirements.
+* User Actions.
+* States.
+* Permissions.
+* Responsive Behavior.
+
+Phase 7 — Responsive & Interaction
+
+Deliverable: Responsive & Interaction Specification.
+
+Phase 8 — Design Handoff
+
+Deliverable: Design-to-Development Handoff Specification.
+
+⸻
+
+20. Final Design Direction
+
+Business Financial OS sẽ được phát triển theo định hướng:
+
+Stripe-inspired Modern Enterprise SaaS
+
+Visual
+
+* Clean.
+* Minimal.
+* Premium.
+* Professional.
+* Neutral.
+* Consistent.
+
+Experience
+
+* Data-driven.
+* Action-oriented.
+* Transparent.
+* Efficient.
+* Predictable.
+* Scalable.
+
+Product Philosophy
+
+* Easy to understand.
+* Powerful when needed.
+* Financially accurate.
+* Consistent across modules.
+* Flexible across industries.
+
+Platform
+
+* Desktop-first.
+* Mobile-responsive.
+* Web-based.
+
+Design Reference
+
+* Stripe: Primary reference for visual language, component patterns and interaction.
+* Linear: Secondary reference for simplicity, information organization and workflow efficiency.
+
+Final UX Vision:
+
+Business Financial OS không nên tạo cảm giác như người dùng đang làm việc với một phần mềm kế toán phức tạp.
+
+Thay vào đó, người dùng phải cảm nhận rằng họ đang sử dụng một nền tảng SaaS hiện đại, chuyên nghiệp, nơi mọi thông tin tài chính được tổ chức rõ ràng, mọi thao tác đều có logic và mọi quyết định đều được hỗ trợ bởi dữ liệu.
+
+⸻
+
+END OF DOCUMENT
+
+Business Financial OS — UX Strategy & Design Foundation v1.0

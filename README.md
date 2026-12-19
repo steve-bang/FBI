@@ -10,3 +10,9 @@ Bộ tài liệu đặc tả cho Business Financial OS (hệ thống tài chính
 
 ## docs/source/
 Tài liệu gốc: PRD, Configuration-Driven addendum, Business Rules & Financial Scenarios.
+
+## docs/ux/
+Tài liệu UI/UX:
+- [00-UX-Approach-Proposal.txt](docs/ux/00-UX-Approach-Proposal.txt) – đề xuất hướng tiếp cận UI/UX
+- [01-UX-Strategy-and-Design-Foundation.txt](docs/ux/01-UX-Strategy-and-Design-Foundation.txt) – UX Strategy & Design Foundation v1.0
+- [02-Information-Architecture-and-Sitemap.txt](docs/ux/02-Information-Architecture-and-Sitemap.txt) – IA & Sitemap Specification v1.0
