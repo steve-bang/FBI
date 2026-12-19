@@ -1,0 +1,1542 @@
+BUSINESS FINANCIAL OS
+
+DESIGN SYSTEM IMPLEMENTATION BLUEPRINT & AI CODING AGENT INSTRUCTIONS
+
+Document Type: Product Design & Engineering Implementation Specification
+Version: 1.0
+Status: Implementation Ready
+Product: Business Financial OS
+Target Platform: Web + Mobile Web
+Primary Stack: React + TypeScript
+Design Direction: Modern Enterprise SaaS — Stripe-inspired visual language
+
+⸻
+
+PART I — IMPLEMENTATION VISION
+
+1. Purpose
+
+Tài liệu này xác định cách chuyển Design Tokens & Component Library Specification thành một Design System có thể triển khai và sử dụng thực tế trong Business Financial OS.
+
+Tài liệu dành cho:
+
+* Frontend Developers.
+* UI Engineers.
+* AI Coding Agents.
+* Product Designers.
+* Engineering Leads.
+
+Không chỉ yêu cầu tạo giao diện giống thiết kế, Design System cần trở thành một nền tảng UI thống nhất, có khả năng mở rộng và được tái sử dụng xuyên suốt sản phẩm.
+
+2. Implementation Goals
+
+Các mục tiêu bắt buộc:
+
+ID	Goal	Description
+DSG-001	Design Consistency	Mọi màn hình sử dụng chung design tokens và component contracts.
+DSG-002	Reusability	Component được thiết kế để tái sử dụng, không viết lại cho từng page.
+DSG-003	Financial Accuracy	Không làm sai lệch ý nghĩa số liệu, trạng thái và dữ liệu tài chính.
+DSG-004	Responsive	Hỗ trợ Desktop, Tablet và Mobile Web.
+DSG-005	Accessibility	Hướng tới WCAG 2.2 AA.
+DSG-006	Maintainability	Source code có cấu trúc rõ ràng, dễ mở rộng.
+DSG-007	Testability	Component có test và documentation phù hợp.
+DSG-008	AI-Friendly	AI Agent có thể hiểu, tìm kiếm và triển khai theo quy chuẩn.
+DSG-009	Visual Quality	Giao diện hiện đại, tinh gọn, chuyên nghiệp và dễ đọc dữ liệu.
+DSG-010	Controlled Evolution	Mọi thay đổi Design System phải có lý do và không phá vỡ component đang sử dụng.
+
+3. Non-Goals
+
+Trong giai đoạn đầu, không triển khai:
+
+* Một visual page builder.
+* Một theme editor dành cho end users.
+* Hệ thống plugin component bên ngoài.
+* Animation framework phức tạp.
+* Tự xây dựng chart engine.
+* Tự xây dựng toàn bộ primitive accessibility khi thư viện đã hỗ trợ tốt.
+* Dark Mode hoàn chỉnh nếu chưa có yêu cầu MVP.
+
+⸻
+
+PART II — DESIGN SYSTEM ARCHITECTURE
+
+4. Architecture Overview
+
+Design System phải được tổ chức theo bốn tầng:
+
+Design Primitives
+       |
+       v
+Semantic Tokens
+       |
+       v
+Component Tokens
+       |
+       v
+UI Components
+       |
+       v
+Financial Components
+       |
+       v
+Application Pages
+
+4.1 Design Primitives
+
+Các giá trị cơ bản:
+
+* Colors.
+* Typography.
+* Spacing.
+* Radius.
+* Shadows.
+* Borders.
+* Breakpoints.
+* Motion.
+
+Ví dụ:
+
+:root {
+  --primitive-color-indigo-600: #4f46e5;
+  --primitive-color-neutral-900: #171717;
+  --primitive-spacing-4: 16px;
+  --primitive-radius-md: 8px;
+}
+
+4.2 Semantic Tokens
+
+Semantic tokens đại diện cho mục đích sử dụng thay vì giá trị màu cụ thể.
+
+:root {
+  --color-background: var(--primitive-color-neutral-0);
+  --color-foreground: var(--primitive-color-neutral-900);
+  --color-primary: var(--primitive-color-indigo-600);
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #dc2626;
+  --color-border: #e5e7eb;
+  --color-muted: #737373;
+}
+
+4.3 Component Tokens
+
+Component tokens định nghĩa cách một component sử dụng semantic tokens.
+
+Ví dụ:
+
+:root {
+  --button-primary-background: var(--color-primary);
+  --button-primary-foreground: #ffffff;
+  --card-background: var(--color-background);
+  --card-border: var(--color-border);
+  --input-border: var(--color-border);
+  --input-focus-ring: var(--color-primary);
+}
+
+4.4 UI Components
+
+Component phải sử dụng semantic/component tokens, không hardcode màu, spacing hoặc radius trong từng component.
+
+4.5 Financial Components
+
+Đây là tầng đặc thù của Business Financial OS, chứa các component có ngữ nghĩa tài chính:
+
+* FinancialAmount.
+* FinancialStatusBadge.
+* KPICard.
+* FinancialSummary.
+* FinancialImpactPreview.
+* AccountBalanceCard.
+* PaymentStatusSummary.
+* ActivityTimeline.
+
+Financial Components phải tuân thủ Business Rules và Financial Reporting Specification.
+
+5. Technology Stack
+
+Stack đề xuất:
+
+Layer	Technology
+Framework	React
+Language	TypeScript
+Build Tool	Vite
+Styling	CSS Variables + CSS Modules hoặc Tailwind
+Primitive Components	Radix UI hoặc thư viện tương đương
+Icons	Lucide React
+Charts	Recharts
+Form State	React Hook Form
+Validation	Zod
+Documentation	Storybook
+Unit Tests	Vitest
+Component Tests	Testing Library
+E2E Tests	Playwright
+Package Manager	Theo repository hiện có
+
+Nguyên tắc: AI Agent phải kiểm tra repository trước khi chọn hoặc cài đặt dependency. Không tự ý thay đổi framework, package manager hoặc cấu trúc build nếu dự án đã có quyết định trước đó.
+
+⸻
+
+PART III — REPOSITORY STRUCTURE
+
+6. Recommended Project Structure
+
+src/
+├── app/
+│   ├── providers/
+│   ├── router/
+│   ├── layouts/
+│   └── styles/
+│
+├── design-system/
+│   ├── tokens/
+│   │   ├── primitives.css
+│   │   ├── semantic.css
+│   │   ├── components.css
+│   │   ├── typography.css
+│   │   ├── spacing.css
+│   │   └── index.css
+│   │
+│   ├── foundations/
+│   │   ├── colors/
+│   │   ├── typography/
+│   │   ├── spacing/
+│   │   ├── radius/
+│   │   ├── shadows/
+│   │   └── breakpoints/
+│   │
+│   ├── components/
+│   │   ├── button/
+│   │   ├── input/
+│   │   ├── select/
+│   │   ├── checkbox/
+│   │   ├── switch/
+│   │   ├── card/
+│   │   ├── badge/
+│   │   ├── dialog/
+│   │   ├── drawer/
+│   │   ├── table/
+│   │   ├── pagination/
+│   │   ├── tooltip/
+│   │   ├── alert/
+│   │   └── index.ts
+│   │
+│   ├── financial/
+│   │   ├── financial-amount/
+│   │   ├── financial-status-badge/
+│   │   ├── kpi-card/
+│   │   ├── financial-summary/
+│   │   ├── financial-impact-preview/
+│   │   ├── account-balance-card/
+│   │   ├── payment-status-summary/
+│   │   └── index.ts
+│   │
+│   ├── charts/
+│   │   ├── chart-container/
+│   │   ├── chart-tooltip/
+│   │   ├── chart-legend/
+│   │   ├── chart-empty-state/
+│   │   └── index.ts
+│   │
+│   ├── patterns/
+│   │   ├── page-header/
+│   │   ├── filter-bar/
+│   │   ├── data-table/
+│   │   ├── form-layout/
+│   │   ├── empty-state/
+│   │   └── loading-state/
+│   │
+│   ├── hooks/
+│   ├── utils/
+│   └── index.ts
+│
+├── features/
+│   ├── overview/
+│   ├── revenue/
+│   ├── expenses/
+│   ├── finance/
+│   ├── inventory/
+│   ├── planning/
+│   ├── reports/
+│   ├── organization/
+│   └── settings/
+│
+├── shared/
+│   ├── constants/
+│   ├── types/
+│   ├── utils/
+│   └── services/
+│
+└── main.tsx
+
+6.1 Architecture Rules
+
+1. design-system không phụ thuộc vào features.
+2. financial có thể phụ thuộc vào components và foundations.
+3. features được phép sử dụng Design System.
+4. Không đặt component chỉ phục vụ một business module vào thư mục global nếu chưa có nhu cầu tái sử dụng.
+5. Không để business logic của Revenue, Expense hoặc Payment nằm trong generic UI components.
+6. Không để API calls bên trong Design System.
+7. Không để component tự quyết định quyền truy cập dữ liệu.
+8. Mọi component public phải được export qua barrel file phù hợp.
+
+⸻
+
+PART IV — IMPLEMENTATION PHASES
+
+7. Phase 0 — Repository Audit & Preparation
+
+Objective: Hiểu hệ thống hiện tại trước khi viết code.
+
+AI Agent phải:
+
+* Kiểm tra toàn bộ cấu trúc repository.
+* Xác định framework và phiên bản.
+* Kiểm tra package manager.
+* Kiểm tra routing.
+* Kiểm tra global styles.
+* Kiểm tra component hiện có.
+* Kiểm tra các thư viện UI đã được cài đặt.
+* Kiểm tra testing setup.
+* Kiểm tra lint, formatting và TypeScript configuration.
+* Xác định các component hoặc token có thể tái sử dụng.
+
+Deliverables:
+
+docs/
+└── design-system/
+    ├── implementation-audit.md
+    ├── dependency-audit.md
+    └── implementation-plan.md
+
+Acceptance Criteria:
+
+* Không tạo component trùng lặp với component hiện có.
+* Không cài dependency chưa cần thiết.
+* Không thay đổi cấu trúc dự án khi chưa có lý do.
+* Có báo cáo về những phần cần triển khai và những phần đã tồn tại.
+
+8. Phase 1 — Foundation & Design Tokens
+
+Objective: Hoàn thiện toàn bộ nền tảng visual.
+
+Implementation:
+
+1. Color primitives.
+2. Semantic colors.
+3. Typography.
+4. Numeric typography.
+5. Spacing.
+6. Radius.
+7. Border.
+8. Shadow.
+9. Motion.
+10. Breakpoints.
+11. Layout dimensions.
+12. CSS reset.
+13. Theme foundation.
+
+Deliverables:
+
+design-system/tokens/
+design-system/foundations/
+app/styles/
+
+Yêu cầu:
+
+* Token có naming convention nhất quán.
+* Không hardcode màu trong component.
+* Semantic tokens phải được dùng thay cho primitive tokens trong UI.
+* Các trạng thái success, warning, danger và info phải có cả màu nền, màu chữ và màu viền phù hợp.
+* Đảm bảo contrast theo WCAG 2.2 AA.
+* Hỗ trợ thay đổi theme mà không cần sửa từng component.
+
+Acceptance Criteria:
+
+* Tất cả token đã khai báo có giá trị triển khai thực tế.
+* Không có token trùng nghĩa nhưng khác tên mà không có lý do.
+* Có tài liệu token reference.
+* Có trang visual token preview.
+* Kiểm tra contrast cho các cặp màu sử dụng thường xuyên.
+
+9. Phase 2 — Primitive UI Components
+
+Objective: Xây dựng các component cơ bản.
+
+Implementation order:
+
+Priority	Component
+P0	Button
+P0	IconButton
+P0	Input
+P0	NumberInput
+P0	CurrencyInput
+P0	FormField
+P0	Select
+P0	Checkbox
+P0	RadioGroup
+P0	Switch
+P0	Card
+P0	Badge
+P0	Dialog
+P0	Tooltip
+P0	Alert
+P0	Skeleton
+P1	Combobox
+P1	Textarea
+P1	DatePicker
+P1	DateRangePicker
+P1	Drawer
+P1	Popover
+P1	Toast
+P1	Pagination
+P1	Breadcrumb
+P1	Tabs
+
+Mỗi component phải có:
+
+* TypeScript interface.
+* Default variant.
+* Size variants nếu phù hợp.
+* Disabled state.
+* Loading state nếu phù hợp.
+* Error state nếu phù hợp.
+* Keyboard interaction.
+* Accessibility attributes.
+* Responsive behavior.
+* Unit tests.
+* Storybook stories.
+
+10. Phase 3 — Data Display Components
+
+Objective: Xây dựng component phục vụ các màn hình quản trị dữ liệu.
+
+Components:
+
+* DataTable.
+* TableToolbar.
+* TableColumnHeader.
+* TableRowActions.
+* Pagination.
+* EmptyState.
+* LoadingState.
+* ErrorState.
+* SearchInput.
+* FilterBar.
+* DateRangeFilter.
+* SortControl.
+* ViewSelector.
+* ExportAction.
+
+DataTable phải hỗ trợ:
+
+* Sorting.
+* Filtering.
+* Pagination.
+* Row selection.
+* Column visibility.
+* Responsive overflow.
+* Loading state.
+* Empty state.
+* Error state.
+* Row actions.
+* Sticky header khi cần.
+* Server-side pagination/filtering khi dataset lớn.
+
+Không được mặc định tải toàn bộ dữ liệu về client để thực hiện filtering hoặc sorting.
+
+11. Phase 4 — Financial Components
+
+Objective: Xây dựng các component có ý nghĩa tài chính đặc thù.
+
+11.1 FinancialAmount
+
+Responsibilities:
+
+* Format currency.
+* Hiển thị số âm.
+* Hiển thị số 0.
+* Hiển thị giá trị null hoặc chưa xác định.
+* Hỗ trợ currency code.
+* Hỗ trợ precision theo currency.
+* Hỗ trợ compact format khi dashboard yêu cầu.
+* Hỗ trợ negative styling theo context.
+
+Ví dụ:
+
+<FinancialAmount
+  amount="12500000"
+  currency="VND"
+/>
+
+Quy định:
+
+* Không dùng JavaScript floating-point number để thực hiện tính toán tiền tệ.
+* Monetary amount phải được xử lý bằng decimal-safe representation.
+* Không tự ý làm tròn số ở component.
+* Precision và rounding policy phải đến từ domain/configuration.
+* Component chỉ chịu trách nhiệm hiển thị theo dữ liệu đã được chuẩn hóa.
+
+11.2 FinancialStatusBadge
+
+Hỗ trợ các nhóm trạng thái:
+
+Financial Event
+
+* Draft.
+* Pending Approval.
+* Approved.
+* Posted.
+* Reversed.
+* Cancelled.
+
+Payment
+
+* Unpaid.
+* Partially Paid.
+* Paid.
+* Unapplied Credit.
+* Reversed.
+
+Receivable / Payable
+
+* Open.
+* Partially Settled.
+* Settled.
+* Overdue.
+* Disputed.
+* Written Off.
+* Cancelled.
+
+Không được suy luận trạng thái tài chính bằng cách so sánh text hiển thị.
+
+Ví dụ:
+
+<FinancialStatusBadge
+  domain="payment"
+  status="partially_paid"
+/>
+
+Status key phải được chuẩn hóa và ánh xạ sang label, color và semantic meaning.
+
+11.3 KPICard
+
+Hỗ trợ:
+
+* Title.
+* Main value.
+* Currency.
+* Period.
+* Comparison.
+* Trend.
+* Description.
+* Optional chart.
+* Loading state.
+* Error state.
+
+Không tự ý coi mọi chỉ số tăng đều là tốt.
+
+Ví dụ:
+
+* Revenue tăng: thường tích cực.
+* Expense tăng: có thể tiêu cực.
+* Outstanding debt tăng: cần cảnh báo.
+* Cash balance giảm: cần phân tích ngữ cảnh.
+
+Trend interpretation phải được cấu hình theo metric.
+
+11.4 FinancialImpactPreview
+
+Dùng trong các form tạo hoặc chỉnh sửa giao dịch.
+
+Ví dụ:
+
+Revenue:              10,000,000
+Discount:                500,000
+Net Revenue:           9,500,000
+Amount Collected:      5,000,000
+Outstanding:           4,500,000
+
+Mục đích: giúp người dùng hiểu giao dịch ảnh hưởng đến tài chính như thế nào trước khi xác nhận.
+
+11.5 AccountBalanceCard
+
+Hiển thị:
+
+* Account name.
+* Account type.
+* Current balance.
+* Available balance nếu domain hỗ trợ.
+* Currency.
+* Last updated.
+* Account status.
+
+Không tự tính số dư từ một tập giao dịch chưa đầy đủ ở UI.
+
+12. Phase 5 — Charts & Analytics Components
+
+Objective: Tạo chart framework dùng chung cho Reporting & Analytics.
+
+Charts cần hỗ trợ:
+
+* Line.
+* Area.
+* Bar.
+* Grouped Bar.
+* Stacked Bar.
+* Donut.
+* Pie.
+* Waterfall.
+* Combo.
+* Heatmap.
+* Scatter.
+* Treemap.
+* Gauge.
+* Forecast.
+* Sparkline.
+
+Architecture:
+
+ChartContainer
+├── ChartHeader
+├── ChartContent
+│   └── Reusable Chart Renderer
+├── ChartLegend
+├── ChartTooltip
+└── ChartFooter
+
+Requirements:
+
+* Chart phải nhận dữ liệu đã được chuẩn hóa.
+* Tooltip phải hiển thị giá trị chính xác.
+* Đơn vị tiền tệ phải được hiển thị rõ ràng.
+* Forecast và Actual phải phân biệt bằng visual treatment.
+* Null, zero và N/A phải khác nhau.
+* Không tạo tỷ lệ phần trăm khi denominator bằng zero.
+* Chart và table phải dùng chung dataset/metric definition.
+* Không hardcode dữ liệu mẫu trong production components.
+* Không tự suy luận ý nghĩa tốt/xấu chỉ dựa trên màu sắc.
+* Có empty, loading và error states.
+* Có accessible text summary cho chart quan trọng.
+
+13. Phase 6 — Application Shell
+
+Objective: Xây dựng khung giao diện chính.
+
+Components:
+
+ApplicationShell
+├── Sidebar
+│   ├── BusinessLogo
+│   ├── BusinessContextSelector
+│   ├── NavigationGroup
+│   └── UserMenu
+│
+├── Topbar
+│   ├── Breadcrumb
+│   ├── GlobalSearch
+│   ├── Notifications
+│   └── ProfileMenu
+│
+└── MainContent
+    ├── PageHeader
+    └── PageContent
+
+Yêu cầu:
+
+* Sidebar desktop có thể thu gọn.
+* Mobile có navigation phù hợp với sitemap.
+* Business/Store/Branch selector phải có trạng thái loading và error.
+* Context thay đổi phải cập nhật đúng phạm vi dữ liệu.
+* Không hiển thị navigation không có quyền truy cập.
+* Quyền truy cập vẫn phải được kiểm tra tại backend.
+* Responsive layout không được làm mất thông tin quan trọng của báo cáo tài chính.
+
+14. Phase 7 — Documentation & Quality Assurance
+
+Deliverables:
+
+docs/design-system/
+├── README.md
+├── architecture.md
+├── tokens.md
+├── component-guidelines.md
+├── financial-components.md
+├── chart-guidelines.md
+├── accessibility.md
+├── responsive-guidelines.md
+├── contribution-guidelines.md
+└── changelog.md
+
+Storybook phải có:
+
+* Component overview.
+* Variants.
+* Interactive states.
+* Usage examples.
+* Do/Don’t examples.
+* Accessibility notes.
+* Responsive previews.
+
+⸻
+
+PART V — COMPONENT CONTRACT & CODING STANDARDS
+
+15. Component API Rules
+
+Component phải:
+
+1. Có tên rõ ràng theo domain.
+2. Có TypeScript types.
+3. Có props tối thiểu cần thiết.
+4. Có default behavior hợp lý.
+5. Không tự chứa business logic ngoài phạm vi.
+6. Không phụ thuộc trực tiếp vào API.
+7. Không tự tạo dữ liệu giả trong production.
+8. Có accessibility support.
+9. Có test cho các behavior quan trọng.
+10. Có documentation khi là public component.
+
+Ví dụ:
+
+export interface ButtonProps {
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
+  size?: "sm" | "md" | "lg";
+  disabled?: boolean;
+  loading?: boolean;
+  fullWidth?: boolean;
+  children: React.ReactNode;
+  onClick?: () => void;
+}
+
+Không được tạo quá nhiều variants nếu không có nhu cầu thực tế.
+
+16. Styling Rules
+
+MUST
+
+* Sử dụng design tokens.
+* Dùng semantic colors.
+* Dùng spacing scale đã định nghĩa.
+* Dùng typography scale thống nhất.
+* Có responsive behavior.
+* Có focus-visible state.
+* Có hover/active/disabled state phù hợp.
+
+MUST NOT
+
+* Hardcode màu trong từng component.
+* Sử dụng inline styles cho các giá trị thiết kế lặp lại.
+* Tự tạo một spacing scale riêng cho từng page.
+* Dùng nhiều thư viện icon khác nhau.
+* Override style của component từ bên ngoài một cách tùy tiện.
+* Sử dụng !important để xử lý xung đột thông thường.
+* Tạo một phiên bản Button riêng cho từng module.
+
+17. TypeScript Rules
+
+* Strict mode.
+* Hạn chế any.
+* Không sử dụng type assertion để che lỗi thiết kế type.
+* Tách domain types khỏi UI component types.
+* Ưu tiên discriminated unions cho state có nhiều biến thể.
+* Dùng type rõ ràng cho financial amount, currency, date và status.
+* Không dùng number làm đại diện mặc định cho monetary calculations.
+
+Ví dụ domain type:
+
+type CurrencyCode = string;
+interface Money {
+  amount: string;
+  currency: CurrencyCode;
+}
+
+Đây là contract minh họa; implementation phải đồng bộ với domain model và API contract thực tế.
+
+18. Naming Conventions
+
+Item	Convention	Example
+Component	PascalCase	FinancialAmount
+Hook	camelCase	useFinancialFormat
+Utility	camelCase	formatCurrency
+Type	PascalCase	FinancialStatus
+CSS variable	kebab-case	–color-primary
+File component	kebab-case	financial-amount.tsx
+Test	*.test.tsx	button.test.tsx
+Story	*.stories.tsx	button.stories.tsx
+
+19. Financial UI Integrity Rules
+
+Đây là nhóm quy tắc không được phá vỡ khi triển khai UI.
+
+FIN-UI-001 — Revenue vs Collection
+
+Revenue và tiền thực thu là hai chỉ số khác nhau.
+
+FIN-UI-002 — Expense vs Payment
+
+Chi phí ghi nhận và tiền thực chi không được hiển thị như một chỉ số duy nhất.
+
+FIN-UI-003 — Profit vs Cash Flow
+
+Lợi nhuận và dòng tiền là hai khái niệm khác nhau.
+
+FIN-UI-004 — Accrual vs Cash View
+
+Mọi báo cáo có hai góc nhìn phải hiển thị rõ đang sử dụng Accrual hay Cash basis.
+
+FIN-UI-005 — Inventory Purchase vs COGS
+
+Không hiển thị tiền mua hàng tồn kho như chi phí giá vốn ngay tại thời điểm nhập hàng nếu nghiệp vụ chưa ghi nhận COGS.
+
+FIN-UI-006 — Loan vs Revenue
+
+Tiền vay không phải doanh thu.
+
+FIN-UI-007 — Principal vs Interest
+
+Tiền trả gốc khoản vay không phải chi phí lãi vay.
+
+FIN-UI-008 — Owner Contribution vs Revenue
+
+Vốn chủ sở hữu góp thêm không phải doanh thu.
+
+FIN-UI-009 — Zero vs Null
+
+Giá trị 0 phải khác với dữ liệu chưa có.
+
+FIN-UI-010 — Status Integrity
+
+Không suy luận trạng thái nghiệp vụ từ label hoặc màu sắc.
+
+FIN-UI-011 — Historical Integrity
+
+UI không được âm thầm thay đổi ý nghĩa giao dịch lịch sử khi configuration thay đổi.
+
+FIN-UI-012 — Precision Integrity
+
+Không làm tròn hoặc biến đổi dữ liệu tài chính trái với rounding policy.
+
+⸻
+
+PART VI — RESPONSIVE & ACCESSIBILITY
+
+20. Responsive Strategy
+
+Thiết kế theo Desktop-first nhưng không được coi Mobile là phiên bản thu nhỏ đơn giản.
+
+Breakpoint	Layout
+Mobile	Single column, compact navigation
+Tablet	Flexible columns, collapsible navigation
+Desktop	Full dashboard and data tables
+Wide Desktop	Multi-column analytics and detailed reports
+
+Responsive rules:
+
+* Sidebar chuyển sang mobile navigation.
+* KPI cards tự điều chỉnh số cột.
+* Table có horizontal scroll hoặc mobile-specific presentation.
+* Form chuyển thành single column khi không đủ không gian.
+* Chart tự điều chỉnh kích thước.
+* Dialog có thể chuyển thành full-screen hoặc drawer trên mobile.
+* Không ẩn thông tin tài chính quan trọng chỉ để tiết kiệm diện tích.
+* Các thao tác nguy hiểm cần dễ nhận biết và khó kích hoạt nhầm.
+
+21. Accessibility
+
+Target: WCAG 2.2 AA.
+
+Bắt buộc:
+
+* Keyboard navigation.
+* Visible focus.
+* Semantic HTML.
+* Accessible labels.
+* Screen reader support.
+* Dialog focus management.
+* Sufficient color contrast.
+* Không dùng màu sắc làm tín hiệu duy nhất.
+* Error messages có thể truy cập.
+* Touch target phù hợp trên mobile.
+* Reduced motion support.
+
+⸻
+
+PART VII — TESTING STRATEGY
+
+22. Testing Layers
+
+22.1 Unit Tests
+
+Kiểm tra:
+
+* Token utilities.
+* Formatting utilities.
+* Currency formatting.
+* Date formatting.
+* Status mapping.
+* Component variants.
+* Component state transitions.
+
+22.2 Component Tests
+
+Kiểm tra:
+
+* Rendering.
+* Props.
+* User interactions.
+* Keyboard behavior.
+* Accessibility attributes.
+* Disabled/loading/error states.
+* Responsive behavior khi có thể kiểm thử.
+
+22.3 Visual Regression Tests
+
+Dùng để phát hiện:
+
+* Component bị thay đổi kích thước ngoài ý muốn.
+* Font bị thay đổi.
+* Spacing sai lệch.
+* Color mismatch.
+* Responsive layout bị vỡ.
+* Chart layout không nhất quán.
+
+22.4 E2E Tests
+
+Các luồng tối thiểu:
+
+* Navigation.
+* Tạo form.
+* Validation.
+* Dialog.
+* Drawer.
+* Filter.
+* Search.
+* Table pagination.
+* Business context switching.
+* Report filter switching.
+
+22.5 Financial UI Tests
+
+Phải có test riêng cho:
+
+* Negative amount.
+* Zero amount.
+* Null amount.
+* Multiple currencies.
+* Precision.
+* Large amounts.
+* Partial payment.
+* Overpayment.
+* Reversed transaction.
+* Accrual vs Cash labels.
+* Forecast vs Actual.
+
+⸻
+
+PART VIII — IMPLEMENTATION WORKFLOW FOR AI CODING AGENT
+
+23. General Workflow
+
+AI Coding Agent phải thực hiện theo quy trình:
+
+Read Requirements
+       |
+       v
+Inspect Repository
+       |
+       v
+Understand Existing Components
+       |
+       v
+Create Implementation Plan
+       |
+       v
+Implement One Phase
+       |
+       v
+Run Tests & Type Check
+       |
+       v
+Review Visual Consistency
+       |
+       v
+Update Documentation
+       |
+       v
+Report Completion
+
+Không được bỏ qua bước kiểm tra repository.
+
+24. Task Execution Rules
+
+Mỗi task phải:
+
+1. Có mục tiêu cụ thể.
+2. Xác định file sẽ tạo hoặc sửa.
+3. Xác định dependency.
+4. Triển khai phạm vi nhỏ.
+5. Chạy test.
+6. Chạy type check.
+7. Chạy lint nếu dự án hỗ trợ.
+8. Kiểm tra ảnh hưởng đến component đang sử dụng.
+9. Cập nhật documentation.
+10. Báo cáo kết quả.
+
+AI không nên triển khai toàn bộ Design System trong một lần prompt lớn.
+
+25. Change Management
+
+Khi thay đổi Design System:
+
+* Xác định component bị ảnh hưởng.
+* Kiểm tra toàn bộ nơi đang sử dụng component.
+* Không phá vỡ API hiện có nếu không cần thiết.
+* Nếu breaking change, phải có migration note.
+* Update Storybook.
+* Update tests.
+* Update changelog.
+
+26. Definition of Done
+
+Một component chỉ được coi là hoàn thành khi:
+
+* [ ]	Có TypeScript interface.
+* [ ]	Có implementation.
+* [ ]	Sử dụng đúng design tokens.
+* [ ]	Có đầy đủ state cần thiết.
+* [ ]	Có responsive behavior.
+* [ ]	Có accessibility support.
+* [ ]	Có unit/component tests.
+* [ ]	Không có TypeScript errors.
+* [ ]	Không có lint errors.
+* [ ]	Có Storybook documentation nếu là public component.
+* [ ]	Không tạo duplicate component.
+* [ ]	Không làm sai financial semantics.
+* [ ]	Đã kiểm tra ảnh hưởng tới component/page đang sử dụng.
+
+⸻
+
+PART IX — AI CODING AGENT MASTER INSTRUCTIONS
+
+27. System-Level Instructions
+
+Nội dung dưới đây là instruction chuẩn để đưa vào CLAUDE.md, AGENTS.md hoặc tài liệu context của coding agent.
+
+BUSINESS FINANCIAL OS — DESIGN SYSTEM ENGINEERING RULES
+
+You are working on Business Financial OS, a professional financial management platform for businesses, stores, and SMEs.
+
+Your responsibility is to implement and maintain a production-quality Design System.
+
+You must follow the existing product specifications and repository conventions.
+
+A. Product Understanding
+
+Before implementation, understand:
+
+1. Business Financial OS product scope.
+2. UX Strategy & Design Foundation.
+3. Information Architecture & Sitemap.
+4. Business Rules & Financial Scenarios.
+5. Financial Reporting & Analytics Specification.
+6. Design Tokens & Component Library Specification.
+7. Design System Implementation Blueprint.
+
+Do not invent new product behavior when it is already defined in these documents.
+
+If requirements conflict, identify the conflict and ask for clarification instead of silently choosing one.
+
+B. Design Principles
+
+Always follow these principles:
+
+* Modern Enterprise SaaS.
+* Clean and refined visual language.
+* Professional financial data presentation.
+* Consistent spacing and typography.
+* Clear visual hierarchy.
+* Minimal unnecessary decoration.
+* Strong information density without visual clutter.
+* Responsive behavior.
+* Accessibility.
+
+Use Stripe-inspired design principles as visual inspiration only. Do not copy Stripe branding, proprietary assets, or exact layouts.
+
+C. Design Token Rules
+
+* Always use existing design tokens.
+* Never hardcode repeated visual values.
+* Never introduce arbitrary colors or spacing.
+* Add new tokens only when there is a clear reusable requirement.
+* Prefer semantic tokens over primitive tokens.
+* Keep tokens centralized.
+* Verify contrast before introducing color combinations.
+
+D. Component Reuse Rules
+
+Before creating a component:
+
+1. Search the repository.
+2. Check the Design System exports.
+3. Check existing feature components.
+4. Determine whether an existing component can be extended.
+5. Avoid duplicate implementations.
+
+If a component is specific to one business module, keep it in that module unless there is a clear reason to promote it into the global Design System.
+
+E. Financial Integrity Rules
+
+Never confuse:
+
+* Revenue with Collection.
+* Expense with Payment.
+* Profit with Cash Flow.
+* Accrual with Cash.
+* Inventory Purchase with COGS.
+* Loan Receipt with Revenue.
+* Loan Principal with Interest Expense.
+* Owner Contribution with Revenue.
+* Zero with Null.
+
+Never modify financial values through UI formatting.
+
+Do not use JavaScript floating-point calculations for monetary operations.
+
+Do not derive financial status from display labels.
+
+Do not invent financial metrics or calculation formulas.
+
+F. Coding Rules
+
+* Use TypeScript.
+* Follow strict typing.
+* Avoid any.
+* Follow existing naming conventions.
+* Keep components focused.
+* Keep business logic outside generic UI components.
+* Keep API calls outside the Design System.
+* Use accessible semantic HTML.
+* Handle loading, error, empty and disabled states.
+* Avoid unnecessary dependencies.
+* Avoid unnecessary abstractions.
+* Prefer simple and maintainable code.
+
+G. Implementation Rules
+
+Work incrementally.
+
+For every task:
+
+1. Inspect relevant files.
+2. Explain the intended implementation briefly.
+3. Identify impacted components.
+4. Implement the smallest coherent scope.
+5. Run relevant tests.
+6. Run type checking.
+7. Run lint when available.
+8. Review responsive behavior.
+9. Update documentation.
+10. Summarize changed files and validation results.
+
+Never claim a test passed unless you actually ran it and observed the result.
+
+Never claim a feature is complete when required states or tests are missing.
+
+H. Visual Quality Rules
+
+Every UI implementation must be reviewed for:
+
+* Alignment.
+* Spacing.
+* Typography.
+* Contrast.
+* Hierarchy.
+* Component consistency.
+* Responsive behavior.
+* Empty states.
+* Loading states.
+* Error states.
+* Long text.
+* Large financial values.
+* Negative values.
+* Dense datasets.
+
+Do not use decorative UI elements that reduce clarity.
+
+Do not introduce arbitrary gradients, shadows, rounded containers, or colors.
+
+I. Scope Control
+
+Do not implement unrelated features.
+
+Do not rewrite working modules just to match personal preferences.
+
+Do not change the product’s business rules.
+
+Do not replace the established architecture without an explicit reason.
+
+If an implementation requires a breaking change, explain the impact before proceeding.
+
+J. Completion Report
+
+At the end of each task, provide:
+
+* Objective completed.
+* Files created.
+* Files modified.
+* Components implemented.
+* Tests executed.
+* Test results.
+* Type-check result.
+* Known limitations.
+* Remaining tasks.
+
+⸻
+
+PART X — PROMPT LIBRARY FOR DAILY IMPLEMENTATION
+
+28. Prompt 01 — Initial Repository Audit
+
+Read the Business Financial OS Design System specifications.
+Inspect the current repository and perform a complete Design System implementation audit.
+Do not implement anything yet.
+Identify:
+1. Existing framework and architecture.
+2. Existing UI libraries and dependencies.
+3. Existing tokens and global styles.
+4. Existing reusable components.
+5. Existing testing and documentation setup.
+6. Missing Design System capabilities.
+7. Duplicate or inconsistent implementations.
+8. Potential architectural risks.
+Create:
+- docs/design-system/implementation-audit.md
+- docs/design-system/dependency-audit.md
+- docs/design-system/implementation-plan.md
+Do not change application behavior.
+Do not install dependencies without justification.
+At the end, provide a prioritized implementation roadmap.
+
+29. Prompt 02 — Implement Design Tokens
+
+Implement Phase 1: Foundation & Design Tokens.
+Read:
+- UX Strategy & Design Foundation.
+- Design Tokens & Component Library Specification.
+- Design System Implementation Blueprint.
+Implement:
+1. Primitive color tokens.
+2. Semantic color tokens.
+3. Typography tokens.
+4. Numeric typography.
+5. Spacing tokens.
+6. Radius tokens.
+7. Border tokens.
+8. Shadow tokens.
+9. Motion tokens.
+10. Breakpoints.
+11. Layout dimensions.
+12. Global styles and reset.
+Requirements:
+- Centralized CSS variables.
+- No arbitrary hardcoded values.
+- Consistent naming conventions.
+- WCAG 2.2 AA contrast target.
+- All declared tokens must have actual values.
+- Support future theme extension.
+Create a token preview page or Storybook stories.
+Run type checks, lint and relevant tests.
+Do not implement business pages.
+
+30. Prompt 03 — Implement Primitive Components
+
+Implement the next group of primitive Design System components.
+Before coding:
+- Inspect existing components.
+- Check whether a component already exists.
+- Review its design tokens and component contract.
+Implement only the components specified in this task.
+For every component:
+- TypeScript props.
+- Variants and sizes.
+- States.
+- Accessibility.
+- Responsive behavior.
+- Tests.
+- Storybook documentation.
+Do not introduce new visual styles without a requirement.
+Do not modify unrelated components.
+Report all changed files and test results.
+
+31. Prompt 04 — Implement Financial Components
+
+Implement Financial Design System components.
+Read the Business Rules & Financial Scenarios Specification and Financial Reporting & Analytics Specification.
+Prioritize:
+1. FinancialAmount.
+2. FinancialStatusBadge.
+3. KPICard.
+4. FinancialSummary.
+5. FinancialImpactPreview.
+6. AccountBalanceCard.
+7. PaymentStatusSummary.
+8. ActivityTimeline.
+Critical:
+- Do not confuse revenue, collection, expense, payment, profit and cash flow.
+- Do not use floating-point calculations for monetary values.
+- Do not round financial values inside display components.
+- Do not infer status from labels.
+- Support zero, null, negative and large values.
+- Support currency codes and precision rules.
+Create tests for financial edge cases.
+Do not implement business workflows or API integration in this task.
+
+32. Prompt 05 — Implement Data Components
+
+Implement reusable data presentation components.
+Prioritize:
+- DataTable.
+- FilterBar.
+- SearchInput.
+- Pagination.
+- EmptyState.
+- LoadingState.
+- ErrorState.
+- ExportAction.
+Requirements:
+- Reusable API.
+- Type-safe.
+- Responsive.
+- Accessible.
+- Supports server-side pagination and filtering.
+- Handles large datasets.
+- Does not assume all data is loaded on the client.
+Create Storybook stories and component tests.
+Do not hardcode sample production data.
+
+33. Prompt 06 — Implement Chart System
+
+Implement the shared Chart System using the approved chart library.
+Read the Financial Reporting & Analytics Specification.
+Support the required chart types and shared chart components.
+Requirements:
+- Consistent visual tokens.
+- Shared tooltip and legend.
+- Correct currency formatting.
+- Actual vs Forecast distinction.
+- Zero vs Null vs N/A distinction.
+- Responsive behavior.
+- Empty, loading and error states.
+- Accessible text summary.
+- Chart and table must use consistent metric definitions.
+Do not create financial formulas in chart components.
+Do not hardcode business-specific datasets.
+
+34. Prompt 07 — Implement Application Shell
+
+Implement the Business Financial OS Application Shell.
+Read the Information Architecture & Sitemap Specification.
+Implement:
+- Sidebar.
+- Topbar.
+- Business/Store/Branch selector.
+- Navigation groups.
+- Breadcrumb.
+- Global search entry point.
+- Notifications entry point.
+- User menu.
+- Main content layout.
+- Responsive mobile navigation.
+Requirements:
+- Follow the approved sitemap.
+- Respect role-based navigation.
+- Support active route state.
+- Support collapsed sidebar.
+- Preserve clear financial information hierarchy.
+- Support loading and error states.
+Do not implement the actual business module pages.
+
+35. Prompt 08 — Design System QA
+
+Perform a full Design System quality review.
+Do not immediately rewrite components.
+Inspect:
+1. Token consistency.
+2. Component API consistency.
+3. Duplicate components.
+4. Hardcoded visual values.
+5. Accessibility.
+6. Responsive behavior.
+7. TypeScript quality.
+8. Test coverage.
+9. Storybook documentation.
+10. Financial UI integrity.
+Identify:
+- Critical issues.
+- Major issues.
+- Minor issues.
+- Suggested improvements.
+Fix only issues that are clearly within scope.
+Run all available checks and report actual results.
+
+36. Prompt 09 — Implement a New Screen Using the Design System
+
+Implement the requested Business Financial OS screen using the existing Design System.
+Before implementation:
+1. Read the relevant product requirements.
+2. Read the page requirements and user journey.
+3. Inspect existing reusable components.
+4. Identify required UI states.
+5. Prepare a short implementation plan.
+Requirements:
+- Reuse existing Design System components.
+- Do not recreate existing components.
+- Follow the approved information architecture.
+- Follow financial business rules.
+- Use realistic but clearly identified mock data only when actual data integration is not available.
+- Support loading, error, empty and success states.
+- Support responsive layouts.
+- Maintain accessibility.
+Do not modify global Design System tokens unless necessary.
+If a missing reusable component is discovered, explain why it should be added before implementing a duplicate local component.
+
+⸻
+
+PART XI — GOVERNANCE & VERSIONING
+
+37. Versioning
+
+Sử dụng Semantic Versioning cho Design System:
+
+* MAJOR: Breaking changes.
+* MINOR: New component hoặc backward-compatible feature.
+* PATCH: Bug fixes, visual fixes và documentation updates.
+
+Ví dụ:
+
+1.0.0
+1.1.0
+1.1.1
+2.0.0
+
+38. Component Lifecycle
+
+Proposed
+   |
+   v
+In Development
+   |
+   v
+Reviewed
+   |
+   v
+Stable
+   |
+   v
+Deprecated
+   |
+   v
+Removed
+
+Quy định:
+
+* Component mới cần có use case rõ ràng.
+* Component ổn định không thay đổi API tùy tiện.
+* Component deprecated phải có migration guidance.
+* Không xóa component đang được sử dụng nếu chưa có kế hoạch thay thế.
+
+39. Design Decision Record
+
+Các quyết định ảnh hưởng rộng đến Design System cần được ghi lại.
+
+Format:
+
+ID:
+Title:
+Date:
+Status:
+Context:
+Problem:
+Decision:
+Alternatives:
+Consequences:
+Affected Components:
+Migration Required:
+
+Ví dụ:
+
+* Chọn CSS Variables thay vì hardcode CSS.
+* Chọn một thư viện icon thống nhất.
+* Quy định cách format tiền tệ.
+* Quy định trạng thái tài chính.
+* Quy định cách xử lý responsive DataTable.
+
+⸻
+
+PART XII — IMPLEMENTATION ROADMAP
+
+40. Recommended Execution Order
+
+Phase	Scope	Priority
+0	Repository Audit	P0
+1	Design Tokens & Foundations	P0
+2	Primitive Components	P0
+3	Data Display Components	P0
+4	Financial Components	P0
+5	Chart System	P0
+6	Application Shell	P0
+7	Documentation & QA	P0
+8	Screen Implementation	P0
+9	Advanced Components	P1
+10	Theme Expansion	P2
+
+41. First Release Acceptance Criteria
+
+Design System v1.0 được xem là đủ điều kiện để bắt đầu triển khai các module sản phẩm khi:
+
+* [ ]	Token foundation hoàn chỉnh.
+* [ ]	Primitive components hoạt động ổn định.
+* [ ]	Data components có API thống nhất.
+* [ ]	Financial components xử lý đúng các trường hợp tài chính cơ bản.
+* [ ]	Chart framework hoạt động.
+* [ ]	Application Shell hoàn chỉnh.
+* [ ]	Responsive behavior được kiểm tra.
+* [ ]	Accessibility cơ bản được kiểm tra.
+* [ ]	Storybook/documentation có thể sử dụng.
+* [ ]	TypeScript, lint và test không có lỗi liên quan đến phần triển khai.
+* [ ]	Không còn duplicate components quan trọng.
+* [ ]	Không còn hardcoded visual values trái với quy chuẩn.
+* [ ]	Có hướng dẫn cho AI Coding Agent.
+
+⸻
+
+PART XIII — FINAL ENGINEERING PRINCIPLES
+
+42. Non-Negotiable Rules
+
+1. Design System là nền tảng dùng chung, không phải tập hợp các component rời rạc.
+2. Design Tokens là nguồn dữ liệu thiết kế tập trung.
+3. Semantic tokens phải được ưu tiên trong UI.
+4. Generic components không chứa business logic.
+5. Financial components phải bảo toàn ý nghĩa dữ liệu tài chính.
+6. Mọi component public phải có API rõ ràng.
+7. Component mới phải được kiểm tra khả năng tái sử dụng trước khi tạo.
+8. Responsive và accessibility là yêu cầu ngay từ đầu.
+9. AI Agent phải đọc tài liệu và kiểm tra repository trước khi code.
+10. Không được tuyên bố hoàn thành nếu chưa kiểm tra và xác nhận kết quả.
+11. Không được tự ý thay đổi Product Requirements hoặc Financial Business Rules.
+12. Mọi thay đổi có ảnh hưởng lớn phải có documentation và migration guidance.
+
+43. Final Definition of Success
+
+Business Financial OS Design System v1.0 thành công khi một developer hoặc AI Coding Agent có thể:
+
+* Tạo một màn hình mới mà không phải tự thiết kế lại từ đầu.
+* Tái sử dụng các component có sẵn.
+* Duy trì giao diện nhất quán giữa các module.
+* Xây dựng báo cáo tài chính với dữ liệu chính xác về mặt hiển thị và ngữ nghĩa.
+* Hỗ trợ Desktop và Mobile Web.
+* Mở rộng sản phẩm mà không phải viết lại toàn bộ UI.
+* Thực hiện thay đổi Design System mà không gây ảnh hưởng không kiểm soát đến các màn hình hiện có.
+
+The Design System should make every new screen faster to build, easier to maintain, and consistent with the financial integrity of Business Financial OS.

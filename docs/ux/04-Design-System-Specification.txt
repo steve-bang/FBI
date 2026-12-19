@@ -1,0 +1,1607 @@
+BUSINESS FINANCIAL OS
+
+DESIGN SYSTEM SPECIFICATION
+
+Document: Design System Specification
+Version: 1.0
+Status: Initial Design Foundation
+Product: Business Financial OS
+Platform: Web Application + Mobile Web
+Design Direction: Stripe-inspired Modern Enterprise SaaS
+Primary Theme: Light
+Future Theme: Dark Mode Ready
+
+⸻
+
+1. DESIGN SYSTEM OVERVIEW
+
+1.1. Vision
+
+Business Financial OS hướng đến một trải nghiệm quản lý tài chính hiện đại, chuyên nghiệp và đáng tin cậy.
+
+Giao diện phải giúp người dùng:
+
+* Hiểu tình hình tài chính nhanh chóng.
+* Thao tác nghiệp vụ đơn giản.
+* Đọc và phân tích dữ liệu lớn mà không bị rối.
+* Phân biệt rõ các trạng thái và loại dữ liệu.
+* Làm việc hiệu quả trên desktop và mobile.
+
+Thiết kế phải tạo cảm giác giống một Modern Enterprise SaaS Platform thay vì phần mềm kế toán truyền thống.
+
+1.2. Design Direction
+
+Lấy cảm hứng từ ngôn ngữ thiết kế của Stripe, Linear và các nền tảng SaaS hiện đại.
+
+Đặc điểm:
+
+Area	Direction
+Visual	Minimal, Refined, Professional
+Layout	Clean, Structured, Spacious
+Typography	Modern Sans-serif
+Color	Neutral Foundation + Controlled Accent
+Components	Subtle Borders, Soft Radius
+Data Display	Clear, Dense but Readable
+Interaction	Predictable, Responsive
+Motion	Subtle and Functional
+Navigation	Sidebar + Topbar
+Responsive	Desktop-first, Mobile-ready
+
+Không sao chép logo, nhận diện thương hiệu, tài sản đồ họa hoặc giao diện độc quyền của bất kỳ sản phẩm nào.
+
+1.3. Core Design Principles
+
+Principle 1 — Clarity Over Decoration
+
+Ưu tiên nội dung và khả năng đọc dữ liệu.
+
+Không sử dụng:
+
+* Gradient trang trí không có mục đích.
+* Quá nhiều màu accent.
+* Shadow quá đậm.
+* Card lồng trong card.
+* Icon trang trí không cần thiết.
+
+Principle 2 — Data First
+
+Các thông tin tài chính phải dễ nhận diện.
+
+Ví dụ:
+
+* Amount.
+* Currency.
+* Transaction Date.
+* Payment Status.
+* Recognition Date.
+* Outstanding Balance.
+
+Principle 3 — Consistent Interaction
+
+Một loại hành động phải có cùng cách thể hiện xuyên suốt sản phẩm.
+
+Ví dụ:
+
+* Create luôn sử dụng Primary Button.
+* Cancel luôn sử dụng Secondary hoặc Ghost Button.
+* Delete sử dụng Destructive Action.
+* Filter sử dụng cùng một interaction pattern.
+
+Principle 4 — Progressive Disclosure
+
+Thông tin cơ bản được hiển thị trước.
+
+Các trường nâng cao được đặt trong:
+
+* Advanced Options.
+* Expandable Sections.
+* Side Panels.
+* Detail Views.
+
+Principle 5 — Enterprise Scalability
+
+Design System phải hỗ trợ:
+
+* Nhiều Business.
+* Nhiều Store/Branch.
+* Nhiều User Roles.
+* Dữ liệu lớn.
+* Nhiều trạng thái giao dịch.
+* Báo cáo phức tạp.
+
+⸻
+
+2. DESIGN FOUNDATION
+
+2.1. Color System
+
+2.1.1. Color Philosophy
+
+Sử dụng ba nhóm màu chính:
+
+1. Neutral Colors: cấu trúc và nội dung.
+2. Brand Colors: nhận diện và hành động chính.
+3. Semantic Colors: trạng thái và ý nghĩa nghiệp vụ.
+
+Không dùng màu để trang trí nếu không có ý nghĩa.
+
+2.1.2. Brand Palette
+
+Brand Direction: Deep Indigo / Modern Violet.
+
+Token	Hex	Usage
+Brand 50	#F5F3FF	Subtle background
+Brand 100	#EDE9FE	Hover background
+Brand 200	#DDD6FE	Soft border
+Brand 300	#C4B5FD	Decorative emphasis
+Brand 400	#A78BFA	Secondary accent
+Brand 500	#7C6AE6	Medium emphasis
+Brand 600	#6554D9	Primary action
+Brand 700	#5142B8	Hover / Active
+Brand 800	#403494	Strong emphasis
+Brand 900	#30266F	Deep emphasis
+
+Primary Brand Color: #6554D9
+
+2.1.3. Neutral Palette
+
+Token	Hex	Usage
+Neutral 0	#FFFFFF	Surface
+Neutral 25	#FCFCFD	Subtle surface
+Neutral 50	#F8FAFC	App background
+Neutral 100	#F1F5F9	Secondary background
+Neutral 200	#E2E8F0	Border
+Neutral 300	#CBD5E1	Stronger border
+Neutral 400	#94A3B8	Placeholder
+Neutral 500	#64748B	Secondary text
+Neutral 600	#475569	Body secondary
+Neutral 700	#334155	Body primary
+Neutral 800	#1E293B	Heading
+Neutral 900	#0F172A	Primary text
+
+2.1.4. Semantic Colors
+
+Success
+
+Token	Hex
+Success 50	#ECFDF3
+Success 100	#D1FAE5
+Success 500	#16A36A
+Success 600	#13845A
+Success 700	#116B4A
+
+Usage:
+
+* Successful transaction.
+* Paid.
+* Approved.
+* Positive financial result.
+
+Warning
+
+Token	Hex
+Warning 50	#FFFAEB
+Warning 100	#FEF0C7
+Warning 500	#DFA000
+Warning 600	#B7791F
+Warning 700	#925F14
+
+Usage:
+
+* Due Soon.
+* Pending Review.
+* Budget Threshold.
+* Incomplete Setup.
+
+Danger
+
+Token	Hex
+Danger 50	#FEF3F2
+Danger 100	#FEE4E2
+Danger 500	#D92D20
+Danger 600	#B42318
+Danger 700	#912018
+
+Usage:
+
+* Failed.
+* Overdue.
+* Rejected.
+* Validation Error.
+* Destructive Action.
+
+Info
+
+Token	Hex
+Info 50	#EFF8FF
+Info 100	#D1E9FF
+Info 500	#2E90FA
+Info 600	#1570EF
+Info 700	#175CD3
+
+Usage:
+
+* Information.
+* Processing.
+* System Notice.
+* Informational Status.
+
+2.1.5. Financial Semantic Colors
+
+Áp dụng cho nội dung tài chính và báo cáo.
+
+Meaning	Color	Usage
+Positive	Success	Positive variance, cash inflow
+Negative	Danger	Negative variance, cash outflow
+Neutral	Neutral 600	No change
+Forecast	Info	Forecast data
+Budget	Brand	Budget reference
+Actual	Neutral 800	Actual data
+
+Important:
+
+* Không mặc định mọi khoản doanh thu đều có màu xanh.
+* Không mặc định mọi khoản chi phí đều có màu đỏ.
+* Màu phải thể hiện đúng ý nghĩa của dữ liệu đang hiển thị.
+* Phải có nhãn hoặc ký hiệu bổ trợ, không phụ thuộc hoàn toàn vào màu sắc.
+
+2.1.6. Surface Colors
+
+Token	Value	Usage
+Background	Neutral 50	Main application
+Surface	Neutral 0	Cards, panels
+Surface Secondary	Neutral 25	Nested sections
+Surface Hover	Neutral 100	Hover state
+Surface Selected	Brand 50	Selected item
+Surface Disabled	Neutral 100	Disabled controls
+
+2.1.7. Border Colors
+
+* Default Border: #E2E8F0
+* Strong Border: #CBD5E1
+* Focus Border: #6554D9
+* Error Border: #D92D20
+* Success Border: #16A36A
+
+2.1.8. Color Usage Rules
+
+* Primary actions sử dụng Brand 600.
+* Text chính sử dụng Neutral 900.
+* Secondary text sử dụng Neutral 600.
+* Divider và border sử dụng Neutral 200.
+* Semantic color chỉ dùng khi có ý nghĩa.
+* Không dùng Brand Color cho mọi thành phần.
+* Mỗi trang nên có một visual hierarchy rõ ràng.
+
+⸻
+
+3. TYPOGRAPHY SYSTEM
+
+3.1. Font Family
+
+Primary Font: Inter
+
+Fallback:
+
+* system-ui.
+* -apple-system.
+* BlinkMacSystemFont.
+* Segoe UI.
+* sans-serif.
+
+Ưu tiên font dễ đọc trên màn hình, đặc biệt với bảng dữ liệu và số tiền.
+
+3.2. Type Scale
+
+Token	Size	Line Height	Weight
+Display XL	40px	48px	600
+Display LG	36px	44px	600
+Heading XL	30px	38px	600
+Heading LG	24px	32px	600
+Heading MD	20px	28px	600
+Heading SM	18px	26px	600
+Body LG	16px	24px	400
+Body MD	14px	22px	400
+Body SM	13px	20px	400
+Caption	12px	18px	400
+Label	13px	18px	500
+
+3.3. Typography Rules
+
+* Page Title: Heading XL hoặc Heading LG.
+* Section Title: Heading MD.
+* Card Title: Body MD, Medium.
+* Body Content: Body MD.
+* Table: Body SM hoặc Body MD.
+* Helper Text: Caption.
+* Input Label: Label.
+* KPI Value: Display LG hoặc Heading XL.
+* Metadata: Caption.
+
+Không sử dụng quá nhiều font sizes trên cùng một màn hình.
+
+3.4. Financial Number Typography
+
+Các số liệu tài chính phải dễ so sánh.
+
+Rules:
+
+* Sử dụng tabular numerals.
+* Căn phải số tiền trong bảng.
+* Currency hiển thị rõ.
+* Giữ quy tắc làm tròn nhất quán.
+* Phân biệt giá trị âm.
+* Không sử dụng font quá mảnh cho KPI.
+
+Ví dụ:
+
+125,500,000 ₫
+
+-8,500,000 ₫
+
+12.5%
+
+Các định dạng trên chỉ là ví dụ. Định dạng thực tế phụ thuộc Currency và Locale của Business.
+
+3.5. Text Hierarchy
+
+Một màn hình nên có tối đa:
+
+* 1 Page Heading.
+* Một số Section Headings.
+* Body Text.
+* Supporting Text.
+
+Không sử dụng font size lớn chỉ để tạo cảm giác đẹp.
+
+⸻
+
+4. SPACING & LAYOUT SYSTEM
+
+4.1. Spacing Scale
+
+Base Unit: 4px.
+
+Token	Value
+space-0	0px
+space-1	4px
+space-2	8px
+space-3	12px
+space-4	16px
+space-5	20px
+space-6	24px
+space-8	32px
+space-10	40px
+space-12	48px
+space-16	64px
+space-20	80px
+space-24	96px
+
+4.2. Layout Grid
+
+Desktop:
+
+* 12-column grid.
+* Flexible content area.
+* Consistent page margins.
+* Responsive column gaps.
+
+Tablet:
+
+* 8-column grid.
+
+Mobile:
+
+* 4-column grid.
+* Single-column forms.
+* Compact content spacing.
+
+4.3. Application Shell Dimensions
+
+Element	Desktop	Mobile
+Sidebar Expanded	248px	Hidden
+Sidebar Collapsed	72px	Hidden
+Topbar Height	64px	56px
+Main Content Padding	32px	16px
+Page Max Width	1440px	Fluid
+Bottom Navigation	Hidden	64px
+
+Các kích thước này là baseline, có thể điều chỉnh qua responsive testing.
+
+4.4. Content Width
+
+Layout	Width
+Dashboard	Fluid
+Transaction List	Fluid
+Transaction Form	720–880px
+Detail Page	960–1200px
+Analytics	Fluid
+Settings	960px maximum
+Authentication	420–480px
+
+4.5. Layout Rules
+
+* Không kéo form dài toàn bộ màn hình nếu không cần thiết.
+* Bảng dữ liệu sử dụng tối đa không gian có ích.
+* Dashboard sử dụng grid linh hoạt.
+* Các section phải có khoảng cách nhất quán.
+* Tránh lồng quá nhiều Card.
+* Page content cần có giới hạn chiều rộng khi nội dung dài.
+
+⸻
+
+5. BORDER, RADIUS & ELEVATION
+
+5.1. Border Radius
+
+Token	Value	Usage
+radius-xs	4px	Small indicators
+radius-sm	6px	Inputs, compact controls
+radius-md	8px	Buttons, cards
+radius-lg	12px	Large cards, dialogs
+radius-xl	16px	Feature surfaces
+radius-2xl	20px	Special containers
+radius-full	9999px	Pills, avatars
+
+Default Card Radius: 12px.
+
+Default Input Radius: 8px.
+
+5.2. Border Width
+
+* Default: 1px.
+* Emphasized: 1px.
+* Strong: 2px.
+* Focus: 2px visible outline.
+
+5.3. Shadows
+
+Token	Usage
+shadow-xs	Subtle input elevation
+shadow-sm	Dropdown, card hover
+shadow-md	Popover, floating panel
+shadow-lg	Modal, command palette
+shadow-xl	Rare floating surfaces
+
+Shadow phải nhẹ và có mục đích. Không dùng shadow thay thế border cho mọi Card.
+
+⸻
+
+6. ICONOGRAPHY
+
+6.1. Icon Library
+
+Recommended: Lucide Icons.
+
+6.2. Icon Sizes
+
+Size	Value	Usage
+XS	14px	Inline metadata
+SM	16px	Buttons, labels
+MD	18px	Navigation
+LG	20px	Section actions
+XL	24px	Feature icons
+2XL	32px	Empty states
+
+6.3. Icon Rules
+
+* Dùng outline icons.
+* Stroke nhất quán.
+* Không trộn nhiều icon styles.
+* Không sử dụng icon chỉ để trang trí.
+* Icon trong button phải cân đối với text.
+* Icon-only button phải có tooltip và accessible label.
+
+6.4. Recommended Icon Mapping
+
+Function	Icon
+Overview	layout-dashboard
+Revenue	trending-up
+Expenses	trending-down
+Finance	wallet
+Payments	credit-card
+Receivables	arrow-down-left
+Payables	arrow-up-right
+Inventory	package
+Reports	chart-no-axes-combined
+Organization	building-2
+Approvals	clipboard-check
+Settings	settings
+Search	search
+Notifications	bell
+Add	plus
+Edit	pencil
+Delete	trash-2
+Filter	list-filter
+Export	download
+More	ellipsis
+
+⸻
+
+7. MOTION & INTERACTION
+
+7.1. Motion Principles
+
+Motion phải:
+
+* Subtle.
+* Fast.
+* Predictable.
+* Functional.
+
+Không dùng animation gây mất tập trung khi người dùng đang xử lý dữ liệu tài chính.
+
+7.2. Duration Tokens
+
+Token	Duration
+duration-instant	0ms
+duration-fast	100ms
+duration-normal	180ms
+duration-moderate	240ms
+duration-slow	320ms
+
+7.3. Easing
+
+* Standard: ease-out.
+* Enter: ease-out.
+* Exit: ease-in.
+* Emphasis: ease-in-out.
+
+7.4. Interaction States
+
+Mọi interactive component cần hỗ trợ:
+
+* Default.
+* Hover.
+* Focus.
+* Active.
+* Disabled.
+* Loading.
+* Error khi phù hợp.
+
+7.5. Reduced Motion
+
+Tôn trọng thiết lập Reduce Motion của hệ điều hành hoặc trình duyệt.
+
+⸻
+
+8. COMPONENT SYSTEM
+
+8.1. Buttons
+
+Variants
+
+1. Primary.
+2. Secondary.
+3. Outline.
+4. Ghost.
+5. Destructive.
+6. Link.
+
+Sizes
+
+Size	Height
+Small	32px
+Medium	40px
+Large	44px
+
+Rules
+
+Primary:
+
+* Chỉ nên có một Primary CTA chính trong một khu vực hành động.
+* Dùng cho Create, Save, Confirm, Submit.
+
+Secondary:
+
+* Dùng cho hành động phụ.
+
+Ghost:
+
+* Dùng cho thao tác ít quan trọng.
+
+Destructive:
+
+* Dùng cho Delete, Reverse, Cancel Transaction khi có tính phá hủy hoặc không thể hoàn tác.
+
+Link:
+
+* Dùng cho điều hướng hoặc hành động nhẹ.
+
+Button States
+
+* Default.
+* Hover.
+* Focus.
+* Active.
+* Disabled.
+* Loading.
+
+Loading Button phải giữ kích thước ổn định.
+
+8.2. Inputs
+
+Components:
+
+* Text Input.
+* Number Input.
+* Currency Input.
+* Search Input.
+* Textarea.
+* Date Picker.
+* Date Range Picker.
+* Select.
+* Multi-select.
+* Combobox.
+* Checkbox.
+* Radio.
+* Switch.
+
+Input Structure
+
+* Label.
+* Required Indicator.
+* Input Control.
+* Helper Text.
+* Error Message.
+
+Rules
+
+* Label nằm phía trên Input.
+* Placeholder không thay thế Label.
+* Validation message nằm gần trường lỗi.
+* Input Height mặc định 40px.
+* Large Input 44px.
+* Không sử dụng màu sắc duy nhất để thể hiện lỗi.
+* Currency Input phải có currency context rõ ràng.
+* Không tự động thay đổi giá trị tài chính mà không có thông báo.
+
+8.3. Select & Combobox
+
+Dùng cho:
+
+* Revenue Category.
+* Expense Category.
+* Customer.
+* Vendor.
+* Financial Account.
+* Store/Branch.
+* Payment Method.
+
+Requirements:
+
+* Searchable.
+* Clearable khi nghiệp vụ cho phép.
+* Keyboard Navigation.
+* Empty Result.
+* Loading.
+* Disabled.
+* Create New Option khi có quyền.
+
+8.4. Date & Time Components
+
+Components:
+
+* Date Picker.
+* Date Range Picker.
+* Month Picker.
+* Year Picker.
+* Date-Time Picker.
+
+Rules:
+
+* Format theo Locale.
+* Business Timezone được áp dụng đúng.
+* Không nhầm Transaction Date với Recognition Date hoặc Payment Date.
+* Date Range phải hỗ trợ các kỳ tùy chỉnh.
+* Financial Calendar có thể cấu hình theo Business.
+
+8.5. Cards
+
+Variants:
+
+* Standard Card.
+* KPI Card.
+* Chart Card.
+* Summary Card.
+* Action Card.
+* Information Card.
+
+KPI Card
+
+Structure:
+
+* Label.
+* Primary Value.
+* Currency / Unit.
+* Comparison.
+* Trend Indicator.
+* Optional Supporting Text.
+
+Rules:
+
+* Value phải nổi bật nhất.
+* Comparison không được gây hiểu nhầm về kỳ.
+* N/A và Zero phải phân biệt.
+* Có tooltip hoặc liên kết giải thích metric khi cần.
+
+8.6. Status Badges
+
+Status Badge phải nhỏ gọn và nhất quán.
+
+Variants:
+
+* Neutral.
+* Success.
+* Warning.
+* Danger.
+* Info.
+* Brand.
+
+Ví dụ:
+
+Status	Semantic Style
+Draft	Neutral
+Pending Approval	Warning
+Approved	Info
+Posted	Success
+Rejected	Danger
+Cancelled	Neutral
+Reversed	Danger
+Paid	Success
+Partially Paid	Warning
+Unpaid	Neutral
+Overdue	Danger
+Disputed	Warning
+
+Status phải có text rõ ràng, không chỉ có màu.
+
+8.7. Data Tables
+
+Data Table là component quan trọng nhất trong hệ thống quản lý tài chính.
+
+Structure
+
+* Table Toolbar.
+* Search.
+* Filters.
+* Column Settings.
+* Bulk Actions.
+* Header.
+* Rows.
+* Pagination.
+* Summary Footer (khi cần).
+
+Table Features
+
+* Sorting.
+* Filtering.
+* Pagination.
+* Row Selection.
+* Column Visibility.
+* Column Resizing khi phù hợp.
+* Sticky Header.
+* Horizontal Scrolling.
+* Row Actions.
+* Export.
+* Saved Views (khi được hỗ trợ).
+
+Financial Table Rules
+
+* Amount căn phải.
+* Text căn trái.
+* Status hiển thị bằng Badge.
+* Date sử dụng format nhất quán.
+* Tổng tiền có thể hiển thị tại Footer.
+* Không trộn nhiều loại Currency trong một tổng tiền.
+* Negative Value phải dễ nhận biết.
+* Row Click chỉ điều hướng khi hành vi đó rõ ràng.
+* Các hành động destructive không nên đặt thành hành động dễ click nhầm.
+
+Density Modes
+
+* Comfortable.
+* Compact.
+
+Mặc định: Comfortable.
+
+8.8. Tabs
+
+Variants:
+
+* Line Tabs.
+* Pill Tabs.
+* Vertical Tabs.
+
+Dùng cho:
+
+* Transaction Detail.
+* Account Detail.
+* Customer Detail.
+* Settings Sections.
+
+Không dùng Tabs để thay thế Navigation chính.
+
+8.9. Dialog & Modal
+
+Variants:
+
+* Confirmation Dialog.
+* Form Dialog.
+* Detail Dialog.
+* Destructive Confirmation.
+
+Rules:
+
+* Dialog có Title.
+* Có Description nếu cần.
+* Primary Action rõ ràng.
+* Close Action dễ nhận biết.
+* Không mở Modal chồng nhiều tầng.
+* Form dài nên dùng Page hoặc Side Panel.
+
+8.10. Drawer / Side Panel
+
+Dùng cho:
+
+* Quick View.
+* Filters.
+* Transaction Preview.
+* Configuration Preview.
+* Quick Create khi form ngắn.
+
+Desktop: Side Drawer.
+
+Mobile: Bottom Sheet hoặc Full Screen.
+
+8.11. Dropdown & Popover
+
+Dùng cho:
+
+* Context Menu.
+* Row Actions.
+* User Menu.
+* Date Presets.
+* Filter Options.
+
+Requirements:
+
+* Keyboard Accessible.
+* Outside Click.
+* Escape to Close.
+* Focus Management.
+
+8.12. Toast & Notification
+
+Variants:
+
+* Success.
+* Error.
+* Warning.
+* Info.
+
+Toast chỉ dùng cho phản hồi ngắn.
+
+Không dùng Toast làm nơi duy nhất hiển thị lỗi nghiệp vụ quan trọng.
+
+8.13. Tooltip
+
+Dùng cho:
+
+* Icon-only Button.
+* KPI Definitions.
+* Abbreviated Labels.
+* Chart Data.
+* Contextual Help.
+
+Tooltip không được chứa nội dung thiết yếu mà người dùng phải hover mới đọc được.
+
+8.14. Empty State
+
+Structure:
+
+* Optional Illustration/Icon.
+* Title.
+* Description.
+* Primary CTA.
+* Secondary Action.
+
+Ví dụ:
+“No revenue transactions yet.”
+
+“Start recording your first revenue transaction to see your financial performance.”
+
+CTA: Record Revenue.
+
+8.15. Skeleton Loading
+
+Dùng cho:
+
+* KPI Cards.
+* Tables.
+* Charts.
+* Detail Sections.
+
+Skeleton phải gần với layout thực tế.
+
+8.16. Breadcrumb
+
+Dùng để xác định vị trí hiện tại.
+
+Ví dụ:
+
+Revenue / Transactions / REV-000123
+
+Không cần lặp lại breadcrumb trong mọi khu vực nhỏ.
+
+8.17. Pagination
+
+Components:
+
+* Previous.
+* Next.
+* Page Number.
+* Page Size.
+* Total Records.
+
+Hỗ trợ:
+
+* 10.	
+* 20.	
+* 50.	
+* 100.	
+
+Giá trị mặc định: 20 records/page.
+
+⸻
+
+9. DATA VISUALIZATION SYSTEM
+
+9.1. Chart Philosophy
+
+Biểu đồ phải giúp người dùng hiểu dữ liệu, không chỉ làm Dashboard đẹp hơn.
+
+Mỗi chart cần:
+
+* Title.
+* Description hoặc metric definition khi cần.
+* Time Range.
+* Legend.
+* Tooltip.
+* Empty State.
+* Loading State.
+* Drill-down khi hỗ trợ.
+* Accessible Data Alternative.
+
+9.2. Chart Types
+
+Chart	Use Case
+Line	Trends
+Area	Cumulative Values
+Bar	Category Comparison
+Grouped Bar	Multi-series Comparison
+Stacked Bar	Composition
+Donut	Category Share
+Waterfall	Profit Bridge
+Combo	Revenue and Profit
+Heatmap	Activity Patterns
+Scatter	Relationship Analysis
+Treemap	Hierarchical Composition
+Gauge	Target Progress
+Histogram	Distribution
+Forecast	Future Projection
+Sparkline	Compact Trends
+
+9.3. Chart Palette
+
+Chart colors cần phân biệt rõ nhưng không quá sặc sỡ.
+
+Recommended sequence:
+
+1. #6554D9
+2. #2498A5
+3. #3984D6
+4. #D69E36
+5. #D97757
+6. #7C8CA5
+7. #8A6BC1
+8. #4E9B76
+
+Semantic colors vẫn được ưu tiên cho các chỉ số có ý nghĩa tăng/giảm hoặc trạng thái.
+
+9.4. Chart Rules
+
+* Forecast phải khác Actual.
+* Budget phải khác Actual.
+* Không dùng quá nhiều series trong cùng một chart.
+* Tooltip phải hiển thị số liệu chính xác.
+* Axis phải có đơn vị.
+* Currency phải theo Business Currency hoặc được ghi rõ.
+* Không dùng Pie/Donut cho quá nhiều nhóm.
+* Tránh 3D charts.
+* Không hiển thị tỷ lệ phần trăm khi mẫu số bằng 0.
+* Có bảng dữ liệu thay thế khi chart không phù hợp với accessibility.
+
+9.5. Financial Chart Examples
+
+Revenue vs Expenses:
+
+* Grouped Bar hoặc Line.
+
+Profit Trend:
+
+* Line.
+
+Cash Flow:
+
+* Bar hoặc Area.
+
+Profit Breakdown:
+
+* Waterfall.
+
+Revenue Composition:
+
+* Donut hoặc Treemap.
+
+Budget vs Actual:
+
+* Grouped Bar hoặc Bullet.
+
+Forecast:
+
+* Line với phần Forecast được thể hiện khác Actual.
+
+⸻
+
+10. NAVIGATION DESIGN
+
+10.1. Sidebar
+
+Expanded: 248px.
+
+Collapsed: 72px.
+
+Structure:
+
+* Brand / Product Logo.
+* Business Context.
+* Navigation Groups.
+* Settings.
+* Collapse Button.
+
+Rules:
+
+* Active item rõ ràng.
+* Group có thể expand/collapse.
+* Icon đồng nhất.
+* Tooltip khi collapsed.
+* Không hiển thị menu người dùng không có quyền.
+
+10.2. Topbar
+
+Components:
+
+* Sidebar Toggle.
+* Breadcrumb hoặc Contextual Navigation.
+* Global Search.
+* Business/Store Selector.
+* Notifications.
+* User Profile.
+
+10.3. Mobile Navigation
+
+Bottom Navigation:
+
+* Home.
+* Transactions.
+* Reports.
+* Notifications.
+* More.
+
+Mobile phải ưu tiên các thao tác thường xuyên, không cố nhồi toàn bộ Sidebar vào màn hình nhỏ.
+
+⸻
+
+11. PAGE PATTERNS
+
+11.1. Dashboard Pattern
+
+Structure:
+
+1. Page Header.
+2. Context & Date Filters.
+3. KPI Grid.
+4. Main Trend Charts.
+5. Secondary Analytics.
+6. Operational Insights.
+7. Recent Transactions.
+
+11.2. List Page Pattern
+
+Structure:
+
+1. Breadcrumb.
+2. Page Title.
+3. Description.
+4. Primary Action.
+5. Summary Metrics (optional).
+6. Search & Filters.
+7. Data Table.
+8. Pagination.
+
+11.3. Detail Page Pattern
+
+Structure:
+
+1. Breadcrumb.
+2. Title and Reference ID.
+3. Status.
+4. Primary Actions.
+5. Summary.
+6. Detail Sections.
+7. Related Records.
+8. Attachments.
+9. Activity Timeline.
+
+11.4. Create/Edit Form Pattern
+
+Structure:
+
+1. Page Header.
+2. Form Sections.
+3. Main Information.
+4. Financial Information.
+5. Payment Information.
+6. Advanced Options.
+7. Attachments.
+8. Financial Impact Preview.
+9. Sticky Action Footer.
+
+Form phải có cấu trúc phù hợp với từng nghiệp vụ. Không bắt buộc mọi form dùng cùng một tập trường.
+
+11.5. Analytics Pattern
+
+Structure:
+
+1. Report Header.
+2. Global Filters.
+3. KPI Summary.
+4. Main Chart.
+5. Supporting Charts.
+6. Data Table.
+7. Drill-down.
+8. Export Actions.
+
+11.6. Configuration Pattern
+
+Structure:
+
+1. Settings Navigation.
+2. Configuration Category.
+3. Effective Configuration.
+4. Inheritance Source.
+5. Override Controls.
+6. Version Information.
+7. Impact Preview.
+8. Audit History.
+
+⸻
+
+12. FINANCIAL UX PATTERNS
+
+Đây là nhóm pattern đặc thù của Business Financial OS.
+
+12.1. Money Input
+
+* Hỗ trợ nhập số tiền.
+* Có Currency Label.
+* Không để người dùng nhầm đơn vị.
+* Không tự ý làm tròn giá trị đầu vào.
+* Hiển thị lỗi khi giá trị không hợp lệ.
+* Định dạng hiển thị theo Locale.
+
+12.2. Financial Impact Preview
+
+Khi tạo hoặc chỉnh sửa giao dịch quan trọng, hệ thống có thể hiển thị tác động dự kiến.
+
+Ví dụ Revenue:
+
+* Revenue: 10,000,000.
+* Collected: 6,000,000.
+* Receivable: 4,000,000.
+* Cash Impact: +6,000,000.
+
+Ví dụ Expense:
+
+* Expense: 5,000,000.
+* Paid: 2,000,000.
+* Payable: 3,000,000.
+* Cash Impact: -2,000,000.
+
+Các giá trị phải được tính từ dữ liệu form và quy tắc nghiệp vụ thực tế.
+
+12.3. Accrual vs Cash View
+
+Luôn thể hiện rõ:
+
+* Accrual View.
+* Cash View.
+
+Không chỉ đổi label hoặc màu sắc.
+
+Hai chế độ phải sử dụng định nghĩa và tập dữ liệu phù hợp với nghiệp vụ.
+
+12.4. Financial Status Pattern
+
+Status cần tách biệt các khái niệm:
+
+Transaction Status:
+
+* Draft.
+* Pending Approval.
+* Approved.
+* Posted.
+* Reversed.
+* Cancelled.
+
+Payment Status:
+
+* Unpaid.
+* Partially Paid.
+* Paid.
+* Unapplied Credit.
+* Reversed.
+
+Receivable/Payable Status:
+
+* Open.
+* Partially Settled.
+* Settled.
+* Overdue.
+* Disputed.
+* Written Off.
+* Cancelled.
+
+Không gộp tất cả vào một Status Badge duy nhất nếu làm mất ý nghĩa.
+
+⸻
+
+13. RESPONSIVE DESIGN SYSTEM
+
+13.1. Breakpoints
+
+Token	Width
+Mobile	0–639px
+Tablet	640–1023px
+Desktop	1024–1279px
+Large Desktop	1280–1535px
+Wide Desktop	1536px+
+
+13.2. Responsive Rules
+
+Desktop
+
+* Sidebar cố định.
+* Dashboard nhiều cột.
+* Data Table đầy đủ.
+* Filter nằm ngang khi phù hợp.
+* Form có thể chia cột.
+
+Tablet
+
+* Sidebar thu gọn.
+* KPI Grid giảm số cột.
+* Form ưu tiên một hoặc hai cột.
+* Table hỗ trợ scroll.
+
+Mobile
+
+* Sidebar chuyển sang Bottom Navigation và More.
+* Form một cột.
+* Card xếp dọc.
+* Table có compact list alternative.
+* Filter dùng Bottom Sheet.
+* Primary CTA dễ tiếp cận.
+* Chart được đơn giản hóa.
+
+13.3. Responsive Priorities
+
+Các màn hình bắt buộc có trải nghiệm mobile tốt:
+
+* Dashboard.
+* Revenue Creation.
+* Expense Creation.
+* Collection.
+* Payment.
+* Transaction Detail.
+* Receivables.
+* Payables.
+* Approval.
+* Notifications.
+
+⸻
+
+14. ACCESSIBILITY
+
+14.1. Accessibility Standards
+
+Target: WCAG 2.2 AA.
+
+14.2. Requirements
+
+* Text contrast đạt chuẩn.
+* Keyboard Navigation.
+* Visible Focus State.
+* Semantic HTML.
+* Accessible Labels.
+* Screen Reader Support.
+* Không phụ thuộc màu sắc.
+* Form Error có mô tả.
+* Dialog có Focus Management.
+* Charts có Data Alternative.
+* Touch Targets phù hợp trên mobile.
+
+14.3. Focus Design
+
+Focus Ring:
+
+* 2px.
+* Brand Color.
+* Có khoảng cách phù hợp với component.
+
+Không loại bỏ outline mặc định nếu chưa có focus treatment thay thế.
+
+⸻
+
+15. DARK MODE READINESS
+
+Dark Mode chưa thuộc MVP bắt buộc, nhưng kiến trúc Design Tokens phải hỗ trợ.
+
+Không được hardcode màu trực tiếp vào từng component.
+
+Mỗi component cần sử dụng semantic token như:
+
+* background.
+* foreground.
+* surface.
+* border.
+* muted.
+* primary.
+* success.
+* warning.
+* danger.
+
+Dark Mode sẽ định nghĩa các giá trị token riêng thay vì đảo ngược màu thủ công.
+
+⸻
+
+16. DESIGN TOKEN ARCHITECTURE
+
+16.1. Token Layers
+
+Layer 1 — Primitive Tokens
+
+Giá trị cơ bản:
+
+* Colors.
+* Spacing.
+* Font Sizes.
+* Font Weights.
+* Radius.
+* Shadows.
+* Breakpoints.
+
+Layer 2 — Semantic Tokens
+
+Token mang ý nghĩa:
+
+* Background.
+* Surface.
+* Text.
+* Border.
+* Primary.
+* Success.
+* Warning.
+* Danger.
+* Focus.
+
+Layer 3 — Component Tokens
+
+Token riêng cho:
+
+* Button.
+* Input.
+* Card.
+* Table.
+* Dialog.
+* Badge.
+* Navigation.
+
+Layer 4 — Product Tokens
+
+Token dành cho:
+
+* Financial Dashboard.
+* Financial Charts.
+* Transaction Forms.
+* Reporting Tables.
+* Business Context.
+
+16.2. Token Governance
+
+* Không hardcode màu trong component khi đã có token.
+* Không hardcode spacing tùy tiện.
+* Không tạo token chỉ cho một trường hợp hiếm nếu chưa có lý do.
+* Token cần có mô tả và mục đích.
+* Thay đổi token phải kiểm tra ảnh hưởng toàn hệ thống.
+* Component không được tự định nghĩa lại semantic meaning.
+
+⸻
+
+17. COMPONENT NAMING CONVENTION
+
+Naming convention theo cấu trúc:
+
+Category / Component / Variant / State
+
+Ví dụ:
+
+* Button / Primary / Medium.
+* Button / Secondary / Small.
+* Input / Currency / Default.
+* Input / Currency / Error.
+* Badge / Success / Default.
+* Table / Financial / Compact.
+* Card / KPI / Default.
+* Dialog / Confirmation / Destructive.
+
+Trong code:
+
+* PascalCase cho component.
+* camelCase cho props.
+* kebab-case hoặc namespace thống nhất cho token CSS.
+* Không đặt tên component theo một màn hình duy nhất nếu có thể tái sử dụng.
+
+Ví dụ:
+
+* Button
+* CurrencyInput
+* DateRangePicker
+* FinancialKpiCard
+* DataTable
+* StatusBadge
+* FinancialImpactPreview
+
+⸻
+
+18. DESIGN SYSTEM IMPLEMENTATION RULES
+
+18.1. Single Source of Truth
+
+Design System là nguồn chuẩn duy nhất cho:
+
+* Color.
+* Typography.
+* Spacing.
+* Component variants.
+* Interaction states.
+* Responsive behavior.
+
+18.2. Component Reusability
+
+Component nên được tái sử dụng khi:
+
+* Có cấu trúc lặp lại.
+* Có interaction giống nhau.
+* Có logic trình bày chung.
+* Có thể mở rộng bằng props hợp lý.
+
+Không trừu tượng hóa quá sớm các thành phần chỉ giống nhau về hình thức nhưng khác nghiệp vụ.
+
+18.3. Component Documentation
+
+Mỗi component phải có:
+
+* Purpose.
+* Anatomy.
+* Variants.
+* Sizes.
+* States.
+* Props.
+* Usage Guidelines.
+* Do / Don’t.
+* Accessibility.
+* Responsive Behavior.
+* Examples.
+
+18.4. Design QA
+
+Mọi màn hình cần kiểm tra:
+
+* Token Consistency.
+* Spacing Consistency.
+* Typography.
+* Alignment.
+* Responsive.
+* Keyboard Navigation.
+* Loading State.
+* Empty State.
+* Error State.
+* Permission State.
+* Financial Data Formatting.
+
+⸻
+
+19. MVP DESIGN SYSTEM SCOPE
+
+P0 — Core Design Foundation
+
+* Color Tokens.
+* Typography.
+* Spacing.
+* Layout.
+* Radius.
+* Shadows.
+* Iconography.
+* Buttons.
+* Inputs.
+* Select.
+* Date Picker.
+* Cards.
+* Badges.
+* Data Tables.
+* Tabs.
+* Dialog.
+* Drawer.
+* Toast.
+* Tooltip.
+* Skeleton.
+* Empty State.
+* Sidebar.
+* Topbar.
+* Mobile Navigation.
+* Basic Charts.
+* Financial Number Formatting.
+
+P1 — Advanced Components
+
+* Advanced Data Table.
+* Advanced Filters.
+* Saved Views.
+* Command Palette.
+* Advanced Chart Interactions.
+* Financial Impact Preview.
+* Approval Components.
+* Configuration Inheritance Components.
+* Audit Timeline.
+* Reconciliation Components.
+* Advanced Date/Period Selectors.
+
+P2 — Advanced Design Capabilities
+
+* Dark Mode.
+* Custom Report Builder Components.
+* Advanced Forecast Visualization.
+* Advanced Data Exploration.
+* Multi-currency Visualization.
+* AI Assistant Interface.
+
+⸻
+
+20. FINAL DESIGN SYSTEM PRINCIPLES
+
+Business Financial OS Design System phải đảm bảo:
+
+1. Professional but approachable.
+2. Minimal but not empty.
+3. Data-dense but readable.
+4. Consistent but flexible.
+5. Modern but not decorative.
+6. Responsive but not compromised.
+7. Accessible by default.
+8. Financially precise.
+9. Reusable across modules.
+10. Scalable across Business and Store/Branch contexts.
+
+End of Document — Business Financial OS Design System Specification v1.0

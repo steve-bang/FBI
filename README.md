@@ -16,3 +16,7 @@ Tài liệu UI/UX:
 - [00-UX-Approach-Proposal.txt](docs/ux/00-UX-Approach-Proposal.txt) – đề xuất hướng tiếp cận UI/UX
 - [01-UX-Strategy-and-Design-Foundation.txt](docs/ux/01-UX-Strategy-and-Design-Foundation.txt) – UX Strategy & Design Foundation v1.0
 - [02-Information-Architecture-and-Sitemap.txt](docs/ux/02-Information-Architecture-and-Sitemap.txt) – IA & Sitemap Specification v1.0
+- [03-User-Journey-and-Core-UX-Flows.txt](docs/ux/03-User-Journey-and-Core-UX-Flows.txt) – User Journey & Core UX Flows v1.0
+- [04-Design-System-Specification.txt](docs/ux/04-Design-System-Specification.txt) – Design System Specification v1.0
+- [05-Design-Tokens-and-Component-Library.txt](docs/ux/05-Design-Tokens-and-Component-Library.txt) – Design Tokens & Component Library v1.0
+- [06-Design-System-Implementation-Blueprint.txt](docs/ux/06-Design-System-Implementation-Blueprint.txt) – Implementation Blueprint & AI Coding Agent Instructions v1.0

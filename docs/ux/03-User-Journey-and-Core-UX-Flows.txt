@@ -1,0 +1,1823 @@
+USER JOURNEY & CORE UX FLOWS SPECIFICATION
+
+Product: Business Financial OS
+Document: User Journey & Core UX Flows Specification
+Version: 1.0
+Status: UX Foundation
+Platform: Web Application + Mobile Web
+Design Direction: Stripe-inspired Modern Enterprise SaaS
+
+⸻
+
+1. DOCUMENT PURPOSE
+
+1.1. Purpose
+
+Tài liệu xác định hành trình người dùng và các luồng UX cốt lõi của Business Financial OS.
+
+Mục tiêu là mô tả cách người dùng tương tác với hệ thống để hoàn thành các nghiệp vụ quản lý tài chính, từ lúc truy cập ứng dụng đến khi hoàn thành thao tác và theo dõi kết quả.
+
+Tài liệu là đầu vào cho:
+
+* Screen Inventory & Page Requirements.
+* Wireframe Specification.
+* Interactive Prototype.
+* UI Component Design.
+* UX Acceptance Testing.
+
+1.2. Scope
+
+Tập trung vào các hành trình quan trọng:
+
+1. First-time onboarding.
+2. Daily financial overview.
+3. Record revenue.
+4. Record expense.
+5. Receive customer payment.
+6. Manage receivables.
+7. Manage payables.
+8. Record payment and cash movement.
+9. Review profit and cash flow.
+10. Review financial reports.
+11. Approve financial transactions.
+12. Manage categories and financial configurations.
+13. Manage multiple stores and branches.
+14. Period closing and historical review.
+
+1.3. UX Design Principles
+
+Principle	Description
+Clarity	Luôn làm rõ người dùng đang xem dữ liệu gì và thuộc phạm vi nào.
+Progressive Disclosure	Chỉ hiển thị thông tin cần thiết trước; tùy chọn nâng cao được mở rộng khi cần.
+Action-oriented	Mỗi màn hình nên giúp người dùng hiểu và thực hiện hành động tiếp theo.
+Financial Transparency	Giải thích rõ tác động của mỗi giao dịch đến doanh thu, chi phí, lợi nhuận và dòng tiền.
+Consistency	Cùng một nghiệp vụ phải có cách hiển thị và tương tác nhất quán.
+Reversibility	Giao dịch đã ghi nhận phải có cơ chế điều chỉnh hoặc đảo ngược có kiểm soát.
+Responsive	Các nghiệp vụ quan trọng phải sử dụng được trên desktop và mobile web.
+Context Awareness	Luôn thể hiện Business, Store/Branch, kỳ báo cáo và chế độ xem liên quan.
+
+⸻
+
+2. USER PERSONAS & ROLES
+
+2.1. Primary Personas
+
+Persona A — Business Owner
+
+Mục tiêu:
+
+* Biết tình hình kinh doanh hiện tại.
+* Theo dõi doanh thu, chi phí, lợi nhuận.
+* Kiểm soát dòng tiền.
+* So sánh hiệu quả giữa các cửa hàng.
+* Ra quyết định dựa trên báo cáo.
+
+Hành vi:
+
+* Thường bắt đầu từ Dashboard.
+* Ưu tiên biểu đồ và các chỉ số tổng quan.
+* Không muốn thao tác nhập liệu phức tạp.
+* Cần xem chi tiết khi phát hiện bất thường.
+
+UX Priority: Financial Overview, Reports, Business Health, Multi-branch Comparison.
+
+Persona B — Accountant / Finance Staff
+
+Mục tiêu:
+
+* Ghi nhận doanh thu và chi phí.
+* Quản lý các khoản phải thu và phải trả.
+* Ghi nhận thu tiền, thanh toán.
+* Đối chiếu giao dịch.
+* Chuẩn bị báo cáo.
+
+Hành vi:
+
+* Sử dụng danh sách giao dịch thường xuyên.
+* Cần bộ lọc và tìm kiếm tốt.
+* Cần kiểm tra chứng từ và lịch sử thay đổi.
+* Ưu tiên độ chính xác hơn tốc độ hiển thị.
+
+UX Priority: Transaction Management, Payment, AR/AP, Reconciliation, Audit Trail.
+
+Persona C — Store Manager
+
+Mục tiêu:
+
+* Theo dõi hoạt động tài chính tại cửa hàng.
+* Ghi nhận doanh thu và chi phí.
+* Theo dõi các khoản chưa thu hoặc chưa thanh toán.
+* Gửi giao dịch để phê duyệt.
+
+UX Priority: Store Dashboard, Quick Entry, Pending Actions, Daily Operations.
+
+Persona D — Employee
+
+Mục tiêu:
+
+* Nhập thông tin giao dịch đơn giản.
+* Đính kèm hóa đơn hoặc chứng từ.
+* Theo dõi trạng thái giao dịch của mình.
+
+UX Priority: Simple Entry, Mobile Experience, Transaction Status.
+
+Persona E — Business Administrator
+
+Mục tiêu:
+
+* Quản lý Business và Store/Branch.
+* Cấu hình danh mục tài chính.
+* Thiết lập chính sách.
+* Quản lý người dùng và quyền truy cập.
+
+UX Priority: Organization, Configuration, Access Control, Audit History.
+
+⸻
+
+3. GLOBAL USER EXPERIENCE
+
+3.1. Application Shell
+
+Application Shell là cấu trúc giao diện chung được sử dụng xuyên suốt ứng dụng.
+
+Desktop Layout
+
+Sidebar
+
+* Overview
+* Revenue
+* Expenses
+* Finance
+* Inventory
+* Planning
+* Reports & Analytics
+* Organization
+* Approvals
+* Settings
+
+Topbar
+
+* Business / Store Selector
+* Global Search
+* Date Context (khi phù hợp)
+* Notifications
+* Help
+* User Profile
+
+Main Content
+
+* Breadcrumb
+* Page Title
+* Description
+* Primary Actions
+* Page Content
+* Contextual Actions
+
+UX Requirements
+
+* Sidebar có thể thu gọn.
+* Nhóm menu có thể mở rộng và thu gọn.
+* Menu không được hiển thị nếu người dùng không có quyền truy cập.
+* Breadcrumb phải giúp người dùng xác định vị trí hiện tại.
+* Page Title phải mô tả đúng nội dung.
+* Primary Action cần nổi bật nhưng không lấn át nội dung.
+* Không sử dụng quá nhiều màu sắc trạng thái.
+
+3.2. Business / Store Context Selector
+
+Người dùng có thể chuyển đổi phạm vi dữ liệu giữa:
+
+* All Businesses (chỉ khi tài khoản được phép quản lý nhiều Business).
+* Một Business cụ thể.
+* All Stores / Branches.
+* Một Store / Branch cụ thể.
+
+Interaction
+
+1. Người dùng nhấn Business Selector.
+2. Hệ thống hiển thị danh sách Business có quyền truy cập.
+3. Người dùng chọn Business.
+4. Nếu có nhiều Store, hệ thống cho phép chọn Store hoặc All Stores.
+5. Hệ thống cập nhật dữ liệu và phạm vi báo cáo.
+6. Các màn hình tiếp theo sử dụng context mới.
+
+Business Rules
+
+* Không được hiển thị dữ liệu ngoài phạm vi quyền.
+* Chuyển đổi context không làm thay đổi dữ liệu giao dịch.
+* Các màn hình cần thể hiện rõ phạm vi đang được chọn.
+* Khi người dùng đang ở một Store nhưng chuyển sang Business khác, hệ thống phải kiểm tra Store hiện tại có thuộc Business mới hay không.
+* Nếu không còn hợp lệ, chuyển về phạm vi mặc định của Business mới.
+
+3.3. Global Search
+
+Global Search hỗ trợ tìm kiếm:
+
+* Revenue Transactions.
+* Expense Transactions.
+* Payments.
+* Receivables.
+* Payables.
+* Financial Accounts.
+* Customers.
+* Vendors.
+* Inventory Items.
+* Reports.
+
+Search Experience
+
+1. Người dùng mở Search.
+2. Nhập từ khóa.
+3. Hệ thống hiển thị kết quả theo nhóm.
+4. Người dùng chọn kết quả.
+5. Hệ thống mở trang chi tiết tương ứng.
+
+Hỗ trợ:
+
+* Tìm theo mã giao dịch.
+* Tìm theo nội dung.
+* Tìm theo tên khách hàng hoặc nhà cung cấp.
+* Tìm theo số tiền trong các trường hợp phù hợp.
+* Tìm kiếm gần đây.
+
+Kết quả phải tuân thủ quyền truy cập và Business/Store scope.
+
+3.4. Quick Create
+
+Quick Create là điểm truy cập nhanh cho các nghiệp vụ thường xuyên.
+
+Các hành động:
+
+* Record Revenue.
+* Record Expense.
+* Record Payment.
+* Record Collection.
+* Create Transfer.
+* Add Customer.
+* Add Vendor.
+
+Quick Create phải:
+
+* Có thể truy cập từ Application Shell.
+* Có thể mở từ Dashboard.
+* Giữ lại Business/Store context hiện tại.
+* Không bỏ qua các bước kiểm tra nghiệp vụ bắt buộc.
+* Hỗ trợ lưu Draft khi người dùng chưa hoàn thành.
+
+⸻
+
+4. JOURNEY MAP — FIRST-TIME ONBOARDING
+
+4.1. Journey Objective
+
+Giúp người dùng mới thiết lập Business và bắt đầu sử dụng hệ thống mà không phải cấu hình quá nhiều thông tin ngay từ đầu.
+
+4.2. User Journey
+
+Step 1 — Welcome
+
+Người dùng truy cập ứng dụng lần đầu.
+
+Hiển thị:
+
+* Welcome Message.
+* Product Value Proposition.
+* Create Business CTA.
+* Sign In / Existing Account.
+
+Step 2 — Create Business
+
+Thông tin cơ bản:
+
+* Business Name.
+* Country.
+* Currency.
+* Timezone.
+* Industry.
+* Business Type.
+
+UX:
+
+* Chỉ yêu cầu trường bắt buộc.
+* Có mô tả ngắn cho các lựa chọn quan trọng.
+* Không yêu cầu thông tin thuế chuyên sâu ngay từ đầu.
+
+Step 3 — Business Structure
+
+Người dùng chọn mô hình quản lý:
+
+* One Business, One Store.
+* One Business, Multiple Stores.
+* One Business, Departments.
+* Other Supported Structures.
+
+Nếu chưa biết, có thể chọn cấu trúc đơn giản và bổ sung sau.
+
+Step 4 — Industry Template
+
+Người dùng chọn ngành kinh doanh.
+
+Ví dụ:
+
+* Retail.
+* Food & Beverage.
+* Services.
+* E-commerce.
+* Wholesale.
+* Other.
+
+Industry Template chỉ là bộ cấu hình khởi tạo. Người dùng có thể thay đổi danh mục và chính sách sau này theo quyền được cấp.
+
+Step 5 — Initial Configuration
+
+Hệ thống tự động thiết lập:
+
+* Default Revenue Categories.
+* Default Expense Categories.
+* Default Payment Methods.
+* Default Financial Accounts.
+* Default Reporting Settings.
+* Default Cost Behavior.
+
+Người dùng có thể:
+
+* Keep Recommended Settings.
+* Customize Now.
+* Skip Optional Setup.
+
+Step 6 — Opening Financial Setup
+
+Tùy chọn nhập:
+
+* Opening Cash Balance.
+* Opening Bank Balance.
+* Outstanding Receivables.
+* Outstanding Payables.
+* Existing Inventory Value (nếu sử dụng).
+
+Thông tin chưa nhập phải được thể hiện là chưa thiết lập, không được tự động xem như bằng 0 nếu điều đó có thể gây hiểu nhầm.
+
+Step 7 — Invite Team
+
+Tùy chọn:
+
+* Invite Accountant.
+* Invite Store Manager.
+* Invite Employee.
+* Skip.
+
+Step 8 — Complete
+
+Hiển thị:
+
+* Business Created.
+* Initial Setup Summary.
+* Recommended Next Actions.
+* Go to Dashboard.
+
+4.3. Onboarding Completion Criteria
+
+* Business được tạo thành công.
+* Currency và timezone hợp lệ.
+* Có ít nhất một phạm vi Store/Branch hoặc cấu trúc vận hành mặc định.
+* Bộ cấu hình mặc định đã được gán.
+* Người dùng có quyền Administrator phù hợp.
+* Dashboard có thể truy cập.
+* Người dùng có thể bắt đầu ghi nhận giao dịch.
+
+4.4. Edge Cases
+
+* Business name đã tồn tại trong phạm vi cho phép.
+* Người dùng đóng trình duyệt giữa quá trình.
+* Industry Template không khả dụng.
+* Người dùng không có quyền tạo Business.
+* Lỗi khi khởi tạo cấu hình.
+* Người dùng bỏ qua Opening Balance.
+* Người dùng tạo nhiều Store trong quá trình onboarding.
+
+Hệ thống phải hỗ trợ tiếp tục onboarding từ bước chưa hoàn thành khi có thể.
+
+⸻
+
+5. JOURNEY — BUSINESS OWNER REVIEWS FINANCIAL OVERVIEW
+
+5.1. Objective
+
+Giúp Business Owner hiểu tình hình tài chính hiện tại trong thời gian ngắn và có thể đi sâu vào các chỉ số cần kiểm tra.
+
+5.2. Entry Point
+
+* Login thành công.
+* Chọn Overview từ Sidebar.
+* Chọn Dashboard từ breadcrumb hoặc global navigation.
+
+5.3. User Flow
+
+1. Người dùng mở Dashboard.
+2. Hệ thống tải dữ liệu theo Business/Store context.
+3. Người dùng chọn kỳ báo cáo.
+4. Hệ thống hiển thị các KPI.
+5. Người dùng xem biểu đồ doanh thu và chi phí.
+6. Người dùng nhận diện chỉ số bất thường.
+7. Người dùng nhấn vào KPI hoặc biểu đồ.
+8. Hệ thống mở báo cáo hoặc danh sách giao dịch tương ứng.
+9. Người dùng lọc và xem chi tiết.
+
+5.4. Dashboard Content
+
+Financial KPI Cards
+
+* Gross Revenue.
+* Net Revenue.
+* Total Expenses.
+* Gross Profit.
+* Operating Profit.
+* Net Cash Flow.
+* Cash Balance.
+* Outstanding Receivables.
+* Outstanding Payables.
+
+Không bắt buộc hiển thị toàn bộ KPI trên mọi thiết bị. Có thể sử dụng nhóm KPI và tùy chọn mở rộng.
+
+Charts
+
+* Revenue vs Expenses Trend.
+* Profit Trend.
+* Cash Flow Trend.
+* Revenue by Category.
+* Expense by Category.
+* Revenue by Channel.
+* Branch Performance.
+
+Operational Insights
+
+* Receivables Overdue.
+* Payables Due Soon.
+* Pending Approvals.
+* Unpaid Expenses.
+* Low Cash Balance Warning.
+* Budget Overspending.
+
+5.5. Interaction Rules
+
+* Mỗi KPI phải có định nghĩa hoặc tooltip.
+* Mỗi KPI có thể điều hướng đến dữ liệu chi tiết khi khả thi.
+* Chart click phải hỗ trợ drill-down.
+* Date filter phải áp dụng nhất quán.
+* Comparison phải sử dụng khoảng thời gian tương đương.
+* Dashboard phải phân biệt Actual, Forecast và Budget.
+* Người dùng phải biết dữ liệu đang là Accrual View hay Cash View khi chỉ số phụ thuộc vào cơ sở ghi nhận.
+
+5.6. Empty States
+
+Nếu chưa có dữ liệu:
+
+* Không hiển thị các chỉ số giả định là 0 nếu dữ liệu chưa được thiết lập.
+* Giải thích lý do chưa có dữ liệu.
+* Cung cấp CTA phù hợp như Record Revenue hoặc Record Expense.
+* Có thể hiển thị hướng dẫn thiết lập tài khoản tài chính.
+
+⸻
+
+6. JOURNEY — RECORD REVENUE
+
+6.1. Objective
+
+Cho phép người dùng ghi nhận doanh thu nhanh chóng, chính xác và có thể theo dõi trạng thái thu tiền.
+
+6.2. Entry Points
+
+* Quick Create → Record Revenue.
+* Revenue → Transactions → Add Revenue.
+* Dashboard → Record Revenue.
+* Customer Detail → Create Revenue.
+
+6.3. Revenue Creation Flow
+
+Step 1 — Open Revenue Form
+
+Hiển thị form tạo doanh thu.
+
+Các trường:
+
+* Revenue Title.
+* Amount.
+* Revenue Category.
+* Revenue Date.
+* Recognition Date.
+* Customer (optional).
+* Revenue Channel.
+* Store/Branch.
+* Description.
+* Attachment.
+
+Step 2 — Enter Revenue Information
+
+Người dùng nhập số tiền và thông tin giao dịch.
+
+UX Requirements:
+
+* Amount là trường quan trọng nhất.
+* Category có thể tìm kiếm.
+* Ngày giao dịch mặc định theo ngày hiện tại.
+* Store/Branch mặc định theo context hiện tại.
+* Có thể lưu Draft.
+
+Step 3 — Payment Information
+
+Người dùng chọn tình trạng thanh toán:
+
+Option A — Paid
+
+* Chọn Financial Account.
+* Payment Date.
+* Payment Method.
+
+Option B — Partially Paid
+
+* Nhập số tiền đã thu.
+* Chọn Financial Account.
+* Phần còn lại được ghi nhận là Receivable.
+
+Option C — Unpaid
+
+* Nhập Due Date nếu có.
+* Hệ thống tạo Receivable theo quy tắc.
+
+Step 4 — Review Financial Impact
+
+Trước khi ghi nhận, hiển thị tóm tắt:
+
+* Revenue Amount.
+* Amount Collected.
+* Outstanding Receivable.
+* Expected Financial Impact.
+
+Ví dụ:
+
+Revenue: 10,000,000
+Collected: 6,000,000
+Outstanding: 4,000,000
+
+Step 5 — Save / Submit
+
+Tùy theo quyền và chính sách:
+
+* Save Draft.
+* Submit for Approval.
+* Post Revenue.
+
+Step 6 — Success
+
+Hiển thị:
+
+* Transaction ID.
+* Revenue Amount.
+* Payment Status.
+* Outstanding Amount.
+* Next Actions.
+
+CTA:
+
+* View Transaction.
+* Record Another Revenue.
+* Receive Payment.
+
+6.4. Revenue Business Rules
+
+* Revenue và Collection là hai nghiệp vụ khác nhau.
+* Không tự động ghi nhận toàn bộ doanh thu là tiền đã thu.
+* Không tạo cash inflow khi giao dịch chưa có thanh toán thực tế.
+* Chỉ giao dịch Posted được tính vào các báo cáo chính thức trong hệ thống quản lý.
+* Draft và Pending Approval không được tính vào Actual.
+* Giao dịch phải lưu Business/Store context.
+* Recognition Date và Payment Date phải được tách biệt.
+* Nếu thanh toán một phần, phần còn lại phải được theo dõi như Receivable.
+* Chỉnh sửa giao dịch đã Posted phải tuân thủ cơ chế điều chỉnh.
+
+6.5. Edge Cases
+
+* Amount bằng 0 hoặc âm.
+* Không có Revenue Category.
+* Payment Amount lớn hơn Revenue Amount.
+* Không có Financial Account.
+* Due Date trước Revenue Date.
+* Người dùng không có quyền Post.
+* Giao dịch trùng lặp.
+* Currency không khớp Financial Account.
+* Store bị khóa hoặc ngừng hoạt động.
+
+⸻
+
+7. JOURNEY — RECORD EXPENSE
+
+7.1. Objective
+
+Giúp người dùng ghi nhận chi phí và phân biệt rõ chi phí phát sinh với khoản tiền thực tế đã thanh toán.
+
+7.2. Entry Points
+
+* Quick Create → Record Expense.
+* Expenses → Transactions → Add Expense.
+* Vendor Detail → Create Expense.
+* Dashboard → Record Expense.
+
+7.3. Expense Creation Flow
+
+Step 1 — Open Expense Form
+
+Thông tin:
+
+* Expense Title.
+* Amount.
+* Expense Category.
+* Expense Date.
+* Recognition Date.
+* Vendor.
+* Cost Behavior.
+* Store/Branch.
+* Department / Project.
+* Description.
+* Attachment.
+
+Step 2 — Enter Expense Details
+
+Category là trường bắt buộc.
+
+Cost Behavior:
+
+* Fixed.
+* Variable.
+* Semi-variable.
+* Unclassified.
+
+Recurrence Schedule là thuộc tính độc lập, không được đồng nhất với Cost Behavior.
+
+Step 3 — Payment Status
+
+Option A — Paid
+
+* Payment Account.
+* Payment Date.
+* Payment Method.
+
+Option B — Partially Paid
+
+* Amount Paid.
+* Payment Account.
+* Remaining Payable.
+
+Option C — Unpaid
+
+* Due Date.
+* Vendor.
+
+Step 4 — Expense Review
+
+Hiển thị:
+
+* Expense Amount.
+* Paid Amount.
+* Outstanding Payable.
+* Cost Classification.
+* Financial Impact.
+
+Step 5 — Save / Submit / Post
+
+Tùy theo quyền và approval policy.
+
+Step 6 — Confirmation
+
+Hiển thị kết quả và CTA:
+
+* View Expense.
+* Pay Expense.
+* Record Another Expense.
+
+7.4. Expense UX Rules
+
+* Expense và Payment không phải một nghiệp vụ.
+* Không ghi nhận tiền ra nếu chưa thực sự thanh toán.
+* Unpaid Expense vẫn có thể ảnh hưởng Accrual P&L khi đã được ghi nhận.
+* Cash View chỉ phản ánh dòng tiền thực tế.
+* Chi phí trả trước cần hỗ trợ phân bổ theo chính sách.
+* Fixed/Variable/Semi-variable phải tách khỏi Recurring Schedule.
+* File đính kèm phải có trạng thái tải lên rõ ràng.
+
+7.5. Edge Cases
+
+* Thiếu chứng từ.
+* Expense Amount bằng 0.
+* Payment Amount lớn hơn Expense.
+* Expense Category không còn hoạt động.
+* Vendor bị vô hiệu hóa.
+* Giao dịch đã thuộc kỳ khóa.
+* Người dùng không có quyền ghi nhận chi phí.
+* Chứng từ tải lên thất bại.
+
+⸻
+
+8. JOURNEY — RECEIVE CUSTOMER PAYMENT
+
+8.1. Objective
+
+Cho phép người dùng thu tiền từ khách hàng và phân bổ khoản thu vào một hoặc nhiều khoản phải thu.
+
+8.2. Entry Points
+
+* Revenue Detail → Receive Payment.
+* Receivables → Record Collection.
+* Customer Detail → Receive Payment.
+* Quick Create → Record Payment.
+
+8.3. Collection Flow
+
+Step 1 — Select Customer
+
+Người dùng chọn Customer.
+
+Hệ thống hiển thị:
+
+* Outstanding Receivables.
+* Overdue Receivables.
+* Previous Collections.
+
+Step 2 — Enter Collection Information
+
+* Collection Amount.
+* Collection Date.
+* Financial Account.
+* Payment Method.
+* Reference Number.
+* Attachment.
+
+Step 3 — Allocate Payment
+
+Người dùng chọn các Receivables cần thanh toán.
+
+Ví dụ:
+
+Receivable	Outstanding	Allocated
+INV-001	5,000,000	5,000,000
+INV-002	3,000,000	2,000,000
+Total	8,000,000	7,000,000
+
+Step 4 — Review Allocation
+
+Hiển thị:
+
+* Total Collection.
+* Total Allocated.
+* Unallocated Amount.
+* Remaining Receivable.
+
+Nếu thu thừa:
+
+* Ghi nhận Unapplied Credit hoặc Customer Advance theo nghiệp vụ phù hợp.
+* Không tự động tăng doanh thu.
+
+Step 5 — Confirm Collection
+
+Người dùng xác nhận.
+
+Hệ thống:
+
+* Tạo Collection.
+* Ghi nhận Cash Inflow.
+* Cập nhật Receivable Allocation.
+* Cập nhật Payment Status.
+* Lưu Audit History.
+
+Step 6 — Success
+
+Hiển thị:
+
+* Collection ID.
+* Amount Received.
+* Amount Allocated.
+* Unallocated Credit.
+* Remaining Receivable.
+
+8.4. Important UX Rules
+
+* Một Collection có thể thanh toán nhiều Receivables.
+* Một Receivable có thể được thanh toán bởi nhiều Collections.
+* Không được phân bổ vượt quá số tiền còn lại của Receivable.
+* Không được phân bổ vượt quá số tiền Collection.
+* Chỉ Collection thực tế mới tạo Cash Inflow.
+* Unallocated Amount phải được thể hiện rõ ràng.
+
+⸻
+
+9. JOURNEY — MANAGE RECEIVABLES
+
+9.1. Objective
+
+Giúp người dùng kiểm soát các khoản khách hàng còn nợ.
+
+9.2. Receivables Overview
+
+Thông tin tổng quan:
+
+* Total Outstanding.
+* Current.
+* Overdue.
+* Due Soon.
+* Disputed.
+* Written Off.
+
+Receivable List
+
+Columns:
+
+* Reference.
+* Customer.
+* Original Amount.
+* Outstanding Amount.
+* Issue Date.
+* Due Date.
+* Status.
+* Store/Branch.
+
+Filters:
+
+* Date Range.
+* Customer.
+* Status.
+* Aging Bucket.
+* Store/Branch.
+* Amount Range.
+
+9.3. Receivable Detail Journey
+
+1. Người dùng mở Receivable.
+2. Hệ thống hiển thị thông tin khoản phải thu.
+3. Người dùng xem lịch sử thanh toán.
+4. Người dùng xem các khoản còn thiếu.
+5. Người dùng chọn Receive Payment.
+6. Hệ thống mở Collection Flow với thông tin liên quan được điền sẵn.
+
+Detail Sections
+
+* Overview.
+* Customer Information.
+* Payment History.
+* Allocation History.
+* Attachments.
+* Activity Timeline.
+
+9.4. Aging Presentation
+
+Các nhóm mặc định:
+
+* Not Due.
+* 1–30 Days.
+* 31–60 Days.
+* 61–90 Days.
+* Over 90 Days.
+
+Aging phải được tính theo Due Date và ngày tham chiếu báo cáo.
+
+⸻
+
+10. JOURNEY — MANAGE PAYABLES
+
+10.1. Objective
+
+Giúp người dùng theo dõi các khoản phải trả và chủ động lên kế hoạch thanh toán.
+
+10.2. Payables Overview
+
+KPI:
+
+* Total Outstanding.
+* Due Today.
+* Due Soon.
+* Overdue.
+* Disputed.
+
+Payable List
+
+Columns:
+
+* Reference.
+* Vendor.
+* Original Amount.
+* Outstanding Amount.
+* Issue Date.
+* Due Date.
+* Status.
+* Store/Branch.
+
+10.3. Payable Detail
+
+Sections:
+
+* Overview.
+* Vendor Information.
+* Payment History.
+* Allocation History.
+* Attachments.
+* Activity Timeline.
+
+10.4. Payment Journey
+
+1. Người dùng chọn Pay.
+2. Hệ thống hiển thị Outstanding Amount.
+3. Người dùng nhập Payment Amount.
+4. Người dùng chọn Financial Account.
+5. Người dùng chọn Payment Date.
+6. Người dùng kiểm tra số dư tài khoản nếu có dữ liệu.
+7. Người dùng xác nhận.
+8. Hệ thống ghi nhận Payment.
+9. Hệ thống phân bổ vào Payable.
+10. Hệ thống cập nhật trạng thái.
+
+UX Requirements
+
+* Cho phép thanh toán một phần.
+* Cho phép thanh toán nhiều Payables bằng một Payment khi nghiệp vụ hỗ trợ.
+* Cảnh báo số dư không đủ nếu có dữ liệu đáng tin cậy.
+* Không tự động đánh dấu Paid khi còn Outstanding.
+* Vendor Refund phải được ghi nhận theo luồng riêng.
+
+⸻
+
+11. JOURNEY — FINANCIAL ACCOUNT & CASH MOVEMENT
+
+11.1. Objective
+
+Giúp người dùng theo dõi tiền mặt, ngân hàng và các tài khoản tài chính khác.
+
+11.2. Financial Account Overview
+
+Mỗi tài khoản hiển thị:
+
+* Account Name.
+* Account Type.
+* Current Balance.
+* Currency.
+* Last Updated.
+* Status.
+
+Account Types có thể gồm:
+
+* Cash.
+* Bank.
+* E-wallet.
+* Other Supported Accounts.
+
+11.3. Account Detail
+
+Sections:
+
+* Account Summary.
+* Balance Trend.
+* Transactions.
+* Reconciliation.
+* Account Information.
+
+11.4. Internal Transfer Flow
+
+1. Người dùng chọn Transfer.
+2. Chọn Source Account.
+3. Chọn Destination Account.
+4. Nhập Amount.
+5. Nhập Transfer Date.
+6. Nhập Transfer Fee nếu có.
+7. Review.
+8. Confirm.
+
+UX Financial Impact
+
+Transfer Amount:
+
+* Giảm số dư tài khoản nguồn.
+* Tăng số dư tài khoản đích.
+
+Transfer Fee:
+
+* Là chi phí riêng nếu phát sinh.
+
+Internal Transfer không phải Revenue hoặc Expense.
+
+11.5. Edge Cases
+
+* Source và Destination trùng nhau.
+* Currency khác nhau.
+* Số dư không đủ.
+* Tài khoản bị khóa.
+* Transfer bị thất bại.
+* Phí chuyển khoản phát sinh sau.
+* Giao dịch bị trùng lặp.
+
+⸻
+
+12. JOURNEY — REVIEW PROFIT & CASH FLOW
+
+12.1. Objective
+
+Giúp người dùng hiểu rõ sự khác biệt giữa hiệu quả kinh doanh và dòng tiền thực tế.
+
+12.2. Entry Point
+
+Reports & Analytics → Profitability / Cash Flow.
+
+12.3. Profit Review Flow
+
+1. Người dùng mở Profitability.
+2. Chọn Business/Store.
+3. Chọn Date Range.
+4. Chọn Accrual View.
+5. Hệ thống hiển thị P&L.
+6. Người dùng xem Revenue.
+7. Người dùng xem COGS.
+8. Người dùng xem Gross Profit.
+9. Người dùng xem Operating Expenses.
+10. Người dùng xem Operating Profit và Net Profit nếu đủ dữ liệu.
+11. Người dùng nhấn vào một chỉ số để xem chi tiết.
+
+P&L Presentation
+
+* Gross Revenue.
+* Discounts and Returns.
+* Net Revenue.
+* COGS.
+* Gross Profit.
+* Operating Expenses.
+* Operating Profit.
+* Financial Income / Expenses.
+* Other Income / Expenses.
+* Profit Before Tax.
+* Income Tax Expense.
+* Net Profit.
+
+Nếu dữ liệu chưa đầy đủ, các chỉ số phụ thuộc phải hiển thị trạng thái Partial Data hoặc Not Available.
+
+12.4. Cash Flow Review Flow
+
+1. Người dùng mở Cash Flow.
+2. Chọn Date Range.
+3. Chọn Financial Account hoặc All Accounts.
+4. Hệ thống hiển thị Cash Inflows.
+5. Hệ thống hiển thị Cash Outflows.
+6. Hệ thống tính Net Cash Flow.
+7. Người dùng xem Opening Cash và Ending Cash.
+8. Người dùng drill-down vào từng dòng tiền.
+
+Cash Flow Categories
+
+* Customer Collections.
+* Supplier Payments.
+* Operating Payments.
+* Taxes.
+* Payroll.
+* Asset Purchases.
+* Loan Proceeds.
+* Loan Repayments.
+* Owner Contributions.
+* Owner Withdrawals.
+* Transfers (được xử lý riêng, không tính vào tổng inflow/outflow hợp nhất nội bộ).
+
+12.5. Critical UX Rule
+
+Accrual View và Cash View phải có nhãn rõ ràng.
+
+Không sử dụng một công tắc chung khiến người dùng hiểu rằng hai chế độ chỉ là cách trình bày khác nhau của cùng một P&L.
+
+Accrual P&L phản ánh các khoản doanh thu/chi phí được ghi nhận theo chính sách.
+
+Cash View phản ánh các khoản tiền thực tế thu và chi.
+
+⸻
+
+13. JOURNEY — REVIEW REPORTS & ANALYTICS
+
+13.1. Objective
+
+Cho phép người dùng lựa chọn báo cáo, phân tích dữ liệu và truy cập các giao dịch gốc.
+
+13.2. Report Discovery
+
+Người dùng truy cập Reports & Analytics.
+
+Hiển thị nhóm:
+
+* Financial Overview.
+* Revenue.
+* Expenses.
+* Profitability.
+* Cash Flow.
+* Accounts.
+* Receivables.
+* Payables.
+* Inventory & COGS.
+* Budget.
+* Financial Position.
+* Forecasting.
+
+13.3. Report Interaction Flow
+
+1. Người dùng chọn nhóm báo cáo.
+2. Chọn báo cáo.
+3. Chọn Date Range.
+4. Chọn Granularity.
+5. Chọn Business/Store.
+6. Chọn Comparison Period nếu cần.
+7. Hệ thống tải dữ liệu.
+8. Người dùng xem Chart và Table.
+9. Người dùng click vào một điểm dữ liệu.
+10. Hệ thống áp dụng Drill-down Filter.
+11. Người dùng xem danh sách giao dịch.
+12. Người dùng mở Transaction Detail.
+
+13.4. Chart Interaction
+
+Tất cả chart phải hỗ trợ tương tác phù hợp với loại biểu đồ:
+
+* Hover Tooltip.
+* Legend Toggle.
+* Click Data Point.
+* Drill-down.
+* Cross-filter khi được hỗ trợ.
+* Fullscreen.
+* Export.
+
+UX Rules
+
+* Chart và Table phải dùng cùng một bộ dữ liệu.
+* Filter đang áp dụng phải hiển thị rõ.
+* Có nút Clear Filters.
+* Không dùng màu sắc duy nhất để phân biệt trạng thái.
+* Forecast và Actual phải khác nhau về cách thể hiện.
+* Không hiển thị tỷ lệ phần trăm khi mẫu số bằng 0.
+* Null, Zero và N/A phải phân biệt rõ.
+
+⸻
+
+14. JOURNEY — APPROVE FINANCIAL TRANSACTIONS
+
+14.1. Objective
+
+Cho phép Manager hoặc người được phân quyền kiểm tra và phê duyệt các giao dịch.
+
+14.2. Entry Points
+
+* Approvals → Pending.
+* Notification.
+* Transaction Detail.
+* Dashboard → Pending Approvals.
+
+14.3. Approval Center
+
+Hiển thị:
+
+* Pending Approvals.
+* Approved.
+* Rejected.
+* Returned for Revision.
+
+List columns:
+
+* Transaction ID.
+* Type.
+* Description.
+* Amount.
+* Requester.
+* Business/Store.
+* Submitted Date.
+* Approval Status.
+
+14.4. Approval Flow
+
+1. Approver mở Approval Center.
+2. Chọn giao dịch.
+3. Xem thông tin giao dịch.
+4. Kiểm tra chứng từ.
+5. Xem Financial Impact.
+6. Chọn một hành động:
+
+Approve
+
+* Xác nhận phê duyệt.
+* Hệ thống chuyển giao dịch theo workflow đã cấu hình.
+
+Reject
+
+* Yêu cầu nhập lý do.
+* Lưu trạng thái và lịch sử.
+
+Request Revision
+
+* Nhập nội dung cần chỉnh sửa.
+* Trả lại cho người tạo.
+
+14.5. Approval UX Rules
+
+* Người tạo không được tự phê duyệt nếu policy cấm.
+* Người duyệt phải có quyền đúng phạm vi.
+* Không cho phép phê duyệt giao dịch đã bị hủy.
+* Approver phải nhìn thấy lịch sử thay đổi.
+* Thay đổi trọng yếu sau khi gửi duyệt phải đưa giao dịch về trạng thái cần duyệt lại theo policy.
+* Approval không đồng nghĩa với Posted nếu workflow yêu cầu bước Posting riêng.
+
+⸻
+
+15. JOURNEY — CONFIGURATION MANAGEMENT
+
+15.1. Objective
+
+Giúp Administrator quản lý cấu hình tài chính theo mô hình kế thừa mà không phải thiết lập lại mọi Store.
+
+15.2. Configuration Entry
+
+Settings → Configuration.
+
+Nhóm cấu hình:
+
+* Revenue Categories.
+* Expense Categories.
+* Payment Methods.
+* Financial Account Types.
+* Cost Behavior.
+* Tax Settings.
+* Fee Settings.
+* Inventory Policies.
+* Approval Policies.
+* Financial Periods.
+* Report Settings.
+
+15.3. Configuration Scope
+
+Mỗi cấu hình phải thể hiện:
+
+* Configuration Name.
+* Configuration Type.
+* Scope.
+* Parent Configuration.
+* Inheritance Status.
+* Override Status.
+* Version.
+* Effective Date.
+* Status.
+
+15.4. Configuration Flow
+
+1. Administrator mở Configuration.
+2. Chọn Business hoặc Store.
+3. Chọn nhóm cấu hình.
+4. Hệ thống hiển thị giá trị hiệu lực.
+5. Người dùng xem nguồn kế thừa.
+6. Người dùng chọn Edit hoặc Override nếu được phép.
+7. Nhập giá trị mới.
+8. Xem Impact Preview.
+9. Xác nhận.
+10. Hệ thống tạo Version mới.
+11. Hệ thống lưu Audit History.
+
+15.5. Inheritance UX
+
+Ví dụ:
+
+System Default: Office Supplies.
+
+Business: Inherits System Default.
+
+Store A: Inherits Business.
+
+Store B: Custom Override.
+
+Khi System Default thay đổi:
+
+* Business vẫn inherit sẽ nhận giá trị mới theo effective date.
+* Store A vẫn inherit sẽ nhận giá trị hiệu lực mới.
+* Store B giữ nguyên override.
+* Không thay đổi dữ liệu giao dịch lịch sử đã ghi nhận.
+
+15.6. Configuration Preview
+
+Trước khi lưu thay đổi, hiển thị:
+
+* Current Effective Value.
+* New Value.
+* Scope Affected.
+* Stores Affected.
+* Effective Date.
+* Existing Overrides.
+* Historical Impact.
+
+Không cho phép thay đổi Financial Integrity Rules bằng cấu hình thông thường.
+
+⸻
+
+16. JOURNEY — MULTI-STORE MANAGEMENT
+
+16.1. Objective
+
+Giúp Business Owner quản lý tài chính nhiều Store/Branch trong cùng Business.
+
+16.2. Multi-Store Overview
+
+Dashboard có thể hiển thị:
+
+* Total Revenue.
+* Total Expenses.
+* Profit.
+* Cash Balance.
+* AR/AP.
+* Store Performance.
+
+16.3. Branch Comparison Flow
+
+1. Người dùng chọn All Stores.
+2. Mở Reports → Branch Performance.
+3. Chọn kỳ báo cáo.
+4. Hệ thống hiển thị dữ liệu theo Store.
+5. Người dùng chọn Store cần phân tích.
+6. Drill-down vào Store Detail.
+7. Người dùng tiếp tục xem giao dịch.
+
+16.4. Data Aggregation Rules
+
+* Chỉ tổng hợp dữ liệu trong phạm vi quyền.
+* Internal Transfers giữa các Store không được làm tăng doanh thu hoặc chi phí hợp nhất.
+* Giao dịch thuộc một Store phải có scope rõ ràng.
+* Giao dịch cấp Business không được tự động phân bổ xuống Store nếu không có policy.
+* Phân bổ chi phí dùng chung phải có phương pháp và lịch sử rõ ràng.
+* Không cộng gộp dữ liệu khác currency mà không có cơ chế quy đổi minh bạch.
+
+⸻
+
+17. JOURNEY — PERIOD CLOSING
+
+17.1. Objective
+
+Cho phép Business kiểm soát kỳ tài chính, hạn chế thay đổi dữ liệu quá khứ và đảm bảo báo cáo có tính nhất quán.
+
+17.2. Period Closing Overview
+
+Hiển thị:
+
+* Period.
+* Status.
+* Transactions Pending Approval.
+* Unposted Transactions.
+* Unallocated Collections.
+* Unallocated Payments.
+* Reconciliation Status.
+* Outstanding Issues.
+
+17.3. Closing Flow
+
+1. Accountant mở Financial Periods.
+2. Chọn kỳ cần đóng.
+3. Hệ thống chạy Closing Checklist.
+4. Hiển thị các vấn đề cần xử lý.
+5. Accountant xử lý hoặc ghi nhận lý do ngoại lệ.
+6. Manager/Approver xác nhận nếu policy yêu cầu.
+7. Người có quyền chọn Close Period.
+8. Hệ thống tạo Closing Snapshot.
+9. Kỳ chuyển sang Closed.
+
+17.4. Reopening Flow
+
+1. Người có quyền chọn Reopen.
+2. Nhập lý do.
+3. Hệ thống kiểm tra policy.
+4. Nếu được phép, kỳ chuyển sang Reopened.
+5. Ghi Audit Log.
+6. Sau điều chỉnh, thực hiện đóng kỳ lại.
+
+17.5. Historical Integrity
+
+* Không âm thầm chỉnh sửa giao dịch của kỳ đã đóng.
+* Điều chỉnh phải có tham chiếu đến giao dịch gốc.
+* Closing Snapshot phải có version.
+* Báo cáo lịch sử phải có khả năng xác định dữ liệu và chính sách áp dụng tại thời điểm đóng kỳ.
+
+⸻
+
+18. GLOBAL UX STATES
+
+Mỗi trang nghiệp vụ phải định nghĩa các trạng thái sau.
+
+18.1. Loading
+
+* Skeleton Loading cho cấu trúc nội dung.
+* Không làm layout nhảy bất thường.
+* Hiển thị loading tại component đang tải nếu chỉ một phần dữ liệu thay đổi.
+
+18.2. Empty State
+
+Nội dung:
+
+* What is missing?
+* Why is it empty?
+* What can the user do next?
+
+Ví dụ:
+Chưa có giao dịch doanh thu.
+
+CTA: Record Revenue.
+
+18.3. Error State
+
+Phải thể hiện:
+
+* Nội dung lỗi dễ hiểu.
+* Ảnh hưởng đến thao tác.
+* Có thể Retry hay không.
+* Cách xử lý tiếp theo nếu biết.
+
+Không hiển thị stack trace hoặc thông tin kỹ thuật nhạy cảm.
+
+18.4. Permission State
+
+Khi không có quyền:
+
+* Không hiển thị dữ liệu không được phép.
+* Thể hiện rằng người dùng không có quyền thực hiện hành động.
+* Có thể hướng dẫn liên hệ Administrator.
+* Không thay thế kiểm tra quyền phía server bằng kiểm tra giao diện.
+
+18.5. Partial Data State
+
+Khi dữ liệu thiếu:
+
+* Hiển thị rõ phạm vi dữ liệu còn thiếu.
+* Không giả định dữ liệu thiếu bằng 0.
+* Giải thích ảnh hưởng đến KPI.
+* Hạn chế đưa ra kết luận tài chính không đủ căn cứ.
+
+18.6. Success State
+
+Sau hành động:
+
+* Hiển thị kết quả rõ ràng.
+* Cung cấp Transaction ID hoặc Reference.
+* Cho phép điều hướng đến nghiệp vụ tiếp theo.
+
+⸻
+
+19. GLOBAL INTERACTION PATTERNS
+
+19.1. Forms
+
+* Nhãn trường luôn rõ ràng.
+* Required fields được đánh dấu.
+* Validation gần trường lỗi.
+* Giữ dữ liệu người dùng đã nhập khi có lỗi.
+* Hỗ trợ Save Draft nếu nghiệp vụ cho phép.
+* Phân nhóm thông tin theo logic nghiệp vụ.
+* Trường nâng cao có thể nằm trong Advanced Options.
+
+19.2. Confirmation Dialog
+
+Sử dụng cho hành động có tác động quan trọng:
+
+* Post Transaction.
+* Reverse Transaction.
+* Delete Draft.
+* Approve.
+* Reject.
+* Close Period.
+* Reopen Period.
+* Change Financial Configuration.
+
+Dialog phải giải thích tác động, không chỉ hỏi “Are you sure?”.
+
+19.3. Notifications
+
+Thông báo có thể bao gồm:
+
+* Transaction Approved.
+* Transaction Rejected.
+* Payment Received.
+* Payable Due Soon.
+* Receivable Overdue.
+* Budget Threshold Reached.
+* Approval Required.
+* Period Closing Required.
+
+Mỗi notification có thể điều hướng đến đối tượng liên quan nếu người dùng có quyền.
+
+19.4. Activity Timeline
+
+Các giao dịch quan trọng cần có Timeline:
+
+* Created.
+* Updated.
+* Submitted.
+* Approved.
+* Posted.
+* Payment Received.
+* Reversed.
+* Cancelled.
+
+Mỗi event nên hiển thị người thực hiện, thời điểm và nội dung thay đổi phù hợp.
+
+⸻
+
+20. RESPONSIVE UX JOURNEYS
+
+20.1. Desktop
+
+Ưu tiên:
+
+* Sidebar navigation.
+* Multi-column dashboard.
+* Dense data tables.
+* Advanced filters.
+* Side panels.
+* Full reporting experience.
+
+20.2. Tablet
+
+* Sidebar có thể thu gọn.
+* KPI chuyển thành grid ít cột hơn.
+* Table có thể cuộn ngang hoặc chuyển thành compact layout.
+* Form giữ cấu trúc nhóm.
+
+20.3. Mobile Web
+
+Ưu tiên các nghiệp vụ:
+
+* View Dashboard.
+* Record Revenue.
+* Record Expense.
+* Receive Payment.
+* View Receivables.
+* View Payables.
+* Approve Transaction.
+* View Notifications.
+
+Mobile Navigation
+
+Bottom Navigation:
+
+* Home.
+* Transactions.
+* Reports.
+* Notifications.
+* More.
+
+Các nhóm chức năng còn lại nằm trong More.
+
+Mobile Interaction Rules
+
+* Primary CTA dễ thao tác bằng một tay.
+* Form dùng một cột.
+* Numeric Input phù hợp nhập số tiền.
+* Date Picker dễ sử dụng.
+* Table ưu tiên chuyển thành compact list khi cần.
+* Filter mở bằng Bottom Sheet hoặc Drawer.
+* Không bắt buộc hover để xem thông tin.
+* Không hiển thị biểu đồ quá phức tạp trên màn hình nhỏ.
+
+⸻
+
+21. CROSS-FLOW CONSISTENCY
+
+Các nghiệp vụ phải kết nối xuyên suốt.
+
+21.1. Revenue → Collection → Receivable
+
+Khi tạo Revenue:
+
+* Nếu Paid: tạo Collection tương ứng.
+* Nếu Partially Paid: tạo Collection và Receivable phần còn lại.
+* Nếu Unpaid: tạo Receivable.
+
+Khi nhận Collection:
+
+* Cập nhật Allocation.
+* Cập nhật Outstanding.
+* Cập nhật Cash Balance.
+
+21.2. Expense → Payment → Payable
+
+Khi tạo Expense:
+
+* Nếu Paid: ghi nhận Payment.
+* Nếu Partially Paid: ghi nhận Payment và Payable phần còn lại.
+* Nếu Unpaid: tạo Payable.
+
+Khi thanh toán:
+
+* Cập nhật Allocation.
+* Cập nhật Outstanding.
+* Cập nhật Cash Balance.
+
+21.3. Inventory → COGS → Profitability
+
+Khi ghi nhận mua hàng tồn kho:
+
+* Không mặc định ghi toàn bộ thành Expense.
+* Cập nhật tồn kho theo policy.
+
+Khi bán hàng:
+
+* Ghi nhận Revenue.
+* Ghi nhận COGS theo phương pháp được hỗ trợ.
+* Cập nhật tồn kho.
+* Tính Gross Profit.
+
+21.4. Dashboard → Report → Transaction
+
+Người dùng có thể đi từ:
+Dashboard KPI → Report → Chart → Table → Transaction Detail.
+
+Filter và context phải được bảo toàn khi chuyển trang trong phạm vi tương thích.
+
+21.5. Approval → Posting → Reports
+
+* Draft chưa tính vào Actual.
+* Pending Approval chưa tính vào Actual.
+* Approved chưa chắc đã Posted.
+* Posted mới được đưa vào báo cáo Actual theo quy tắc.
+* Reversed phải được thể hiện theo cách không làm mất lịch sử.
+
+⸻
+
+22. UX ACCEPTANCE CRITERIA
+
+22.1. Global Navigation
+
+* Người dùng xác định được vị trí hiện tại.
+* Business/Store context luôn rõ ràng.
+* Chuyển context cập nhật dữ liệu nhất quán.
+* Menu phản ánh đúng quyền.
+
+22.2. Financial Entry
+
+* Có thể tạo Revenue và Expense.
+* Có thể lưu Draft.
+* Có thể xử lý Paid, Partially Paid và Unpaid.
+* Có thể xem tác động tài chính trước khi xác nhận.
+* Có thể xem lại giao dịch sau khi tạo.
+
+22.3. Collection & Payment
+
+* Hỗ trợ phân bổ nhiều-nhiều trong phạm vi nghiệp vụ.
+* Không cho phân bổ vượt số dư.
+* Có lịch sử phân bổ.
+* Có thể theo dõi phần chưa phân bổ.
+
+22.4. Reporting
+
+* Bộ lọc hoạt động nhất quán.
+* Chart và Table cùng dữ liệu.
+* Có Drill-down.
+* Có phân biệt Accrual và Cash.
+* Có trạng thái Partial Data.
+* Có so sánh kỳ tương đương.
+
+22.5. Approval
+
+* Có danh sách chờ duyệt.
+* Có màn hình chi tiết.
+* Có Approve, Reject và Request Revision.
+* Có Audit History.
+* Quyền được kiểm tra cả phía server.
+
+22.6. Configuration
+
+* Thể hiện nguồn kế thừa.
+* Thể hiện Override.
+* Có Version và Effective Date.
+* Có Impact Preview.
+* Không thay đổi lịch sử tài chính đã ghi nhận.
+
+22.7. Responsive
+
+* Các nghiệp vụ P0 sử dụng được trên mobile web.
+* Form không bị tràn màn hình.
+* CTA dễ thao tác.
+* Table và chart có phương án hiển thị phù hợp.
+
+⸻
+
+23. UX PRIORITY & MVP FLOWS
+
+P0 — Core Financial Operations
+
+1. First-time Onboarding.
+2. Application Shell & Context Switching.
+3. Dashboard Overview.
+4. Record Revenue.
+5. Record Expense.
+6. Receive Customer Payment.
+7. Record Supplier Payment.
+8. Manage Receivables.
+9. Manage Payables.
+10. Financial Account Overview.
+11. Profitability Review.
+12. Cash Flow Review.
+13. Revenue & Expense Reports.
+14. Transaction Detail.
+15. Basic Configuration Management.
+
+P1 — Financial Control
+
+1. Approval Center.
+2. Multi-Store Comparison.
+3. Tax Tracking.
+4. Fee Tracking.
+5. Inventory & COGS Management.
+6. Budget Management.
+7. Recurring Expenses.
+8. Financial Period Closing.
+9. Reconciliation.
+10. Advanced Configuration Inheritance.
+
+P2 — Advanced Management
+
+1. Advanced Forecasting.
+2. Custom Report Builder.
+3. Advanced Cost Allocation.
+4. Advanced Inventory Valuation.
+5. Multi-currency.
+6. Bank Integration.
+7. Marketplace Settlement Integration.
+8. AI Financial Assistant.
+
+⸻
+
+24. HANDOFF TO SCREEN INVENTORY & WIREFRAMES
+
+Tài liệu này là cơ sở để xây dựng hai tài liệu tiếp theo.
+
+24.1. Screen Inventory & Page Requirements
+
+Mỗi màn hình phải được mô tả:
+
+* Screen ID.
+* Screen Name.
+* Module.
+* User Roles.
+* Entry Points.
+* Primary Goal.
+* Layout Sections.
+* Components.
+* Data Fields.
+* Available Actions.
+* States.
+* Permissions.
+* Navigation.
+* Responsive Behavior.
+* Acceptance Criteria.
+
+24.2. Wireframe Specification
+
+Wireframe cần mô tả:
+
+* Page Layout.
+* Component Placement.
+* Content Hierarchy.
+* Primary/Secondary Actions.
+* Interaction Behavior.
+* Empty/Loading/Error States.
+* Responsive Layout.
+* Navigation Between Screens.
+
+24.3. Recommended Wireframe Order
+
+1. Application Shell.
+2. Business Dashboard.
+3. Revenue Transaction List.
+4. Create Revenue.
+5. Revenue Detail.
+6. Expense Transaction List.
+7. Create Expense.
+8. Expense Detail.
+9. Receivables.
+10. Receive Payment.
+11. Payables.
+12. Make Payment.
+13. Financial Accounts.
+14. Profit & Loss.
+15. Cash Flow.
+16. Reports & Analytics.
+17. Approval Center.
+18. Configuration Management.
+
+⸻
+
+25. FINAL UX PRINCIPLES
+
+Business Financial OS phải tạo ra trải nghiệm trong đó:
+
+1. Người dùng luôn biết mình đang quản lý Business hoặc Store nào.
+2. Người dùng có thể ghi nhận một giao dịch thông thường nhanh chóng.
+3. Người dùng hiểu giao dịch ảnh hưởng thế nào đến doanh thu, chi phí, lợi nhuận và tiền mặt.
+4. Người dùng có thể truy ngược từ báo cáo về giao dịch gốc.
+5. Người dùng không bị nhầm lẫn giữa doanh thu và tiền thu.
+6. Người dùng không bị nhầm lẫn giữa chi phí và tiền chi.
+7. Người dùng không bị nhầm lẫn giữa lợi nhuận và dòng tiền.
+8. Người dùng có thể quản lý nhiều Store mà không bị trùng lặp dữ liệu.
+9. Cấu hình có tính kế thừa và có thể kiểm soát.
+10. Mọi thay đổi quan trọng đều có thể kiểm tra lịch sử.
+11. Giao diện đơn giản ở nghiệp vụ cơ bản nhưng đủ chiều sâu cho nghiệp vụ chuyên nghiệp.
+12. Báo cáo tài chính phải minh bạch về định nghĩa, thời gian và mức độ đầy đủ của dữ liệu.
+
+End of Document — User Journey & Core UX Flows Specification v1.0

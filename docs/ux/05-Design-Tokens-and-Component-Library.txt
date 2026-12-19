@@ -1,0 +1,2164 @@
+BUSINESS FINANCIAL OS
+
+DESIGN TOKENS & COMPONENT LIBRARY SPECIFICATION
+
+Document ID: BFS-DS-002
+Version: 1.0
+Status: Implementation Ready
+Product: Business Financial OS
+Platform: Web Application + Mobile Web
+Design Direction: Stripe-inspired Modern Enterprise SaaS
+Primary Theme: Light
+Architecture: Token-driven, Component-based, Responsive
+Target: Frontend Developers / AI Coding Agents / UI Engineers
+
+⸻
+
+1. DOCUMENT PURPOSE
+
+1.1. Purpose
+
+Tài liệu quy định các thông số và hợp đồng triển khai cụ thể cho Design System của Business Financial OS.
+
+Đây là nguồn tham chiếu chuẩn cho:
+
+* Design Tokens.
+* CSS Variables.
+* Theme Architecture.
+* Typography.
+* Spacing and Layout.
+* Component APIs.
+* Component Variants.
+* Interaction States.
+* Responsive Behavior.
+* Accessibility.
+* Financial UI Components.
+* Component Acceptance Criteria.
+
+Mục tiêu là đảm bảo mọi màn hình được xây dựng bằng cùng một hệ thống thiết kế, không phát sinh các giá trị UI tùy tiện theo từng màn hình.
+
+1.2. Implementation Principles
+
+1. Design Tokens là Single Source of Truth.
+2. Component sử dụng semantic tokens, không hardcode màu trực tiếp.
+3. Component có API thống nhất và có thể tái sử dụng.
+4. Financial Components phải hiểu đúng ngữ nghĩa nghiệp vụ.
+5. Responsive behavior được định nghĩa từ đầu.
+6. Accessibility là yêu cầu mặc định.
+7. Không xây dựng abstraction phức tạp nếu chưa có nhu cầu thực tế.
+8. Không để Business Logic bị phụ thuộc vào Visual Component.
+9. Design System không tự quyết định quyền truy cập hoặc tính hợp lệ tài chính.
+10. Tất cả trạng thái phải được xử lý có chủ đích.
+
+1.3. Scope
+
+Layer	Included
+Primitive Tokens	Colors, Spacing, Typography, Radius, Shadows
+Semantic Tokens	Background, Foreground, Border, Status, Focus
+Component Tokens	Button, Input, Card, Table, Dialog
+Layout System	Container, Grid, Stack, Sidebar
+Core Components	Buttons, Inputs, Selects, Cards, Tables
+Advanced Components	Command, Date Range, Filters, Charts
+Financial Components	Money, KPI, Status, Financial Impact
+Interaction	Hover, Focus, Active, Disabled, Loading
+Responsive	Mobile, Tablet, Desktop
+Accessibility	WCAG 2.2 AA target
+
+⸻
+
+2. TECHNOLOGY-AGNOSTIC DESIGN ARCHITECTURE
+
+2.1. Architecture Layers
+
+Design System
+│
+├── 01. Primitive Tokens
+│   ├── Colors
+│   ├── Spacing
+│   ├── Typography
+│   ├── Radius
+│   ├── Shadows
+│   └── Breakpoints
+│
+├── 02. Semantic Tokens
+│   ├── Background
+│   ├── Foreground
+│   ├── Surface
+│   ├── Border
+│   ├── Primary
+│   ├── Status
+│   └── Focus
+│
+├── 03. Component Tokens
+│   ├── Button
+│   ├── Input
+│   ├── Card
+│   ├── Table
+│   └── Navigation
+│
+├── 04. Primitive Components
+│   ├── Button
+│   ├── Input
+│   ├── Label
+│   ├── Checkbox
+│   └── Separator
+│
+├── 05. Composite Components
+│   ├── FormField
+│   ├── SearchInput
+│   ├── DataTable
+│   ├── FilterBar
+│   └── KPI Card
+│
+└── 06. Product Components
+    ├── FinancialAmount
+    ├── FinancialStatus
+    ├── FinancialImpact
+    ├── AccountBalance
+    └── ReportChart
+
+2.2. Separation of Concerns
+
+Foundation
+
+Chỉ định nghĩa các giá trị thiết kế.
+
+Primitive Components
+
+Các thành phần UI cơ bản, không chứa nghiệp vụ tài chính.
+
+Composite Components
+
+Kết hợp nhiều Primitive Components thành một thành phần UI có chức năng hoàn chỉnh.
+
+Product Components
+
+Các thành phần đặc thù Business Financial OS.
+
+Ví dụ:
+
+Button không biết Revenue là gì.
+
+FinancialStatusBadge hiểu các trạng thái tài chính nhưng không tự thay đổi trạng thái giao dịch.
+
+FinancialTransactionTable trình bày dữ liệu giao dịch nhưng không tự quyết định người dùng có được phép Post hay Reverse.
+
+⸻
+
+3. DESIGN TOKEN NAMING CONVENTION
+
+3.1. Token Structure
+
+Quy ước:
+
+{category}-{property}-{variant}-{state}
+
+Ví dụ:
+
+color-background-primary
+color-text-secondary
+color-border-default
+color-action-primary-hover
+spacing-4
+radius-md
+shadow-sm
+
+Trong CSS, sử dụng namespace:
+
+--color-background-primary
+--color-text-secondary
+--color-border-default
+--spacing-4
+--radius-md
+--shadow-sm
+
+3.2. Token Layers
+
+Layer	Example	Purpose
+Primitive	--primitive-brand-600	Raw value
+Semantic	--color-action-primary	Meaning
+Component	--button-primary-background	Component-specific
+Product	--financial-positive	Product domain
+
+Components ưu tiên Semantic Tokens.
+
+Component Tokens chỉ được sử dụng khi có nhu cầu tùy chỉnh riêng mà Semantic Tokens không đáp ứng.
+
+⸻
+
+4. COLOR TOKENS
+
+4.1. Primitive Color Tokens
+
+Brand
+
+Token	Value
+brand-50	#F5F3FF
+brand-100	#EDE9FE
+brand-200	#DDD6FE
+brand-300	#C4B5FD
+brand-400	#A78BFA
+brand-500	#7C6AE6
+brand-600	#6554D9
+brand-700	#5142B8
+brand-800	#403494
+brand-900	#30266F
+
+Neutral
+
+Token	Value
+neutral-0	#FFFFFF
+neutral-25	#FCFCFD
+neutral-50	#F8FAFC
+neutral-100	#F1F5F9
+neutral-200	#E2E8F0
+neutral-300	#CBD5E1
+neutral-400	#94A3B8
+neutral-500	#64748B
+neutral-600	#475569
+neutral-700	#334155
+neutral-800	#1E293B
+neutral-900	#0F172A
+
+Success
+
+Token	Value
+success-50	#ECFDF3
+success-100	#D1FAE5
+success-200	#A7F3D0
+success-500	#16A36A
+success-600	#13845A
+success-700	#116B4A
+
+Warning
+
+Token	Value
+warning-50	#FFFAEB
+warning-100	#FEF0C7
+warning-200	#FDE68A
+warning-500	#DFA000
+warning-600	#B7791F
+warning-700	#925F14
+
+Danger
+
+Token	Value
+danger-50	#FEF3F2
+danger-100	#FEE4E2
+danger-200	#FECDCA
+danger-500	#D92D20
+danger-600	#B42318
+danger-700	#912018
+
+Info
+
+Token	Value
+info-50	#EFF8FF
+info-100	#D1E9FF
+info-200	#B2DDFF
+info-500	#2E90FA
+info-600	#1570EF
+info-700	#175CD3
+
+4.2. Semantic Color Tokens
+
+Background
+
+Token	Reference
+color-background-primary	neutral-50
+color-background-secondary	neutral-100
+color-background-tertiary	neutral-200
+color-background-inverse	neutral-900
+color-background-overlay	rgba(15, 23, 42, 0.48)
+
+Surface
+
+Token	Reference
+color-surface-default	neutral-0
+color-surface-subtle	neutral-25
+color-surface-muted	neutral-100
+color-surface-hover	neutral-50
+color-surface-selected	brand-50
+color-surface-disabled	neutral-100
+
+Text
+
+Token	Reference
+color-text-primary	neutral-900
+color-text-secondary	neutral-600
+color-text-tertiary	neutral-500
+color-text-placeholder	neutral-400
+color-text-disabled	neutral-400
+color-text-inverse	neutral-0
+color-text-link	brand-700
+
+Border
+
+Token	Reference
+color-border-default	neutral-200
+color-border-strong	neutral-300
+color-border-subtle	neutral-100
+color-border-focus	brand-600
+color-border-error	danger-500
+color-border-success	success-500
+
+Action
+
+Token	Reference
+color-action-primary	brand-600
+color-action-primary-hover	brand-700
+color-action-primary-active	brand-800
+color-action-primary-disabled	brand-300
+color-action-secondary	neutral-0
+color-action-secondary-hover	neutral-50
+color-action-destructive	danger-600
+color-action-destructive-hover	danger-700
+
+Status
+
+Token	Background	Foreground
+status-success	success-50	success-700
+status-warning	warning-50	warning-700
+status-danger	danger-50	danger-700
+status-info	info-50	info-700
+status-neutral	neutral-100	neutral-700
+status-brand	brand-50	brand-700
+
+4.3. Financial Domain Colors
+
+Token	Reference	Meaning
+financial-positive	success-600	Positive outcome
+financial-negative	danger-600	Negative outcome
+financial-neutral	neutral-600	No change
+financial-actual	neutral-800	Actual data
+financial-budget	brand-600	Budget
+financial-forecast	info-600	Forecast
+financial-inflow	success-600	Cash inflow
+financial-outflow	danger-600	Cash outflow
+
+Rules:
+
+* Positive/negative phải phản ánh ngữ nghĩa của metric.
+* Không tự động dùng màu xanh cho mọi Revenue.
+* Không tự động dùng màu đỏ cho mọi Expense.
+* Không sử dụng màu làm cách duy nhất phân biệt dữ liệu.
+
+⸻
+
+5. TYPOGRAPHY TOKENS
+
+5.1. Font Family
+
+--font-family-sans:
+  "Inter",
+  ui-sans-serif,
+  system-ui,
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  sans-serif;
+--font-family-mono:
+  "SFMono-Regular",
+  Consolas,
+  "Liberation Mono",
+  monospace;
+
+Inter cần được cung cấp qua font package hoặc self-hosted font assets có giấy phép phù hợp.
+
+5.2. Font Size
+
+Token	Value
+font-size-2xs	11px
+font-size-xs	12px
+font-size-sm	13px
+font-size-md	14px
+font-size-lg	16px
+font-size-xl	18px
+font-size-2xl	20px
+font-size-3xl	24px
+font-size-4xl	30px
+font-size-5xl	36px
+font-size-6xl	40px
+
+5.3. Font Weight
+
+Token	Value
+font-weight-regular	400
+font-weight-medium	500
+font-weight-semibold	600
+font-weight-bold	700
+
+5.4. Line Height
+
+Token	Value
+line-height-tight	1.2
+line-height-heading	1.35
+line-height-normal	1.5
+line-height-relaxed	1.65
+
+5.5. Typography Roles
+
+Role	Size	Weight	Line Height
+Display	40px	600	1.2
+Page Heading	30px	600	1.3
+Section Heading	20px	600	1.4
+Subheading	18px	600	1.45
+Body	14px	400	1.57
+Body Large	16px	400	1.5
+Label	13px	500	1.4
+Caption	12px	400	1.5
+Table	13px	400	1.5
+KPI	30px	600	1.2
+
+5.6. Numeric Typography
+
+Financial values must support tabular numbers.
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+Currency and financial amounts should not use unnecessarily thin weights.
+
+⸻
+
+6. SPACING TOKENS
+
+Base unit: 4px.
+
+Token	Value
+spacing-0	0px
+spacing-1	4px
+spacing-2	8px
+spacing-3	12px
+spacing-4	16px
+spacing-5	20px
+spacing-6	24px
+spacing-8	32px
+spacing-10	40px
+spacing-12	48px
+spacing-16	64px
+spacing-20	80px
+spacing-24	96px
+
+Rules:
+
+* Component internal padding ưu tiên 8, 12, 16 hoặc 24px.
+* Section spacing ưu tiên 24 hoặc 32px.
+* Page spacing ưu tiên 24 hoặc 32px trên desktop.
+* Mobile page spacing ưu tiên 16px.
+* Không tạo giá trị spacing mới tùy tiện.
+
+⸻
+
+7. RADIUS, BORDER, SHADOW TOKENS
+
+7.1. Radius
+
+Token	Value
+radius-none	0px
+radius-xs	4px
+radius-sm	6px
+radius-md	8px
+radius-lg	12px
+radius-xl	16px
+radius-2xl	20px
+radius-full	9999px
+
+7.2. Border Width
+
+Token	Value
+border-width-0	0px
+border-width-1	1px
+border-width-2	2px
+
+Default border: 1px solid color-border-default.
+
+7.3. Shadow
+
+--shadow-xs:
+  0 1px 2px rgba(15, 23, 42, 0.04);
+--shadow-sm:
+  0 1px 3px rgba(15, 23, 42, 0.06),
+  0 1px 2px rgba(15, 23, 42, 0.04);
+--shadow-md:
+  0 4px 8px rgba(15, 23, 42, 0.08),
+  0 2px 4px rgba(15, 23, 42, 0.04);
+--shadow-lg:
+  0 12px 24px rgba(15, 23, 42, 0.12);
+--shadow-xl:
+  0 20px 40px rgba(15, 23, 42, 0.16);
+
+Usage:
+
+* Card: border first, shadow optional.
+* Dropdown: shadow-sm or shadow-md.
+* Popover: shadow-md.
+* Dialog: shadow-lg.
+* Avoid strong shadows on all cards.
+
+⸻
+
+8. MOTION TOKENS
+
+Token	Value
+duration-instant	0ms
+duration-fast	100ms
+duration-normal	180ms
+duration-moderate	240ms
+duration-slow	320ms
+
+Easing:
+
+--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+--ease-enter: cubic-bezier(0, 0, 0.2, 1);
+--ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+Rules:
+
+* Hover transition: 100–180ms.
+* Dropdown: 180ms.
+* Dialog: 180–240ms.
+* Avoid animating layout dimensions unnecessarily.
+* Respect prefers-reduced-motion.
+
+⸻
+
+9. BREAKPOINTS & LAYOUT TOKENS
+
+9.1. Breakpoints
+
+Token	Value
+breakpoint-sm	640px
+breakpoint-md	768px
+breakpoint-lg	1024px
+breakpoint-xl	1280px
+breakpoint-2xl	1536px
+
+9.2. Application Layout
+
+Element	Value
+Sidebar Expanded	248px
+Sidebar Collapsed	72px
+Topbar Desktop	64px
+Topbar Mobile	56px
+Mobile Bottom Nav	64px
+Desktop Content Padding	32px
+Tablet Content Padding	24px
+Mobile Content Padding	16px
+Content Max Width	1440px
+
+9.3. Grid
+
+Desktop:
+
+* 12 columns.
+
+Tablet:
+
+* 8 columns.
+
+Mobile:
+
+* 4 columns.
+
+Default gap:
+
+* Desktop: 24px.
+* Tablet: 20px.
+* Mobile: 16px.
+
+⸻
+
+10. CSS IMPLEMENTATION CONTRACT
+
+10.1. Global CSS Variables
+
+:root {
+  /* Brand */
+  --primitive-brand-50: #F5F3FF;
+  --primitive-brand-100: #EDE9FE;
+  --primitive-brand-200: #DDD6FE;
+  --primitive-brand-300: #C4B5FD;
+  --primitive-brand-400: #A78BFA;
+  --primitive-brand-500: #7C6AE6;
+  --primitive-brand-600: #6554D9;
+  --primitive-brand-700: #5142B8;
+  --primitive-brand-800: #403494;
+  --primitive-brand-900: #30266F;
+  /* Neutral */
+  --primitive-neutral-0: #FFFFFF;
+  --primitive-neutral-25: #FCFCFD;
+  --primitive-neutral-50: #F8FAFC;
+  --primitive-neutral-100: #F1F5F9;
+  --primitive-neutral-200: #E2E8F0;
+  --primitive-neutral-300: #CBD5E1;
+  --primitive-neutral-400: #94A3B8;
+  --primitive-neutral-500: #64748B;
+  --primitive-neutral-600: #475569;
+  --primitive-neutral-700: #334155;
+  --primitive-neutral-800: #1E293B;
+  --primitive-neutral-900: #0F172A;
+  /* Semantic */
+  --color-background-primary: var(--primitive-neutral-50);
+  --color-surface-default: var(--primitive-neutral-0);
+  --color-surface-subtle: var(--primitive-neutral-25);
+  --color-surface-hover: var(--primitive-neutral-50);
+  --color-text-primary: var(--primitive-neutral-900);
+  --color-text-secondary: var(--primitive-neutral-600);
+  --color-text-tertiary: var(--primitive-neutral-500);
+  --color-text-disabled: var(--primitive-neutral-400);
+  --color-border-default: var(--primitive-neutral-200);
+  --color-border-strong: var(--primitive-neutral-300);
+  --color-border-focus: var(--primitive-brand-600);
+  --color-action-primary: var(--primitive-brand-600);
+  --color-action-primary-hover: var(--primitive-brand-700);
+  --color-action-primary-active: var(--primitive-brand-800);
+  /* Typography */
+  --font-family-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-family-mono: "SFMono-Regular", Consolas, monospace;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-size-5xl: 36px;
+  --font-size-6xl: 40px;
+  /* Spacing */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 8px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.12);
+  /* Motion */
+  --duration-fast: 100ms;
+  --duration-normal: 180ms;
+  --duration-moderate: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  /* Layout */
+  --sidebar-width: 248px;
+  --sidebar-collapsed-width: 72px;
+  --topbar-height: 64px;
+  --content-max-width: 1440px;
+}
+
+Đây là implementation baseline. Khi triển khai thực tế, phải bổ sung toàn bộ semantic tokens, status tokens và component tokens trong cùng một nguồn quản lý.
+
+10.2. Global Reset
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  font-family: var(--font-family-sans);
+  color: var(--color-text-primary);
+  background: var(--color-background-primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+⸻
+
+11. COMPONENT LIBRARY CONTRACT
+
+11.1. COMPONENT API PRINCIPLES
+
+Tất cả component cần tuân thủ:
+
+* Props có tên rõ ràng.
+* Variant có giới hạn được định nghĩa.
+* Không sử dụng boolean props không rõ ý nghĩa.
+* Controlled và uncontrolled behavior được quy định.
+* Có disabled/loading state khi phù hợp.
+* Có accessibility attributes.
+* Không chứa business logic ngoài phạm vi component.
+* Không tự gọi API hoặc truy cập backend.
+
+Các component phải hỗ trợ className hoặc cơ chế style extension phù hợp với framework được lựa chọn.
+
+11.2. COMPONENT INVENTORY
+
+Component	Category	Priority
+Button	Primitive	P0
+IconButton	Primitive	P0
+Input	Primitive	P0
+Textarea	Primitive	P0
+Label	Primitive	P0
+Checkbox	Primitive	P0
+RadioGroup	Primitive	P0
+Switch	Primitive	P0
+Select	Composite	P0
+Combobox	Composite	P0
+DatePicker	Composite	P0
+SearchInput	Composite	P0
+FormField	Composite	P0
+Card	Primitive	P0
+Badge	Primitive	P0
+Separator	Primitive	P0
+Tooltip	Primitive	P0
+DropdownMenu	Composite	P0
+Dialog	Composite	P0
+Drawer	Composite	P0
+Toast	Composite	P0
+Skeleton	Primitive	P0
+EmptyState	Composite	P0
+Table	Primitive	P0
+DataTable	Composite	P0
+Tabs	Composite	P0
+Pagination	Composite	P0
+Breadcrumb	Composite	P0
+Sidebar	Product	P0
+Topbar	Product	P0
+FinancialAmount	Product	P0
+StatusBadge	Product	P0
+KPICard	Product	P0
+FinancialImpactPreview	Product	P1
+DateRangePicker	Composite	P1
+FilterBar	Product	P1
+ChartContainer	Product	P1
+CommandPalette	Composite	P1
+ActivityTimeline	Product	P1
+AuditLogTable	Product	P1
+ConfigurationSourceBadge	Product	P1
+InheritanceTree	Product	P1
+ApprovalStatus	Product	P1
+BudgetProgress	Product	P1
+
+⸻
+
+12. BUTTON COMPONENT
+
+12.1. Component
+
+Button
+
+12.2. API
+
+type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "destructive"
+  | "link";
+type ButtonSize =
+  | "sm"
+  | "md"
+  | "lg";
+interface ButtonProps {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  disabled?: boolean;
+  loading?: boolean;
+  fullWidth?: boolean;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+  type?: "button" | "submit" | "reset";
+  children: React.ReactNode;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  className?: string;
+}
+
+12.3. Dimensions
+
+Size	Height	Horizontal Padding
+sm	32px	12px
+md	40px	16px
+lg	44px	20px
+
+Border Radius: 8px.
+
+12.4. Variants
+
+Variant	Background	Text
+Primary	Brand 600	White
+Secondary	Neutral 100	Neutral 800
+Outline	White	Neutral 700
+Ghost	Transparent	Neutral 700
+Destructive	Danger 600	White
+Link	Transparent	Brand 700
+
+12.5. States
+
+* Default.
+* Hover.
+* Active.
+* Focus.
+* Disabled.
+* Loading.
+
+Loading:
+
+* Hiển thị spinner.
+* Giữ kích thước button.
+* Ngăn submit lặp lại trong cùng thao tác.
+
+12.6. Acceptance Criteria
+
+* Có đầy đủ variants.
+* Có đầy đủ sizes.
+* Có keyboard interaction.
+* Loading không làm layout thay đổi.
+* Disabled không nhận interaction.
+* Có accessible name.
+* Không dùng màu duy nhất để phân biệt destructive action.
+
+⸻
+
+13. ICON BUTTON
+
+Component: IconButton
+
+interface IconButtonProps {
+  icon: React.ReactNode;
+  size?: "sm" | "md" | "lg";
+  variant?: "ghost" | "outline" | "secondary";
+  disabled?: boolean;
+  loading?: boolean;
+  label: string;
+  tooltip?: string;
+  onClick?: () => void;
+}
+
+Rules:
+
+* Accessible label là bắt buộc.
+* Tooltip nên hiển thị trên desktop.
+* Touch target tối thiểu 44 × 44px trên mobile.
+* Không dùng icon-only button cho Primary CTA quan trọng nếu người dùng dễ hiểu nhầm.
+
+⸻
+
+14. INPUT COMPONENTS
+
+14.1. Text Input
+
+interface InputProps {
+  value?: string;
+  defaultValue?: string;
+  placeholder?: string;
+  type?: "text" | "email" | "password" | "tel" | "url";
+  size?: "sm" | "md" | "lg";
+  disabled?: boolean;
+  readOnly?: boolean;
+  invalid?: boolean;
+  leftElement?: React.ReactNode;
+  rightElement?: React.ReactNode;
+  helperText?: string;
+  errorMessage?: string;
+  onChange?: (value: string) => void;
+}
+
+Dimensions:
+
+* Small: 32px.
+* Medium: 40px.
+* Large: 44px.
+
+14.2. Number Input
+
+interface NumberInputProps {
+  value?: number | null;
+  min?: number;
+  max?: number;
+  step?: number;
+  precision?: number;
+  disabled?: boolean;
+  invalid?: boolean;
+  onChange?: (value: number | null) => void;
+}
+
+Rules:
+
+* Không tự ý làm tròn giá trị người dùng.
+* Validation theo min/max.
+* Xử lý được trạng thái nhập chưa hoàn chỉnh.
+* Hỗ trợ keyboard navigation.
+
+14.3. Currency Input
+
+interface CurrencyInputProps {
+  value?: string;
+  currency: string;
+  locale: string;
+  precision?: number;
+  disabled?: boolean;
+  readOnly?: boolean;
+  invalid?: boolean;
+  allowNegative?: boolean;
+  onChange?: (rawValue: string) => void;
+}
+
+Important:
+
+* rawValue là giá trị số có thể parse, không chứa ký hiệu tiền tệ.
+* UI có thể hiển thị dấu phân cách theo Locale.
+* Không sử dụng floating-point arithmetic làm nguồn tính toán tài chính.
+* Việc validate decimal scale phải tuân theo currency và nghiệp vụ.
+* Không tự động thay đổi Currency của Business.
+
+Ví dụ:
+
+Raw value: 1250000.50
+
+Displayed value: 1.250.000,50 ₫ tùy locale và currency.
+
+14.4. Textarea
+
+interface TextareaProps {
+  value?: string;
+  rows?: number;
+  minRows?: number;
+  maxRows?: number;
+  maxLength?: number;
+  disabled?: boolean;
+  readOnly?: boolean;
+  invalid?: boolean;
+  resize?: "none" | "vertical" | "auto";
+  onChange?: (value: string) => void;
+}
+
+⸻
+
+15. FORM FIELD SYSTEM
+
+15.1. FormField
+
+interface FormFieldProps {
+  label: string;
+  htmlFor: string;
+  required?: boolean;
+  description?: string;
+  error?: string;
+  children: React.ReactNode;
+}
+
+15.2. Structure
+
+FormField
+├── Label
+├── Required Indicator
+├── Control
+├── Description
+└── Error Message
+
+Rules:
+
+* Mỗi input có Label.
+* Description và Error Message không được hiển thị trùng lặp không cần thiết.
+* Required field có indicator.
+* Error có icon hoặc text bổ trợ, không chỉ màu đỏ.
+
+⸻
+
+16. SELECT & COMBOBOX
+
+16.1. Select API
+
+interface SelectOption {
+  label: string;
+  value: string;
+  disabled?: boolean;
+}
+interface SelectProps {
+  value?: string;
+  options: SelectOption[];
+  placeholder?: string;
+  searchable?: boolean;
+  clearable?: boolean;
+  disabled?: boolean;
+  invalid?: boolean;
+  onChange?: (value: string | null) => void;
+}
+
+16.2. Combobox API
+
+interface ComboboxProps {
+  value?: string | null;
+  options: SelectOption[];
+  searchable?: boolean;
+  loading?: boolean;
+  emptyMessage?: string;
+  allowCreate?: boolean;
+  disabled?: boolean;
+  onChange?: (value: string | null) => void;
+  onSearch?: (query: string) => void;
+}
+
+16.3. Requirements
+
+* Keyboard navigation.
+* Arrow navigation.
+* Enter to select.
+* Escape to close.
+* Search.
+* Empty State.
+* Loading.
+* Disabled Option.
+* Clear Selection.
+* Screen Reader Support.
+
+Với danh sách Customer, Vendor hoặc Financial Account lớn, ưu tiên async search thay vì tải toàn bộ dữ liệu về frontend.
+
+⸻
+
+17. CHECKBOX, RADIO & SWITCH
+
+17.1. Checkbox
+
+interface CheckboxProps {
+  checked?: boolean;
+  defaultChecked?: boolean;
+  indeterminate?: boolean;
+  disabled?: boolean;
+  label?: React.ReactNode;
+  onChange?: (checked: boolean) => void;
+}
+
+17.2. Radio Group
+
+interface RadioOption {
+  label: string;
+  value: string;
+  description?: string;
+  disabled?: boolean;
+}
+interface RadioGroupProps {
+  value?: string;
+  options: RadioOption[];
+  direction?: "horizontal" | "vertical";
+  disabled?: boolean;
+  onChange?: (value: string) => void;
+}
+
+17.3. Switch
+
+interface SwitchProps {
+  checked: boolean;
+  disabled?: boolean;
+  label?: string;
+  description?: string;
+  onChange: (checked: boolean) => void;
+}
+
+Switch chỉ dùng cho cài đặt có trạng thái bật/tắt tức thời hoặc được xác nhận rõ ràng.
+
+Không dùng Switch thay Radio Group nếu người dùng cần chọn giữa nhiều phương án.
+
+⸻
+
+18. DATE COMPONENTS
+
+18.1. DatePicker
+
+interface DatePickerProps {
+  value?: string | null;
+  minDate?: string;
+  maxDate?: string;
+  locale: string;
+  disabled?: boolean;
+  clearable?: boolean;
+  onChange?: (date: string | null) => void;
+}
+
+Canonical date format: YYYY-MM-DD.
+
+18.2. DateRangePicker
+
+interface DateRange {
+  from: string | null;
+  to: string | null;
+}
+interface DateRangePickerProps {
+  value: DateRange;
+  presets?: string[];
+  locale: string;
+  disabled?: boolean;
+  onChange?: (range: DateRange) => void;
+}
+
+18.3. Date Presets
+
+* Today.
+* Yesterday.
+* This Week.
+* Last Week.
+* This Month.
+* Last Month.
+* This Quarter.
+* Last Quarter.
+* This Year.
+* Last Year.
+* Custom.
+
+Rules:
+
+* Tuần mặc định Monday–Sunday nếu Business chưa cấu hình khác.
+* Business timezone được áp dụng.
+* Date Range phải thể hiện rõ ngày bắt đầu và kết thúc.
+* Không tự động đổi ngày khi người dùng đang chỉnh sửa một giao dịch.
+
+⸻
+
+19. CARD COMPONENTS
+
+19.1. Card
+
+interface CardProps {
+  variant?: "default" | "outlined" | "subtle";
+  padding?: "none" | "sm" | "md" | "lg";
+  children: React.ReactNode;
+  className?: string;
+}
+
+Default:
+
+* Background: Surface Default.
+* Border: 1px.
+* Radius: 12px.
+* Shadow: None.
+* Padding: 24px.
+
+19.2. KPI Card
+
+interface KPICardProps {
+  label: string;
+  value: string;
+  unit?: string;
+  comparison?: {
+    value: string;
+    direction: "up" | "down" | "neutral";
+    description: string;
+  };
+  tooltip?: string;
+  loading?: boolean;
+  href?: string;
+}
+
+Structure:
+
+* Label.
+* Main Value.
+* Unit.
+* Comparison.
+* Optional Supporting Text.
+
+Rules:
+
+* Value là phần nổi bật nhất.
+* Comparison phải có kỳ so sánh.
+* Không mặc định tăng luôn là tốt.
+* Loading phải có Skeleton.
+* Không hiển thị dữ liệu giả khi chưa có dữ liệu.
+
+⸻
+
+20. BADGE & STATUS COMPONENTS
+
+20.1. Badge
+
+interface BadgeProps {
+  variant:
+    | "neutral"
+    | "success"
+    | "warning"
+    | "danger"
+    | "info"
+    | "brand";
+  size?: "sm" | "md";
+  children: React.ReactNode;
+}
+
+20.2. Financial Status Badge
+
+type TransactionStatus =
+  | "draft"
+  | "pending_approval"
+  | "approved"
+  | "posted"
+  | "reversed"
+  | "cancelled";
+type PaymentStatus =
+  | "unpaid"
+  | "partially_paid"
+  | "paid"
+  | "unapplied_credit"
+  | "reversed";
+interface FinancialStatusBadgeProps {
+  domain: "transaction" | "payment" | "receivable" | "payable";
+  status: string;
+  label?: string;
+}
+
+Requirements:
+
+* Mapping status → visual variant tập trung tại một nơi.
+* Không tự động chuyển trạng thái.
+* Không suy luận Payment Status từ Transaction Status.
+* Hỗ trợ localized labels.
+* Unknown status phải có fallback an toàn.
+
+⸻
+
+21. DATA TABLE COMPONENTS
+
+21.1. Table
+
+Primitive Table chỉ chịu trách nhiệm về cấu trúc và hiển thị dữ liệu.
+
+21.2. DataTable API
+
+interface DataTableColumn<T> {
+  id: string;
+  header: React.ReactNode;
+  accessor?: (row: T) => unknown;
+  cell?: (row: T) => React.ReactNode;
+  width?: number;
+  minWidth?: number;
+  align?: "left" | "center" | "right";
+  sortable?: boolean;
+  hideable?: boolean;
+}
+interface DataTableProps<T> {
+  columns: DataTableColumn<T>[];
+  data: T[];
+  loading?: boolean;
+  emptyState?: React.ReactNode;
+  selectable?: boolean;
+  density?: "comfortable" | "compact";
+  pagination?: {
+    page: number;
+    pageSize: number;
+    total: number;
+  };
+  onSortChange?: (columnId: string, direction: "asc" | "desc") => void;
+  onSelectionChange?: (ids: string[]) => void;
+  onPageChange?: (page: number) => void;
+}
+
+21.3. Density
+
+Mode	Row Height
+Comfortable	52px
+Compact	40px
+
+Header:
+
+* Comfortable: 44px.
+* Compact: 36px.
+
+21.4. Table Behavior
+
+* Header có background subtle.
+* Row hover có surface hover.
+* Numeric columns căn phải.
+* Header sort có icon.
+* Empty state không hiển thị bảng trống thiếu giải thích.
+* Loading sử dụng Skeleton Rows.
+* Bulk Action chỉ xuất hiện khi có selection.
+* Pagination hiển thị tổng số record.
+* Sorting/filtering phải giữ trạng thái hợp lý khi chuyển trang.
+
+21.5. Financial Table Rules
+
+* Không cộng nhiều currency khác nhau.
+* Không làm tròn số tiền trong dữ liệu gốc.
+* Có thể format giá trị khi hiển thị.
+* Số âm phải được thể hiện rõ.
+* Status không được biểu diễn bằng màu đơn thuần.
+* Không mặc định click cả row nếu trong row có nhiều action độc lập.
+
+⸻
+
+22. DIALOG, DRAWER & POPOVER
+
+22.1. Dialog
+
+interface DialogProps {
+  open: boolean;
+  title: string;
+  description?: string;
+  size?: "sm" | "md" | "lg" | "xl";
+  closeOnEscape?: boolean;
+  closeOnOverlayClick?: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+}
+
+Recommended widths:
+
+* sm: 400px.
+* md: 480px.
+* lg: 640px.
+* xl: 800px.
+
+22.2. Confirmation Dialog
+
+interface ConfirmationDialogProps {
+  title: string;
+  description: string;
+  confirmLabel: string;
+  cancelLabel?: string;
+  variant?: "default" | "destructive";
+  loading?: boolean;
+  onConfirm: () => void;
+  onCancel: () => void;
+}
+
+Destructive action phải mô tả rõ hậu quả.
+
+22.3. Drawer
+
+interface DrawerProps {
+  open: boolean;
+  placement?: "left" | "right" | "bottom";
+  size?: "sm" | "md" | "lg" | "full";
+  title?: string;
+  onClose: () => void;
+  children: React.ReactNode;
+}
+
+Responsive:
+
+* Desktop: side drawer.
+* Mobile: bottom sheet hoặc full-screen drawer.
+
+22.4. Popover
+
+interface PopoverProps {
+  open?: boolean;
+  placement?: string;
+  trigger: React.ReactNode;
+  children: React.ReactNode;
+}
+
+Popover phải hỗ trợ focus management, Escape và keyboard navigation khi có interactive content.
+
+⸻
+
+23. FEEDBACK COMPONENTS
+
+23.1. Toast
+
+type ToastVariant =
+  | "success"
+  | "error"
+  | "warning"
+  | "info";
+interface ToastProps {
+  variant: ToastVariant;
+  title: string;
+  description?: string;
+  duration?: number;
+  onClose?: () => void;
+}
+
+Rules:
+
+* Không dùng Toast cho xác nhận nghiệp vụ tài chính không thể hoàn tác.
+* Error quan trọng cần có phương án xử lý hoặc retry.
+* Success có thể tự đóng.
+* Error nên tồn tại đủ lâu để đọc.
+
+23.2. Alert
+
+interface AlertProps {
+  variant: "info" | "success" | "warning" | "danger";
+  title?: string;
+  description: React.ReactNode;
+  dismissible?: boolean;
+  onDismiss?: () => void;
+}
+
+Alert dùng cho thông báo tồn tại trong ngữ cảnh màn hình, không thay thế Toast.
+
+23.3. Tooltip
+
+interface TooltipProps {
+  content: React.ReactNode;
+  placement?: "top" | "bottom" | "left" | "right";
+  delay?: number;
+  children: React.ReactNode;
+}
+
+Không đưa nội dung bắt buộc phải biết vào Tooltip duy nhất.
+
+⸻
+
+24. EMPTY STATE, SKELETON & LOADING
+
+24.1. EmptyState
+
+interface EmptyStateProps {
+  title: string;
+  description?: string;
+  icon?: React.ReactNode;
+  action?: React.ReactNode;
+  secondaryAction?: React.ReactNode;
+}
+
+Examples:
+
+* No Transactions.
+* No Receivables.
+* No Search Results.
+* No Reports Available.
+
+24.2. Skeleton
+
+Supported variants:
+
+* Text.
+* Circle.
+* Rectangle.
+* Card.
+* Table Row.
+* Chart.
+
+Skeleton phải mô phỏng gần đúng kích thước nội dung thật.
+
+24.3. Loading State
+
+* Tránh spinner toàn màn hình nếu chỉ một vùng đang tải.
+* Dùng inline loading cho thao tác nhỏ.
+* Dùng skeleton cho lần tải nội dung ban đầu.
+* Tránh hiển thị dữ liệu cũ như dữ liệu mới nếu không có chỉ báo rõ ràng.
+
+⸻
+
+25. NAVIGATION COMPONENTS
+
+25.1. Sidebar
+
+interface NavigationItem {
+  id: string;
+  label: string;
+  href?: string;
+  icon?: React.ReactNode;
+  children?: NavigationItem[];
+  requiredPermission?: string;
+}
+interface SidebarProps {
+  items: NavigationItem[];
+  activeItemId?: string;
+  collapsed?: boolean;
+  onNavigate?: (item: NavigationItem) => void;
+  onCollapseChange?: (collapsed: boolean) => void;
+}
+
+Requirements:
+
+* Expanded: 248px.
+* Collapsed: 72px.
+* Active item.
+* Expandable groups.
+* Tooltip in collapsed state.
+* Permission-aware rendering.
+* Keyboard accessible.
+
+Frontend permission filtering chỉ là trải nghiệm UI; server phải kiểm tra quyền thực tế.
+
+25.2. Topbar
+
+Structure:
+
+* Sidebar Toggle.
+* Breadcrumb.
+* Business/Store Selector.
+* Global Search.
+* Notifications.
+* User Profile.
+
+25.3. Breadcrumb
+
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+interface BreadcrumbProps {
+  items: BreadcrumbItem[];
+}
+
+Current page không cần là link điều hướng nếu không có đích hợp lệ.
+
+25.4. Pagination
+
+interface PaginationProps {
+  page: number;
+  pageSize: number;
+  total: number;
+  pageSizeOptions?: number[];
+  onPageChange: (page: number) => void;
+  onPageSizeChange?: (size: number) => void;
+}
+
+Default page size: 20.
+
+Allowed options: 10, 20, 50, 100.
+
+⸻
+
+26. FINANCIAL PRODUCT COMPONENTS
+
+Đây là lớp component đặc thù của Business Financial OS.
+
+26.1. FinancialAmount
+
+interface FinancialAmountProps {
+  value: string;
+  currency: string;
+  locale: string;
+  precision?: number;
+  display?: "standard" | "compact";
+  signDisplay?: "auto" | "always" | "never";
+  semantic?: "positive" | "negative" | "neutral" | "none";
+  emphasis?: "normal" | "strong";
+}
+
+Responsibilities:
+
+* Format số tiền.
+* Hiển thị currency.
+* Hiển thị dấu âm/dương phù hợp.
+* Hỗ trợ tabular numerals.
+* Hỗ trợ compact formatting.
+
+Không:
+
+* Tính lợi nhuận.
+* Tự quy đổi currency.
+* Tự làm tròn giá trị nghiệp vụ.
+* Suy luận một số tiền là doanh thu hay chi phí.
+
+Nguồn dữ liệu phải là giá trị đã được tính toán chính xác từ domain layer.
+
+26.2. FinancialSummary
+
+interface FinancialSummaryItem {
+  id: string;
+  label: string;
+  value: string;
+  currency: string;
+  semantic?: "positive" | "negative" | "neutral";
+}
+interface FinancialSummaryProps {
+  items: FinancialSummaryItem[];
+  layout?: "horizontal" | "vertical";
+}
+
+Dùng cho:
+
+* Revenue Summary.
+* Expense Summary.
+* Collection Summary.
+* Payment Summary.
+
+26.3. FinancialImpactPreview
+
+interface FinancialImpactLine {
+  label: string;
+  amount: string;
+  currency: string;
+  direction?: "inflow" | "outflow" | "neutral";
+}
+interface FinancialImpactPreviewProps {
+  title: string;
+  lines: FinancialImpactLine[];
+  note?: string;
+  loading?: boolean;
+}
+
+Dùng trước khi xác nhận nghiệp vụ.
+
+Ví dụ Revenue:
+
+* Revenue: 10,000,000.
+* Collected: 6,000,000.
+* Receivable: 4,000,000.
+* Cash Impact: +6,000,000.
+
+Component chỉ hiển thị kết quả tính toán do domain/application layer cung cấp.
+
+26.4. AccountBalanceCard
+
+interface AccountBalanceCardProps {
+  accountName: string;
+  accountType: string;
+  balance: string;
+  currency: string;
+  status: "active" | "inactive" | "restricted";
+  lastUpdated?: string;
+}
+
+26.5. PaymentStatusSummary
+
+Hiển thị:
+
+* Original Amount.
+* Paid Amount.
+* Outstanding Amount.
+* Payment Status.
+* Payment History.
+
+Không gộp Transaction Status vào Payment Status.
+
+26.6. ActivityTimeline
+
+interface ActivityTimelineItem {
+  id: string;
+  title: string;
+  description?: string;
+  actor?: string;
+  timestamp: string;
+  status?: string;
+}
+interface ActivityTimelineProps {
+  items: ActivityTimelineItem[];
+  loading?: boolean;
+}
+
+Dùng cho Transaction Detail, Approval History và Configuration History.
+
+⸻
+
+27. CHART COMPONENT SYSTEM
+
+27.1. ChartContainer
+
+interface ChartContainerProps {
+  title: string;
+  description?: string;
+  actions?: React.ReactNode;
+  loading?: boolean;
+  emptyState?: React.ReactNode;
+  children: React.ReactNode;
+}
+
+27.2. Supported Chart Types
+
+* Line.
+* Area.
+* Bar.
+* Grouped Bar.
+* Stacked Bar.
+* Donut.
+* Waterfall.
+* Combo.
+* Heatmap.
+* Scatter.
+* Treemap.
+* Gauge.
+* Forecast.
+
+27.3. Chart Requirements
+
+* Tooltip.
+* Legend.
+* Responsive.
+* Loading.
+* Empty.
+* Error.
+* Accessible alternative.
+* Unit labels.
+* Drill-down callback khi được hỗ trợ.
+
+27.4. Data Contract
+
+interface ChartDataPoint {
+  id?: string;
+  label: string;
+  value: number | null;
+  series?: string;
+}
+interface ChartSeries {
+  id: string;
+  label: string;
+  colorToken: string;
+  type?: "actual" | "budget" | "forecast";
+}
+
+Data formatting không được làm thay đổi dữ liệu gốc.
+
+27.5. Chart Color Rules
+
+* Actual: neutral hoặc primary series.
+* Budget: brand.
+* Forecast: info.
+* Positive/Negative: semantic.
+* Series colors phải có đủ độ tương phản.
+* Không phụ thuộc màu để phân biệt Actual và Forecast; cần legend hoặc pattern hỗ trợ.
+
+⸻
+
+28. FILTER COMPONENT SYSTEM
+
+28.1. FilterBar
+
+interface FilterDefinition {
+  id: string;
+  label: string;
+  type: "select" | "date" | "dateRange" | "search" | "numberRange";
+}
+interface FilterBarProps {
+  filters: FilterDefinition[];
+  values: Record<string, unknown>;
+  onChange: (values: Record<string, unknown>) => void;
+  onClear: () => void;
+}
+
+28.2. Behavior
+
+* Hiển thị filter đang áp dụng.
+* Có Clear All.
+* Hỗ trợ responsive.
+* Mobile dùng Drawer hoặc Bottom Sheet.
+* Giữ filter khi drill-down nếu còn tương thích.
+* Filter thay đổi phải cập nhật dữ liệu theo cơ chế của page.
+
+⸻
+
+29. ACCESSIBILITY CONTRACT
+
+Target: WCAG 2.2 AA.
+
+Requirements:
+
+* Semantic HTML.
+* Keyboard navigation.
+* Visible focus.
+* Correct accessible names.
+* Label association.
+* Screen reader status announcements.
+* Focus trapping in modal.
+* Focus restoration after closing modal.
+* Error association using aria-describedby.
+* No color-only information.
+* Touch targets at least 44 × 44px where practical.
+* Reduced motion support.
+
+Contrast:
+
+* Normal text: minimum 4.5:1.
+* Large text: minimum 3:1.
+* UI components and meaningful graphical objects: minimum 3:1 where required by WCAG.
+
+Không được coi việc sử dụng một thư viện component phổ biến là bằng chứng tự động đạt accessibility.
+
+⸻
+
+30. RESPONSIVE COMPONENT CONTRACT
+
+30.1. Responsive Behavior Matrix
+
+Component	Desktop	Tablet	Mobile
+Button	Inline	Inline	Full width when needed
+Input	40px	40px	44px preferred
+Form	2 columns if useful	1–2 columns	1 column
+Card	Grid	Reduced grid	Stack
+DataTable	Full table	Scroll/compact	Compact list or scroll
+Dialog	Center modal	Center modal	Full screen / bottom sheet
+Drawer	Side drawer	Side drawer	Bottom sheet
+Sidebar	Expanded/collapsed	Collapsed	Hidden
+FilterBar	Horizontal	Wrap	Bottom sheet
+Chart	Full	Reduced	Simplified
+
+30.2. Responsive Rules
+
+* Không chỉ thu nhỏ desktop UI.
+* Không để nội dung tài chính quan trọng bị cắt mất.
+* Các action quan trọng phải dễ truy cập.
+* Mobile forms phải hỗ trợ nhập liệu nhanh.
+* Không bắt buộc hover để thực hiện chức năng.
+* Horizontal scroll chỉ dùng khi có lý do.
+
+⸻
+
+31. COMPONENT IMPLEMENTATION QUALITY GATES
+
+Mỗi component chỉ được xem là hoàn thành khi đạt đủ các tiêu chí.
+
+Gate 1 — API
+
+* Props có type rõ ràng.
+* Không có props trùng chức năng.
+* Có default values hợp lý.
+* Có controlled/uncontrolled contract khi cần.
+
+Gate 2 — Visual
+
+* Đúng design tokens.
+* Đúng dimensions.
+* Đúng variants.
+* Đúng states.
+* Responsive.
+
+Gate 3 — Interaction
+
+* Click.
+* Keyboard.
+* Focus.
+* Disabled.
+* Loading.
+* Error khi phù hợp.
+
+Gate 4 — Accessibility
+
+* Semantic structure.
+* Labels.
+* ARIA.
+* Focus management.
+* Contrast.
+
+Gate 5 — Testing
+
+* Unit tests.
+* Interaction tests.
+* Visual regression tests cho component quan trọng.
+* Responsive tests.
+* Accessibility checks.
+
+⸻
+
+32. DESIGN SYSTEM FILE STRUCTURE
+
+Đề xuất cấu trúc thư mục frontend:
+
+src/
+├── design-system/
+│   ├── tokens/
+│   │   ├── primitives.css
+│   │   ├── semantic.css
+│   │   ├── component.css
+│   │   ├── typography.css
+│   │   ├── spacing.css
+│   │   └── index.css
+│   │
+│   ├── components/
+│   │   ├── primitives/
+│   │   │   ├── Button/
+│   │   │   ├── Input/
+│   │   │   ├── Checkbox/
+│   │   │   ├── RadioGroup/
+│   │   │   ├── Switch/
+│   │   │   ├── Separator/
+│   │   │   └── Label/
+│   │   │
+│   │   ├── forms/
+│   │   │   ├── FormField/
+│   │   │   ├── Select/
+│   │   │   ├── Combobox/
+│   │   │   ├── CurrencyInput/
+│   │   │   ├── DatePicker/
+│   │   │   └── DateRangePicker/
+│   │   │
+│   │   ├── data-display/
+│   │   │   ├── Card/
+│   │   │   ├── Badge/
+│   │   │   ├── Table/
+│   │   │   ├── DataTable/
+│   │   │   ├── Tooltip/
+│   │   │   └── Skeleton/
+│   │   │
+│   │   ├── feedback/
+│   │   │   ├── Alert/
+│   │   │   ├── Toast/
+│   │   │   ├── Dialog/
+│   │   │   ├── Drawer/
+│   │   │   └── EmptyState/
+│   │   │
+│   │   ├── navigation/
+│   │   │   ├── Sidebar/
+│   │   │   ├── Topbar/
+│   │   │   ├── Breadcrumb/
+│   │   │   ├── Tabs/
+│   │   │   └── Pagination/
+│   │   │
+│   │   ├── charts/
+│   │   │   ├── ChartContainer/
+│   │   │   ├── LineChart/
+│   │   │   ├── BarChart/
+│   │   │   ├── DonutChart/
+│   │   │   └── WaterfallChart/
+│   │   │
+│   │   └── financial/
+│   │       ├── FinancialAmount/
+│   │       ├── FinancialStatusBadge/
+│   │       ├── KPICard/
+│   │       ├── AccountBalanceCard/
+│   │       ├── FinancialImpactPreview/
+│   │       └── ActivityTimeline/
+│   │
+│   ├── hooks/
+│   ├── utilities/
+│   ├── types/
+│   └── index.ts
+│
+├── features/
+│   ├── revenue/
+│   ├── expenses/
+│   ├── finance/
+│   ├── inventory/
+│   └── reports/
+│
+└── app/
+
+Design System không được phụ thuộc ngược vào các Feature Modules.
+
+⸻
+
+33. RECOMMENDED IMPLEMENTATION STACK
+
+Stack dưới đây là đề xuất triển khai, không phải yêu cầu bắt buộc của Design System.
+
+Concern	Recommendation
+Framework	React
+Language	TypeScript
+Styling	CSS Variables + CSS Modules hoặc Tailwind
+Accessible Primitives	Radix UI hoặc tương đương
+Icons	Lucide
+Charts	Recharts hoặc tương đương
+Forms	React Hook Form
+Schema Validation	Zod
+Component Documentation	Storybook
+Visual Regression	Storybook Test / Playwright
+Unit Testing	Vitest
+Interaction Testing	Testing Library
+E2E Testing	Playwright
+
+Selection Rules:
+
+* Không sử dụng hai thư viện để giải quyết cùng một vấn đề nếu không có lý do.
+* Không để thư viện chart quyết định toàn bộ visual language.
+* Không để component library bên ngoài chi phối semantic tokens.
+* Có thể wrap thư viện bên ngoài bằng component API của sản phẩm.
+
+⸻
+
+34. COMPONENT DOCUMENTATION STANDARD
+
+Mỗi component phải có documentation gồm:
+
+1. Overview.
+2. Purpose.
+3. Anatomy.
+4. API.
+5. Variants.
+6. Sizes.
+7. States.
+8. Interaction.
+9. Accessibility.
+10. Responsive Behavior.
+11. Do / Don’t.
+12. Examples.
+13. Tests.
+
+Ví dụ Button:
+
+Button
+├── Overview
+├── Variants
+│   ├── Primary
+│   ├── Secondary
+│   ├── Outline
+│   ├── Ghost
+│   └── Destructive
+├── Sizes
+│   ├── Small
+│   ├── Medium
+│   └── Large
+├── States
+│   ├── Default
+│   ├── Hover
+│   ├── Focus
+│   ├── Active
+│   ├── Disabled
+│   └── Loading
+└── Accessibility
+
+⸻
+
+35. MVP IMPLEMENTATION ROADMAP
+
+Phase 1 — Foundation
+
+Deliverables:
+
+* Primitive Tokens.
+* Semantic Tokens.
+* CSS Variables.
+* Typography.
+* Spacing.
+* Layout.
+* Radius.
+* Shadow.
+* Iconography.
+* Global Reset.
+
+Acceptance:
+
+* Token naming thống nhất.
+* Không có màu hardcoded tùy tiện trong component.
+* Có thể thay đổi Brand Color từ một nguồn.
+* Có cấu trúc sẵn sàng cho Dark Mode.
+
+Phase 2 — Core Components
+
+Deliverables:
+
+* Button.
+* IconButton.
+* Input.
+* Textarea.
+* CurrencyInput.
+* Select.
+* Combobox.
+* DatePicker.
+* Checkbox.
+* Radio.
+* Switch.
+* Card.
+* Badge.
+* Dialog.
+* Drawer.
+* Tooltip.
+* Toast.
+* EmptyState.
+* Skeleton.
+
+Acceptance:
+
+* Có variants và states.
+* Có Storybook examples.
+* Có unit và interaction tests.
+* Đạt accessibility baseline.
+
+Phase 3 — Data Components
+
+Deliverables:
+
+* Table.
+* DataTable.
+* Pagination.
+* FilterBar.
+* Tabs.
+* Breadcrumb.
+* KPICard.
+* ChartContainer.
+
+Acceptance:
+
+* Hiển thị tốt dữ liệu lớn.
+* Responsive.
+* Có loading/empty/error.
+* Numeric alignment chính xác.
+
+Phase 4 — Product Components
+
+Deliverables:
+
+* FinancialAmount.
+* FinancialStatusBadge.
+* AccountBalanceCard.
+* FinancialImpactPreview.
+* ActivityTimeline.
+* Sidebar.
+* Topbar.
+* Financial Chart Patterns.
+
+Acceptance:
+
+* Không vi phạm financial semantics.
+* Có test cho status mapping.
+* Có test cho formatting.
+* Có thể tái sử dụng giữa các module.
+
+⸻
+
+36. DEFINITION OF DONE
+
+Design System v1.0 được xem là hoàn thành khi:
+
+* [ ]	Primitive tokens được định nghĩa đầy đủ.
+* [ ]	Semantic tokens được định nghĩa đầy đủ.
+* [ ]	CSS variables được triển khai.
+* [ ]	Typography được chuẩn hóa.
+* [ ]	Spacing và layout được chuẩn hóa.
+* [ ]	Core components được triển khai.
+* [ ]	Component API được type-safe.
+* [ ]	Có variants và states.
+* [ ]	Có responsive rules.
+* [ ]	Có accessibility requirements.
+* [ ]	Có Storybook hoặc documentation tương đương.
+* [ ]	Có component tests.
+* [ ]	Có visual regression cho các component trọng yếu.
+* [ ]	Có Financial UI Components.
+* [ ]	Có quy trình kiểm soát thay đổi tokens.
+
+⸻
+
+37. NON-NEGOTIABLE RULES
+
+1. Không hardcode màu trực tiếp khi đã có semantic token.
+2. Không tự tạo spacing tùy tiện.
+3. Không tạo component mới nếu component hiện có đã đáp ứng.
+4. Không để mỗi Feature Module tự định nghĩa Button, Input hoặc Badge.
+5. Không dùng một Status để đại diện cho nhiều loại trạng thái nghiệp vụ.
+6. Không sử dụng floating-point arithmetic để tính toán tiền.
+7. Không làm tròn dữ liệu gốc chỉ để hiển thị.
+8. Không để Chart Component tự tính toán các chỉ số tài chính.
+9. Không để UI Component quyết định quyền truy cập.
+10. Không dùng màu sắc duy nhất để truyền đạt ý nghĩa.
+11. Không bỏ qua Loading, Empty, Error và Disabled states.
+12. Không triển khai component thiếu keyboard accessibility.
+13. Không làm thay đổi dữ liệu tài chính từ hành vi format hoặc render.
+14. Không tạo dependency ngược từ Design System sang Business Feature.
+15. Mọi thay đổi breaking đối với Component API phải được versioning và migration rõ ràng.
+
+End of Document — Design Tokens & Component Library Specification v1.0
