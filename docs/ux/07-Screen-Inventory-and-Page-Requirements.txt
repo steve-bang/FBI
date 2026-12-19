@@ -1,0 +1,3060 @@
+BUSINESS FINANCIAL OS
+
+SCREEN INVENTORY & PAGE REQUIREMENTS SPECIFICATION
+
+Document Type: Product Design & UI/UX Functional Specification
+Version: 1.0
+Status: Product Design Baseline
+Platform: Web + Mobile Web
+Product: Business Financial OS
+Design Direction: Modern Enterprise SaaS
+Primary Users: Business Owners, Store Managers, Accountants, Finance Staff, Operations Managers
+
+⸻
+
+PART I — DOCUMENT FOUNDATION
+
+1. Purpose
+
+Tài liệu này định nghĩa toàn bộ màn hình cần thiết để thiết kế và triển khai giao diện Business Financial OS.
+
+Mục tiêu:
+
+1. Xác định danh sách màn hình toàn hệ thống.
+2. Xác định mục đích và nghiệp vụ của từng màn hình.
+3. Chuẩn hóa cấu trúc nội dung của từng page.
+4. Xác định dữ liệu, KPI, charts, tables và filters.
+5. Xác định các thao tác và luồng điều hướng.
+6. Xác định trạng thái UI và hành vi tương tác.
+7. Xác định responsive requirements.
+8. Tạo đầu vào trực tiếp cho Wireframe, UI Design và AI Coding Agent.
+
+Tài liệu này không thay thế:
+
+* Business Rules & Financial Scenarios Specification.
+* Financial Reporting & Analytics Specification.
+* Information Architecture & Sitemap Specification.
+* Design Tokens & Component Library Specification.
+* Design System Implementation Blueprint.
+
+Các tài liệu trên là nguồn tham chiếu về nghiệp vụ, kiến trúc, tính toán và giao diện. Tài liệu hiện tại tập trung trả lời câu hỏi:
+
+Mỗi màn hình cần có gì, người dùng làm được gì và hệ thống phải phản hồi như thế nào?
+
+2. Product Context
+
+Business Financial OS là nền tảng quản lý tài chính dành cho nhiều loại hình doanh nghiệp, cửa hàng và SME.
+
+Sản phẩm hỗ trợ:
+
+* Quản lý doanh thu.
+* Quản lý chi phí.
+* Quản lý thanh toán.
+* Quản lý khoản phải thu.
+* Quản lý khoản phải trả.
+* Quản lý tài khoản tài chính.
+* Quản lý tồn kho và giá vốn cơ bản.
+* Theo dõi thuế và phí.
+* Quản lý ngân sách.
+* Theo dõi tài sản và công nợ.
+* Phân tích lợi nhuận.
+* Phân tích dòng tiền.
+* Báo cáo quản trị.
+* Quản lý nhiều cửa hàng/chi nhánh.
+* Quản lý cấu hình và chính sách tài chính.
+
+Đối tượng sử dụng có thể không có chuyên môn kế toán. Do đó, UI cần trình bày nghiệp vụ tài chính theo cách dễ hiểu, nhưng không được làm mất đi độ chính xác của dữ liệu.
+
+3. UX Principles
+
+UX-001 — Progressive Complexity
+
+Người dùng mới phải có thể bắt đầu bằng các thao tác cơ bản. Những chức năng nâng cao chỉ xuất hiện khi cần thiết hoặc khi người dùng có quyền truy cập.
+
+UX-002 — Action-Oriented
+
+Mỗi màn hình phải giúp người dùng biết:
+
+* Tình hình hiện tại.
+* Điều gì đang cần chú ý.
+* Việc gì cần thực hiện tiếp theo.
+
+UX-003 — Data Transparency
+
+Không hiển thị số liệu tài chính mà thiếu định nghĩa, thời gian hoặc ngữ cảnh cần thiết.
+
+UX-004 — Clear Financial Semantics
+
+Không nhầm lẫn giữa doanh thu, tiền thu, chi phí, tiền chi, lợi nhuận và dòng tiền.
+
+UX-005 — Consistent Interaction
+
+Các màn hình cùng loại phải sử dụng chung interaction patterns.
+
+UX-006 — Drill-down
+
+Người dùng có thể đi từ số liệu tổng hợp đến dữ liệu chi tiết để hiểu nguồn gốc của con số.
+
+UX-007 — Responsive Without Losing Meaning
+
+Trên mobile có thể thay đổi cách bố trí nhưng không được làm mất thông tin quan trọng.
+
+UX-008 — Auditability
+
+Các giao dịch tài chính cần thể hiện lịch sử, trạng thái và thông tin thay đổi phù hợp.
+
+UX-009 — Configuration Awareness
+
+UI phải thể hiện đúng Business, Store hoặc Branch context và các chính sách cấu hình đang có hiệu lực.
+
+UX-010 — No Misleading Visualization
+
+Không dùng màu sắc, biểu đồ hoặc tỷ lệ phần trăm khiến người dùng hiểu sai tình hình tài chính.
+
+⸻
+
+PART II — SCREEN INVENTORY
+
+4. Screen Classification
+
+Mỗi màn hình thuộc một trong các loại sau:
+
+Type	Description
+Dashboard	Tổng quan và theo dõi tình hình
+List	Danh sách dữ liệu
+Detail	Chi tiết một đối tượng
+Create/Edit	Tạo hoặc chỉnh sửa dữ liệu
+Analytics	Phân tích và báo cáo
+Configuration	Cấu hình hệ thống
+Workflow	Phê duyệt và xử lý công việc
+Utility	Tìm kiếm, thông báo, hồ sơ cá nhân
+
+5. Priority Definitions
+
+Priority	Meaning
+P0	Required for core MVP operation
+P1	Important for financial control and management
+P2	Advanced capabilities or later expansion
+
+Priority của màn hình không đồng nghĩa với priority của từng component. Một màn hình P0 vẫn có thể có một số tính năng P1/P2.
+
+6. Inventory Overview
+
+Tổng cộng có 10 navigation groups và các nhóm màn hình tương ứng.
+
+Group	Screen Count	Main Purpose
+Overview	3	Tổng quan kinh doanh và tài chính
+Revenue	5	Quản lý doanh thu
+Expenses	5	Quản lý chi phí
+Finance	12	Tài khoản, thanh toán, công nợ
+Inventory	4	Tồn kho và giá vốn
+Planning	5	Ngân sách và kế hoạch
+Reports & Analytics	10	Phân tích tài chính
+Organization	5	Doanh nghiệp và chi nhánh
+Approvals	3	Phê duyệt
+Settings	12	Cấu hình và quản trị
+
+Ngoài ra có các màn hình Global Utility.
+
+7. Detailed Screen Inventory
+
+7.1 Overview
+
+Screen ID	Screen Name	Type	Priority
+SCR-OV-001	Financial Overview	Dashboard	P0
+SCR-OV-002	Financial Health	Analytics	P1
+SCR-OV-003	Business Activity	Dashboard	P1
+
+7.2 Revenue
+
+Screen ID	Screen Name	Type	Priority
+SCR-REV-001	Revenue Transactions	List	P0
+SCR-REV-002	Create Revenue	Create	P0
+SCR-REV-003	Revenue Detail	Detail	P0
+SCR-REV-004	Revenue Categories	Configuration/List	P0
+SCR-REV-005	Revenue Channels	Configuration/List	P1
+
+7.3 Expenses
+
+Screen ID	Screen Name	Type	Priority
+SCR-EXP-001	Expense Transactions	List	P0
+SCR-EXP-002	Create Expense	Create	P0
+SCR-EXP-003	Expense Detail	Detail	P0
+SCR-EXP-004	Expense Categories	Configuration/List	P0
+SCR-EXP-005	Recurring Expenses	List/Workflow	P1
+
+7.4 Finance
+
+Screen ID	Screen Name	Type	Priority
+SCR-FIN-001	Financial Accounts	List	P0
+SCR-FIN-002	Account Detail	Detail	P0
+SCR-FIN-003	Payments	List	P0
+SCR-FIN-004	Payment Detail	Detail	P0
+SCR-FIN-005	Create Payment	Create	P0
+SCR-FIN-006	Receivables	List	P0
+SCR-FIN-007	Receivable Detail	Detail	P0
+SCR-FIN-008	Payables	List	P0
+SCR-FIN-009	Payable Detail	Detail	P0
+SCR-FIN-010	Transfers	List/Create	P1
+SCR-FIN-011	Reconciliation	Workflow	P1
+SCR-FIN-012	Assets & Liabilities	List/Overview	P1
+
+7.5 Inventory
+
+Screen ID	Screen Name	Type	Priority
+SCR-INV-001	Inventory Overview	Dashboard	P1
+SCR-INV-002	Products & Items	List	P1
+SCR-INV-003	Inventory Transactions	List	P1
+SCR-INV-004	Inventory Detail	Detail	P1
+
+7.6 Planning
+
+Screen ID	Screen Name	Type	Priority
+SCR-PLN-001	Budget Overview	Dashboard	P1
+SCR-PLN-002	Budgets	List	P1
+SCR-PLN-003	Create/Edit Budget	Create/Edit	P1
+SCR-PLN-004	Budget Detail	Detail	P1
+SCR-PLN-005	Financial Forecast	Analytics	P2
+
+7.7 Reports & Analytics
+
+Screen ID	Screen Name	Type	Priority
+SCR-RPT-001	Reports Overview	Dashboard	P0
+SCR-RPT-002	Revenue Reports	Analytics	P0
+SCR-RPT-003	Expense Reports	Analytics	P0
+SCR-RPT-004	Profitability Reports	Analytics	P0
+SCR-RPT-005	Cash Flow Reports	Analytics	P0
+SCR-RPT-006	Receivables & Payables Reports	Analytics	P0
+SCR-RPT-007	Financial Account Reports	Analytics	P0
+SCR-RPT-008	Tax & Fee Reports	Analytics	P1
+SCR-RPT-009	Inventory & COGS Reports	Analytics	P1
+SCR-RPT-010	Custom Report Builder	Configuration/Analytics	P2
+
+7.8 Organization
+
+Screen ID	Screen Name	Type	Priority
+SCR-ORG-001	Business Profile	Configuration	P0
+SCR-ORG-002	Stores & Branches	List	P1
+SCR-ORG-003	Store/Branch Detail	Detail	P1
+SCR-ORG-004	Departments & Projects	List	P2
+SCR-ORG-005	Members & Roles	Configuration	P1
+
+7.9 Approvals
+
+Screen ID	Screen Name	Type	Priority
+SCR-APR-001	Approval Center	Workflow	P1
+SCR-APR-002	Approval Detail	Detail/Workflow	P1
+SCR-APR-003	Approval Rules	Configuration	P1
+
+7.10 Settings
+
+Screen ID	Screen Name	Type	Priority
+SCR-SET-001	Settings Overview	Dashboard	P0
+SCR-SET-002	Financial Configuration	Configuration	P0
+SCR-SET-003	Financial Categories	Configuration	P0
+SCR-SET-004	Financial Accounts Settings	Configuration	P0
+SCR-SET-005	Payment Methods	Configuration	P1
+SCR-SET-006	Tax Configuration	Configuration	P1
+SCR-SET-007	Fee Configuration	Configuration	P1
+SCR-SET-008	Inventory Configuration	Configuration	P1
+SCR-SET-009	Financial Periods	Configuration	P1
+SCR-SET-010	Notifications	Configuration	P1
+SCR-SET-011	Audit Log	List/Detail	P1
+SCR-SET-012	Import & Export	Utility	P1
+
+7.11 Global Utility Screens
+
+Screen ID	Screen Name	Type	Priority
+SCR-GLB-001	Global Search	Utility	P1
+SCR-GLB-002	Notifications Center	Utility	P1
+SCR-GLB-003	User Profile	Configuration	P0
+SCR-GLB-004	Help Center	Utility	P2
+SCR-GLB-005	Access Denied	System	P0
+SCR-GLB-006	Not Found	System	P0
+SCR-GLB-007	System Error	System	P0
+
+8. Reusable Page Templates
+
+Các màn hình không nên được thiết kế hoàn toàn độc lập.
+
+Phải chuẩn hóa thành các Page Templates.
+
+PT-001 — Dashboard Template
+
+Page Header
+├── Page Title
+├── Description
+├── Context / Period Selector
+└── Primary Actions
+KPI Section
+├── KPI Card 1
+├── KPI Card 2
+├── KPI Card 3
+└── KPI Card 4
+Main Analytics
+├── Primary Chart
+└── Secondary Chart
+Insights / Attention
+├── Warnings
+└── Recommended Actions
+Detail Section
+├── Recent Transactions
+└── Related Activity
+
+PT-002 — List Template
+
+Page Header
+├── Title
+├── Description
+└── Primary Action
+Summary Section (Optional)
+Toolbar
+├── Search
+├── Filters
+├── Saved Views
+├── Export
+└── Column Settings
+Data Table
+├── Table Header
+├── Rows
+├── Row Actions
+└── Pagination
+Bulk Actions (When Applicable)
+
+PT-003 — Detail Template
+
+Page Header
+├── Breadcrumb
+├── Entity Name / Reference
+├── Status
+└── Primary Actions
+Summary Section
+Detail Content
+├── Main Information
+├── Financial Information
+├── Payment / Settlement Information
+└── Related Entities
+Activity Timeline
+Audit History
+
+PT-004 — Create/Edit Template
+
+Page Header
+Form Layout
+├── Main Form
+│   ├── Basic Information
+│   ├── Financial Information
+│   ├── Classification
+│   ├── Payment Information
+│   └── Notes / Attachments
+│
+└── Context Panel (Optional)
+    ├── Financial Impact
+    ├── Related Account
+    └── Validation Summary
+Footer Actions
+├── Cancel
+├── Save Draft
+└── Submit / Post
+
+PT-005 — Analytics Template
+
+Page Header
+├── Title
+├── Description
+└── Export / Save Report
+Global Filters
+├── Date Range
+├── Comparison
+├── Business Scope
+└── Advanced Filters
+KPI Summary
+Primary Visualization
+Secondary Visualizations
+Detailed Data Table
+Drill-down Navigation
+
+PT-006 — Configuration Template
+
+Page Header
+Configuration Navigation
+Configuration Content
+├── Current Values
+├── Inheritance Information
+├── Override Controls
+├── Effective Date
+└── Validation
+Change History
+Save / Cancel Actions
+
+PT-007 — Workflow Template
+
+Page Header
+Workflow Summary
+Current Status
+Action Required
+Approval / Review Information
+Comments
+Activity Timeline
+Available Actions
+
+⸻
+
+PART III — GLOBAL APPLICATION REQUIREMENTS
+
+9. Application Shell
+
+SCR-SHELL-001 — Main Application Layout
+
+Purpose: Cung cấp cấu trúc điều hướng và làm việc thống nhất trên toàn hệ thống.
+
+Components:
+
+* Sidebar.
+* Topbar.
+* Business Context Selector.
+* Global Search.
+* Notification Entry.
+* User Menu.
+* Breadcrumb.
+* Main Content Area.
+
+9.1 Sidebar Requirements
+
+* Hiển thị các navigation groups.
+* Có trạng thái expanded/collapsed.
+* Có active route.
+* Có submenu.
+* Có thể hiển thị badge số lượng công việc cần xử lý.
+* Ẩn các navigation item không có quyền.
+* Không làm mất vị trí hiện tại khi chuyển giữa các trang trong cùng module.
+
+9.2 Topbar Requirements
+
+* Business/Store/Branch context.
+* Global search.
+* Notifications.
+* User profile.
+* Optional breadcrumbs.
+
+9.3 Context Selector Requirements
+
+Người dùng có thể chuyển phạm vi:
+
+* Business.
+* All Stores.
+* Individual Store/Branch.
+
+UI phải thể hiện rõ phạm vi dữ liệu hiện tại.
+
+Khi chuyển context:
+
+* Cập nhật dữ liệu theo scope mới.
+* Reset hoặc validate các bộ lọc không còn phù hợp.
+* Không để dữ liệu của scope cũ hiển thị như dữ liệu của scope mới.
+* Hiển thị loading state.
+* Xử lý trường hợp người dùng không có quyền tại scope mới.
+
+10. Global Filter Requirements
+
+Các bộ lọc phổ biến:
+
+Filter	Description
+Date Range	Khoảng thời gian
+Comparison	So sánh kỳ trước hoặc kỳ tương đương
+Business Scope	Business/Store/Branch
+Category	Nhóm doanh thu hoặc chi phí
+Account	Tài khoản tài chính
+Status	Trạng thái giao dịch
+Channel	Kênh doanh thu
+Customer/Vendor	Đối tượng liên quan
+Department	Phòng ban
+Project	Dự án
+
+Quy tắc:
+
+1. Chỉ hiển thị filter phù hợp với màn hình.
+2. Filter phải có trạng thái rõ ràng.
+3. Cho phép reset filter.
+4. Hiển thị số lượng filter đang áp dụng khi phù hợp.
+5. Filter phải đồng bộ với URL hoặc cơ chế lưu trạng thái trang được dự án lựa chọn.
+6. Khi thay đổi filter, phải cập nhật đồng nhất KPI, chart và table.
+7. Không dùng dữ liệu của một kỳ để hiển thị bên cạnh số liệu của kỳ khác mà không có nhãn rõ ràng.
+
+11. Global UI States
+
+Mỗi màn hình phải xem xét các trạng thái:
+
+State	Expected Behavior
+Initial	Hiển thị cấu trúc trang và dữ liệu mặc định phù hợp
+Loading	Skeleton hoặc loading indicator
+Success	Hiển thị dữ liệu
+Empty	Giải thích chưa có dữ liệu và đề xuất hành động phù hợp
+Filtered Empty	Không có kết quả phù hợp với filter
+Error	Thông báo lỗi và retry khi phù hợp
+Partial Error	Một phần dữ liệu lỗi, phần khác vẫn dùng được
+Permission Denied	Không hiển thị dữ liệu trái quyền
+Read-only	Hiển thị dữ liệu nhưng không có thao tác chỉnh sửa
+Submitting	Ngăn submit lặp và thể hiện trạng thái xử lý
+Conflict	Thông báo dữ liệu đã thay đổi hoặc xung đột
+Offline	Hiển thị trạng thái kết nối và giới hạn thao tác nếu có
+
+Không được sử dụng một Empty State chung cho mọi tình huống.
+
+⸻
+
+PART IV — DETAILED PAGE REQUIREMENTS
+
+12. OVERVIEW MODULE
+
+SCR-OV-001 — Financial Overview
+
+Priority: P0
+Template: Dashboard
+Primary User: Business Owner, Finance Manager, Store Manager
+
+12.1 Purpose
+
+Giúp người dùng nắm bắt tình hình tài chính tổng thể của doanh nghiệp trong một màn hình.
+
+Đây là trang mặc định sau khi đăng nhập nếu người dùng đã hoàn thành onboarding.
+
+12.2 Header
+
+* Title: Financial Overview.
+* Description: Tổng quan tình hình tài chính trong kỳ.
+* Date Range Selector.
+* Business/Store Context.
+* Compare With.
+* Export.
+* Quick Create.
+
+12.3 KPI Cards
+
+Bộ KPI đề xuất:
+
+KPI	Definition
+Gross Revenue	Tổng doanh thu trước giảm trừ
+Net Revenue	Doanh thu sau giảm trừ
+Total Expenses	Tổng chi phí được ghi nhận theo basis đang chọn
+Gross Profit	Net Revenue - COGS
+Operating Profit	Gross Profit - Operating Expenses
+Cash Balance	Số dư tiền tại thời điểm cuối kỳ hoặc hiện tại
+Receivables	Tổng khoản phải thu còn mở
+Payables	Tổng khoản phải trả còn mở
+
+Không cần hiển thị tất cả KPI trên cùng một hàng. Sắp xếp theo hierarchy và độ quan trọng.
+
+KPI mặc định:
+
+* Net Revenue.
+* Total Expenses.
+* Operating Profit.
+* Cash Balance.
+
+Các KPI bổ sung có thể xuất hiện theo cấu hình hoặc chế độ xem.
+
+12.4 Financial Perspective
+
+Người dùng phải phân biệt được:
+
+* Accrual View.
+* Cash View.
+
+Accrual View hiển thị các chỉ số doanh thu và chi phí theo thời điểm ghi nhận.
+
+Cash View hiển thị các chỉ số theo dòng tiền thực tế.
+
+Không được gắn nhãn Cash View là một bản P&L kế toán.
+
+12.5 Charts
+
+Chart A — Revenue & Expense Trend
+
+* Line hoặc grouped bar.
+* Series: Revenue, Expense.
+* Grouping: Day, Week, Month.
+* Cho phép chọn metric và period.
+
+Chart B — Profit Trend
+
+* Line/Area.
+* Gross Profit hoặc Operating Profit.
+* Có period comparison.
+
+Chart C — Expense Composition
+
+* Donut hoặc horizontal bar.
+* Group by Expense Category.
+* Hiển thị Top categories và Others.
+
+Chart D — Cash Flow Trend
+
+* Cash Inflow.
+* Cash Outflow.
+* Net Cash Flow.
+
+12.6 Attention Section
+
+Hiển thị các cảnh báo cần xử lý:
+
+* Receivables overdue.
+* Payables due soon.
+* Low cash balance.
+* Pending approvals.
+* Missing transaction information.
+* Negative inventory nếu inventory được bật.
+
+Các cảnh báo phải có điều kiện kích hoạt cụ thể, không tạo cảnh báo chỉ dựa trên phán đoán UI.
+
+12.7 Recent Transactions
+
+Table columns:
+
+* Date.
+* Reference.
+* Type.
+* Description.
+* Category.
+* Amount.
+* Payment Status.
+* Financial Status.
+
+Click row để mở Detail.
+
+12.8 Quick Actions
+
+* Create Revenue.
+* Create Expense.
+* Record Collection.
+* Record Payment.
+* Transfer Funds.
+* View Reports.
+
+12.9 Acceptance Criteria
+
+* KPI thay đổi theo period và scope.
+* Accrual và Cash View có nhãn rõ.
+* Chart và KPI dùng cùng metric definitions.
+* Click KPI hoặc chart có thể drill-down.
+* Không hiển thị giá trị null thành zero.
+* Recent Transactions có điều hướng tới đúng detail.
+* Các cảnh báo không hiển thị dữ liệu ngoài quyền truy cập.
+
+SCR-OV-002 — Financial Health
+
+Priority: P1
+Template: Analytics
+
+Purpose: Phân tích sức khỏe tài chính theo nhiều nhóm chỉ số.
+
+Sections:
+
+1. Liquidity.
+2. Profitability.
+3. Cash Position.
+4. Receivables Health.
+5. Payables Health.
+6. Cost Efficiency.
+7. Financial Risks.
+
+Metrics đề xuất:
+
+* Current Cash Balance.
+* Net Cash Flow.
+* Current Ratio khi đủ dữ liệu.
+* Receivables Aging.
+* Payables Aging.
+* Gross Margin.
+* Operating Margin.
+* Contribution Margin Ratio.
+
+Mỗi ratio phải có:
+
+* Formula.
+* Unit.
+* Reporting period.
+* Required data.
+* Availability state.
+
+Không tính các tỷ lệ yêu cầu dữ liệu mà hệ thống chưa có đủ.
+
+SCR-OV-003 — Business Activity
+
+Priority: P1
+Template: Dashboard
+
+Sections:
+
+* Recent Financial Events.
+* Transactions Created.
+* Transactions Awaiting Approval.
+* Recently Posted Transactions.
+* Recent Configuration Changes.
+* Activity by User.
+
+Mục tiêu: cung cấp operational visibility, không thay thế Audit Log.
+
+⸻
+
+13. REVENUE MODULE
+
+SCR-REV-001 — Revenue Transactions
+
+Priority: P0
+Template: List
+
+Purpose
+
+Quản lý danh sách các giao dịch doanh thu.
+
+Header
+
+* Revenue.
+* Description.
+* Create Revenue.
+* Export.
+
+Summary Cards
+
+* Gross Revenue.
+* Discounts.
+* Returns.
+* Net Revenue.
+* Collected Amount.
+* Outstanding Amount.
+
+Các summary phải sử dụng cùng filter và reporting basis được công bố.
+
+Filters
+
+* Date Range.
+* Revenue Category.
+* Channel.
+* Customer.
+* Branch.
+* Payment Status.
+* Financial Status.
+* Amount Range.
+
+Table Columns
+
+Column	Description
+Date	Transaction Date
+Reference	Mã giao dịch
+Description	Nội dung
+Customer	Khách hàng
+Category	Nhóm doanh thu
+Channel	Kênh
+Gross Amount	Doanh thu gộp
+Net Amount	Doanh thu thuần
+Collected	Đã thu
+Outstanding	Còn phải thu
+Status	Trạng thái
+
+Row Actions
+
+* View.
+* Edit Draft.
+* Submit for Approval.
+* Record Collection.
+* Duplicate.
+* Reverse, nếu được phép.
+
+Không cho phép chỉnh sửa trực tiếp giao dịch đã Posted theo cách làm mất lịch sử.
+
+Acceptance Criteria
+
+* Filter hoạt động đồng nhất với summary.
+* Hỗ trợ sorting và pagination.
+* Phân biệt Gross Revenue và Net Revenue.
+* Phân biệt Net Revenue và Collected Amount.
+* Có trạng thái Draft, Pending Approval, Posted và Reversed.
+* Có Empty State hướng dẫn tạo giao dịch đầu tiên.
+
+SCR-REV-002 — Create Revenue
+
+Priority: P0
+Template: Create/Edit
+
+Purpose
+
+Cho phép ghi nhận một sự kiện doanh thu.
+
+Form Sections
+
+A. Basic Information
+
+* Transaction Date.
+* Description.
+* Customer (optional).
+* Revenue Category.
+* Revenue Channel.
+* Business Scope.
+* Reference Number.
+
+B. Revenue Details
+
+* Item/Service Description.
+* Quantity.
+* Unit Price.
+* Discount Type.
+* Discount Value.
+* Gross Amount.
+* Net Amount.
+
+Có thể hỗ trợ nhiều line items khi domain model và MVP scope cho phép.
+
+C. Recognition Information
+
+* Recognition Date.
+* Recognition Basis.
+* Related Period.
+
+Các trường có thể được ẩn hoặc tự động điền theo policy.
+
+D. Payment Information
+
+* Payment Status.
+* Payment Method.
+* Financial Account.
+* Amount Collected.
+* Collection Date.
+
+Nếu ghi nhận doanh thu chưa thu tiền, cho phép tạo receivable.
+
+E. Additional Information
+
+* Notes.
+* Attachments.
+* Internal Reference.
+
+Context Panel
+
+Financial Impact Preview:
+
+* Gross Revenue.
+* Discount.
+* Returns/Adjustments nếu có.
+* Net Revenue.
+* Amount Collected.
+* Outstanding Receivable.
+
+Footer Actions
+
+* Cancel.
+* Save Draft.
+* Submit for Approval.
+* Post, nếu user có quyền và policy cho phép.
+
+Validation
+
+* Transaction Date hợp lệ.
+* Recognition Date hợp lệ theo policy.
+* Amount không âm nếu không phải adjustment/refund.
+* Currency phải phù hợp.
+* Category phải active tại thời điểm ghi nhận.
+* Financial Account bắt buộc khi có collection.
+* Không ghi nhận collection lớn hơn số phải thu nếu chưa có cơ chế overpayment/unapplied credit.
+* Không cho phép submit khi dữ liệu bắt buộc còn thiếu.
+
+Acceptance Criteria
+
+* Preview cập nhật theo dữ liệu nhập.
+* Save Draft không tạo cash movement.
+* Revenue và collection được xử lý độc lập.
+* Tạo receivable khi có outstanding balance.
+* UI phản ánh đúng approval policy.
+* Khi submit thành công, điều hướng đến Detail hoặc trạng thái xác nhận phù hợp.
+
+SCR-REV-003 — Revenue Detail
+
+Priority: P0
+Template: Detail
+
+Sections:
+
+1. Header: Reference, Amount, Status.
+2. Revenue Information.
+3. Revenue Line Items.
+4. Financial Breakdown.
+5. Collection Summary.
+6. Receivable Information.
+7. Related Payments.
+8. Attachments.
+9. Activity Timeline.
+10. Audit Information.
+
+Actions:
+
+* Edit Draft.
+* Submit.
+* Approve.
+* Record Collection.
+* Reverse.
+* Download/Print.
+
+Action phải được kiểm tra theo permission, status và financial period.
+
+SCR-REV-004 — Revenue Categories
+
+Priority: P0
+Template: Configuration/List
+
+Columns:
+
+* Name.
+* Code.
+* Parent Category.
+* Description.
+* Status.
+* Inheritance Scope.
+* Effective Date.
+* Last Updated.
+
+Actions:
+
+* Create Category.
+* Edit.
+* Deactivate.
+* View History.
+* Manage Override.
+
+Không xóa cứng category đã được sử dụng trong giao dịch.
+
+SCR-REV-005 — Revenue Channels
+
+Priority: P1
+
+Quản lý nguồn doanh thu như:
+
+* Direct Sales.
+* Online.
+* Marketplace.
+* Retail Store.
+* Service.
+* Other.
+
+Fields:
+
+* Name.
+* Code.
+* Description.
+* Status.
+* Default Fee Policy.
+* Scope.
+
+Các kênh chỉ là phân loại. Không tự động kết luận doanh thu đã được thu tiền hoặc đã được settlement.
+
+⸻
+
+14. EXPENSE MODULE
+
+SCR-EXP-001 — Expense Transactions
+
+Priority: P0
+Template: List
+
+Summary:
+
+* Total Expenses.
+* Fixed Costs.
+* Variable Costs.
+* Semi-variable Costs.
+* Paid Amount.
+* Outstanding Payables.
+
+Table columns:
+
+* Date.
+* Reference.
+* Description.
+* Vendor.
+* Category.
+* Cost Behavior.
+* Amount.
+* Paid.
+* Outstanding.
+* Status.
+
+Filters:
+
+* Date.
+* Category.
+* Vendor.
+* Branch.
+* Department.
+* Cost Behavior.
+* Payment Status.
+* Financial Status.
+
+Expense phải được phân tích theo Recognition Date khi xem Accrual Expense Reports.
+
+SCR-EXP-002 — Create Expense
+
+Priority: P0
+Template: Create/Edit
+
+Form Sections
+
+A. Basic Information
+
+* Expense Date.
+* Description.
+* Vendor.
+* Reference Number.
+* Branch.
+* Department/Project.
+
+B. Expense Classification
+
+* Expense Category.
+* Cost Behavior: Fixed / Variable / Semi-variable.
+* Expense Type.
+* Recurrence (optional).
+* Tax Treatment (when enabled).
+
+C. Financial Information
+
+* Amount.
+* Currency.
+* Recognition Date.
+* Expense Period.
+* Notes.
+
+D. Payment Information
+
+* Payment Status.
+* Payment Method.
+* Financial Account.
+* Amount Paid.
+* Payment Date.
+
+E. Attachments
+
+* Receipt.
+* Invoice Reference.
+* Supporting Documents.
+
+Financial Impact Preview
+
+* Expense Amount.
+* Tax Amount (if applicable).
+* Total Payable.
+* Paid Amount.
+* Outstanding Payable.
+
+Business Rules
+
+* Expense recognition và payment là hai sự kiện độc lập.
+* Expense chưa thanh toán vẫn có thể được ghi nhận và tạo payable.
+* Prepaid expenses phải có cách phân bổ theo policy.
+* Fixed/Variable/Semi-variable độc lập với recurrence.
+* Recurring schedule không tự động biến thành actual expense nếu chưa được xác nhận hoặc ghi nhận theo policy.
+
+SCR-EXP-003 — Expense Detail
+
+Sections:
+
+* Header and Status.
+* Basic Information.
+* Expense Classification.
+* Financial Breakdown.
+* Payment Summary.
+* Payable Details.
+* Attachments.
+* Related Transactions.
+* Activity Timeline.
+* Audit History.
+
+Actions:
+
+* Edit Draft.
+* Submit.
+* Approve.
+* Record Payment.
+* Reverse.
+* Download/Print.
+
+SCR-EXP-004 — Expense Categories
+
+Fields:
+
+* Category Name.
+* Code.
+* Parent Category.
+* Cost Behavior Default.
+* Description.
+* Status.
+* Scope.
+* Effective Date.
+
+Hỗ trợ kế thừa và override theo Business → Store/Branch.
+
+SCR-EXP-005 — Recurring Expenses
+
+Purpose: Quản lý các lịch chi phí định kỳ.
+
+Table:
+
+* Name.
+* Category.
+* Amount/Expected Amount.
+* Frequency.
+* Start Date.
+* End Date.
+* Next Due Date.
+* Scope.
+* Status.
+
+Actions:
+
+* Create Schedule.
+* Pause.
+* Resume.
+* Edit.
+* Cancel.
+* Generate Draft Expense.
+
+Recurrence options:
+
+* Daily.
+* Weekly.
+* Monthly.
+* Quarterly.
+* Yearly.
+* Custom, nếu được hỗ trợ.
+
+Phải phân biệt Expected Expense, Draft Expense và Posted Expense.
+
+⸻
+
+15. FINANCE MODULE
+
+SCR-FIN-001 — Financial Accounts
+
+Priority: P0
+Template: List
+
+Purpose: Quản lý các tài khoản tiền và tài khoản tài chính mà doanh nghiệp theo dõi.
+
+Account types:
+
+* Cash.
+* Bank.
+* E-wallet.
+* Other supported financial accounts.
+
+Summary:
+
+* Total Cash Balance.
+* Total Bank Balance.
+* Total Account Balance.
+
+Table:
+
+* Account Name.
+* Account Type.
+* Account Number (masked where appropriate).
+* Currency.
+* Current Balance.
+* Status.
+* Last Activity.
+
+Actions:
+
+* Create Account.
+* View Detail.
+* Edit.
+* Deactivate.
+* Reconcile.
+
+Không được cộng gộp các số dư khác currency như thể cùng một đơn vị tiền.
+
+SCR-FIN-002 — Account Detail
+
+Sections:
+
+* Account Overview.
+* Current Balance.
+* Opening Balance.
+* Transaction History.
+* Cash Inflows.
+* Cash Outflows.
+* Transfers.
+* Reconciliation Status.
+* Audit History.
+
+Filters:
+
+* Date Range.
+* Transaction Type.
+* Direction.
+* Status.
+
+Balance phải dựa trên dữ liệu đã được ghi nhận hợp lệ, không tự tính từ các draft transaction.
+
+SCR-FIN-003 — Payments
+
+Priority: P0
+Template: List
+
+Purpose: Quản lý các sự kiện thanh toán và thu tiền thực tế.
+
+Filters:
+
+* Date.
+* Direction: Inflow / Outflow.
+* Payment Method.
+* Financial Account.
+* Related Entity.
+* Status.
+* Amount Range.
+
+Table:
+
+* Payment Date.
+* Reference.
+* Direction.
+* Description.
+* Related Revenue/Expense.
+* Account.
+* Amount.
+* Method.
+* Status.
+
+Không đồng nhất Payment Register với Revenue hoặc Expense Register.
+
+SCR-FIN-004 — Payment Detail
+
+Sections:
+
+* Payment Header.
+* Amount.
+* Payment Date.
+* Account.
+* Payment Method.
+* Related Receivable/Payable.
+* Allocation Details.
+* Unapplied Amount.
+* Activity Timeline.
+* Audit History.
+
+Actions:
+
+* View Related Transaction.
+* View Allocations.
+* Reverse Payment, nếu được phép.
+
+SCR-FIN-005 — Create Payment
+
+Priority: P0
+
+Fields:
+
+* Payment Direction.
+* Payment Date.
+* Financial Account.
+* Payment Method.
+* Amount.
+* Related Receivable/Payable.
+* Allocation Amount.
+* Reference.
+* Notes.
+
+Support:
+
+* Partial Payment.
+* Multiple Allocation, nếu domain model hỗ trợ.
+* Unapplied Credit.
+* Overpayment Handling.
+
+Validation:
+
+* Amount phải lớn hơn zero.
+* Account phải active.
+* Allocation không được vượt quá số dư có thể phân bổ nếu không có cơ chế overpayment.
+* Không làm thay đổi lịch sử payment cũ khi ghi nhận payment mới.
+
+SCR-FIN-006 — Receivables
+
+Priority: P0
+Template: List
+
+Summary:
+
+* Total Outstanding.
+* Not Yet Due.
+* Overdue.
+* Partially Settled.
+* Collected This Period.
+
+Aging buckets:
+
+* Current.
+* 1–30 Days.
+* 31–60 Days.
+* 61–90 Days.
+* Over 90 Days.
+
+Table:
+
+* Reference.
+* Customer.
+* Original Amount.
+* Collected Amount.
+* Outstanding.
+* Due Date.
+* Days Overdue.
+* Status.
+
+Actions:
+
+* View Detail.
+* Record Collection.
+* View Related Revenue.
+* Export.
+
+SCR-FIN-007 — Receivable Detail
+
+Sections:
+
+* Receivable Overview.
+* Original Amount.
+* Outstanding Balance.
+* Due Date.
+* Related Revenue.
+* Collection History.
+* Allocation Details.
+* Adjustments.
+* Activity Timeline.
+
+Actions:
+
+* Record Collection.
+* Adjust, with permission and reason.
+* Write Off, if policy allows.
+* View Original Revenue.
+
+SCR-FIN-008 — Payables
+
+Priority: P0
+Template: List
+
+Summary:
+
+* Total Outstanding.
+* Due Soon.
+* Overdue.
+* Paid This Period.
+
+Aging buckets:
+
+* Not Yet Due.
+* 1–30 Days.
+* 31–60 Days.
+* 61–90 Days.
+* Over 90 Days.
+
+Table:
+
+* Reference.
+* Vendor.
+* Original Amount.
+* Paid Amount.
+* Outstanding.
+* Due Date.
+* Status.
+
+Actions:
+
+* View Detail.
+* Record Payment.
+* View Related Expense.
+* Export.
+
+SCR-FIN-009 — Payable Detail
+
+Sections:
+
+* Payable Overview.
+* Original Amount.
+* Outstanding.
+* Due Date.
+* Related Expense.
+* Payment History.
+* Adjustments.
+* Activity Timeline.
+
+Actions:
+
+* Record Payment.
+* Adjust.
+* Dispute.
+* Write Off, if policy allows.
+
+SCR-FIN-010 — Transfers
+
+Priority: P1
+
+Purpose: Quản lý điều chuyển tiền giữa các tài khoản.
+
+Fields:
+
+* Source Account.
+* Destination Account.
+* Transfer Date.
+* Amount.
+* Currency.
+* Transfer Fee.
+* Reference.
+* Notes.
+
+UI must show:
+
+* Amount leaving source account.
+* Amount entering destination account.
+* Transfer Fee separately.
+
+Internal transfer không được tính là revenue hoặc expense. Transfer fee có thể được ghi nhận thành expense theo policy.
+
+SCR-FIN-011 — Reconciliation
+
+Priority: P1
+
+Purpose: Đối chiếu số liệu tài khoản với nguồn dữ liệu bên ngoài hoặc statement.
+
+Sections:
+
+* Account Selection.
+* Statement Period.
+* Statement Balance.
+* System Balance.
+* Difference.
+* Matched Transactions.
+* Unmatched Transactions.
+* Adjustment Candidates.
+
+Actions:
+
+* Import Statement.
+* Match.
+* Unmatch.
+* Mark Reconciled.
+* Create Adjustment.
+
+Không tự động điều chỉnh số dư mà không có xác nhận và audit history.
+
+SCR-FIN-012 — Assets & Liabilities
+
+Priority: P1
+
+Overview sections:
+
+* Assets.
+* Loans.
+* Liabilities.
+* Owner Equity (management tracking).
+
+Tables:
+
+* Asset Name.
+* Type.
+* Acquisition Date.
+* Original Value.
+* Current Book Value (if supported).
+* Status.
+
+Loan table:
+
+* Loan Reference.
+* Lender.
+* Principal Outstanding.
+* Interest Terms.
+* Next Due Date.
+
+Màn hình này là management tracking, không được tự nhận là báo cáo bảng cân đối kế toán đầy đủ khi dữ liệu chưa đầy đủ.
+
+⸻
+
+16. INVENTORY MODULE
+
+SCR-INV-001 — Inventory Overview
+
+Priority: P1
+
+KPIs:
+
+* Total Inventory Quantity.
+* Inventory Cost Value.
+* Inventory Items.
+* Low Stock Items.
+* Inventory Adjustments.
+* COGS This Period.
+
+Charts:
+
+* Inventory Value Trend.
+* COGS Trend.
+* Stock by Category.
+
+SCR-INV-002 — Products & Items
+
+Table:
+
+* SKU.
+* Product Name.
+* Category.
+* Unit.
+* Current Quantity.
+* Unit Cost.
+* Inventory Value.
+* Status.
+
+Actions:
+
+* Create Item.
+* Edit.
+* View Detail.
+* Deactivate.
+
+SCR-INV-003 — Inventory Transactions
+
+Transaction types:
+
+* Purchase/Receipt.
+* Sale/Issue.
+* Return.
+* Stock Adjustment.
+* Write-off.
+* Cost Adjustment.
+
+Table:
+
+* Date.
+* Reference.
+* Item.
+* Transaction Type.
+* Quantity In.
+* Quantity Out.
+* Unit Cost.
+* Total Cost.
+* Status.
+
+SCR-INV-004 — Inventory Detail
+
+Sections:
+
+* Product Information.
+* Current Stock.
+* Cost Information.
+* Stock Movement.
+* Related Revenue.
+* Related Purchase/Expense.
+* COGS History.
+* Audit History.
+
+MVP inventory valuation phải tuân thủ đúng phạm vi đã chọn. Nếu chưa triển khai FIFO hoặc Weighted Average, không hiển thị như thể hệ thống đã có định giá tồn kho hoàn chỉnh.
+
+⸻
+
+17. PLANNING MODULE
+
+SCR-PLN-001 — Budget Overview
+
+Priority: P1
+
+KPIs:
+
+* Total Budget.
+* Actual Spending.
+* Remaining Budget.
+* Budget Utilization.
+* Over Budget Items.
+
+Charts:
+
+* Budget vs Actual.
+* Monthly Budget Trend.
+* Spending by Category.
+
+SCR-PLN-002 — Budgets
+
+Table:
+
+* Budget Name.
+* Period.
+* Scope.
+* Budget Amount.
+* Actual Amount.
+* Remaining.
+* Utilization.
+* Status.
+
+Actions:
+
+* Create Budget.
+* View Detail.
+* Edit Draft.
+* Archive.
+
+SCR-PLN-003 — Create/Edit Budget
+
+Fields:
+
+* Budget Name.
+* Period.
+* Business Scope.
+* Category.
+* Budget Amount.
+* Department/Project.
+* Notes.
+
+Support:
+
+* Category-level budgets.
+* Branch-level budgets.
+* Department-level budgets when enabled.
+* Monthly or annual planning.
+
+Validation:
+
+* Budget amount hợp lệ.
+* Period hợp lệ.
+* Không tạo budget trùng phạm vi/kỳ nếu policy không cho phép.
+* Thay đổi budget đã được sử dụng phải lưu lịch sử.
+
+SCR-PLN-004 — Budget Detail
+
+Sections:
+
+* Budget Summary.
+* Budget Breakdown.
+* Actual Spending.
+* Variance.
+* Historical Changes.
+* Related Transactions.
+
+SCR-PLN-005 — Financial Forecast
+
+Priority: P2
+
+Sections:
+
+* Revenue Forecast.
+* Expense Forecast.
+* Profit Forecast.
+* Cash Forecast.
+* Scenario Comparison.
+
+Forecast phải phân biệt rõ:
+
+* Actual.
+* Forecast.
+* Scenario.
+* Assumption.
+
+Không trình bày forecast như số liệu đã thực tế xảy ra.
+
+⸻
+
+18. REPORTS & ANALYTICS MODULE
+
+Common Analytics Requirements
+
+Tất cả report pages phải dùng chung:
+
+* Page Header.
+* Reporting Period.
+* Time Granularity.
+* Comparison.
+* Business Scope.
+* Basis Selection when applicable.
+* Export.
+* KPI Summary.
+* Charts.
+* Detail Table.
+* Drill-down.
+
+Time granularities:
+
+* Year.
+* Quarter.
+* Month.
+* Week.
+* Day.
+* Custom.
+
+Period comparison:
+
+* Previous Period.
+* Previous Year.
+* Custom Comparison.
+
+Mọi report phải sử dụng metric definitions từ Financial Reporting & Analytics Specification.
+
+SCR-RPT-001 — Reports Overview
+
+Priority: P0
+
+Sections:
+
+* Financial Performance.
+* Revenue & Expense.
+* Profitability.
+* Cash Flow.
+* Receivables & Payables.
+* Financial Accounts.
+* Budget Performance.
+
+Display:
+
+* Report Cards.
+* Favorite Reports.
+* Recently Viewed Reports.
+* Quick Report Links.
+
+SCR-RPT-002 — Revenue Reports
+
+Priority: P0
+
+Reports:
+
+* Revenue Summary.
+* Revenue by Category.
+* Revenue by Channel.
+* Revenue by Branch.
+* Revenue by Customer.
+* Revenue Trend.
+* Collection Analysis.
+
+Charts:
+
+* Revenue Trend.
+* Revenue Composition.
+* Revenue by Channel.
+* Revenue Comparison.
+
+Table:
+
+* Period.
+* Gross Revenue.
+* Discounts.
+* Returns.
+* Net Revenue.
+* Collected.
+* Outstanding.
+
+Phải tách Revenue Recognition khỏi Collection.
+
+SCR-RPT-003 — Expense Reports
+
+Priority: P0
+
+Reports:
+
+* Expense Summary.
+* Expense by Category.
+* Expense by Vendor.
+* Expense by Branch.
+* Expense by Cost Behavior.
+* Recurring Expense Analysis.
+
+Charts:
+
+* Expense Trend.
+* Expense Composition.
+* Fixed vs Variable.
+* Expense by Branch.
+
+Table:
+
+* Category.
+* Fixed Cost.
+* Variable Cost.
+* Semi-variable Cost.
+* Total Expense.
+* Change vs Previous Period.
+
+SCR-RPT-004 — Profitability Reports
+
+Priority: P0
+
+Reports:
+
+* Profit & Loss.
+* Gross Profit.
+* Contribution Margin.
+* Break-even Analysis.
+* Profit by Branch.
+* Profit by Channel.
+* Profit by Product/Service.
+
+Charts:
+
+* P&L Trend.
+* Waterfall Profit Bridge.
+* Gross Margin Trend.
+* Contribution Margin Trend.
+* Profit by Branch.
+
+P&L hierarchy:
+
+1. Gross Revenue.
+2. Discounts.
+3. Returns.
+4. Net Revenue.
+5. COGS.
+6. Gross Profit.
+7. Operating Expenses.
+8. Operating Profit.
+9. Financial Income/Expense.
+10. Other Income/Expense.
+11. Profit Before Tax.
+12. Income Tax Expense.
+13. Net Profit.
+
+Các dòng không đủ dữ liệu phải được đánh dấu unavailable hoặc not tracked, không mặc định thành zero.
+
+Break-even chỉ hiển thị khi Contribution Margin Ratio hợp lệ và lớn hơn zero.
+
+SCR-RPT-005 — Cash Flow Reports
+
+Priority: P0
+
+Reports:
+
+* Cash Flow Summary.
+* Cash Inflow.
+* Cash Outflow.
+* Net Cash Flow.
+* Cash Flow by Category.
+* Cash Flow by Account.
+* Cash Forecast (P1).
+
+Charts:
+
+* Cash Inflow/Outflow Trend.
+* Net Cash Flow Trend.
+* Cash Movement by Account.
+* Cash Balance Trend.
+
+Table:
+
+* Date.
+* Opening Balance.
+* Cash Inflow.
+* Cash Outflow.
+* Net Cash Flow.
+* Closing Balance.
+
+Không tạo cash movement cho giao dịch chưa thanh toán.
+
+SCR-RPT-006 — Receivables & Payables Reports
+
+Priority: P0
+
+Reports:
+
+* AR Summary.
+* AR Aging.
+* Collection Analysis.
+* AP Summary.
+* AP Aging.
+* Payment Planning.
+
+Charts:
+
+* AR Aging.
+* AP Aging.
+* Collection Trend.
+* Payment Trend.
+
+Table phải có:
+
+* Original Amount.
+* Settled Amount.
+* Outstanding.
+* Due Date.
+* Aging Bucket.
+
+SCR-RPT-007 — Financial Account Reports
+
+Priority: P0
+
+Reports:
+
+* Account Summary.
+* Account Transaction Register.
+* Account Balance Trend.
+* Account Reconciliation.
+
+Charts:
+
+* Balance Trend.
+* Cash by Account.
+
+Không cộng nhiều currency nếu chưa có quy tắc quy đổi.
+
+SCR-RPT-008 — Tax & Fee Reports
+
+Priority: P1
+
+Reports:
+
+* Tax Summary.
+* Tax Obligation Detail.
+* Tax Payment.
+* Fee Analysis.
+* Fee by Channel.
+
+Phải phân biệt Tax và Fee.
+
+Các số liệu là management tracking, không được trình bày như tờ khai thuế hoặc số liệu kê khai chính thức.
+
+SCR-RPT-009 — Inventory & COGS Reports
+
+Priority: P1
+
+Reports:
+
+* Inventory Summary.
+* Inventory Value.
+* Stock Movement.
+* COGS Summary.
+* COGS by Product.
+* Stock Adjustment.
+
+Không hiển thị giá trị tồn kho chính xác nếu phương pháp định giá chưa được triển khai đầy đủ.
+
+SCR-RPT-010 — Custom Report Builder
+
+Priority: P2
+
+Capabilities:
+
+* Select Data Source.
+* Select Metrics.
+* Select Dimensions.
+* Apply Filters.
+* Choose Time Granularity.
+* Choose Visualization.
+* Save Report.
+* Export Report.
+
+Không cho phép người dùng tạo công thức thực thi tùy ý hoặc truy cập dữ liệu ngoài quyền.
+
+⸻
+
+19. ORGANIZATION MODULE
+
+SCR-ORG-001 — Business Profile
+
+Priority: P0
+
+Fields:
+
+* Business Name.
+* Business Code.
+* Business Type.
+* Industry.
+* Contact Information.
+* Address.
+* Base Currency.
+* Timezone.
+* Financial Calendar.
+* Default Reporting Basis.
+
+Một số thông tin có thể chỉ được thay đổi bởi Business Owner hoặc Admin.
+
+SCR-ORG-002 — Stores & Branches
+
+Priority: P1
+
+Table:
+
+* Store Name.
+* Code.
+* Address.
+* Manager.
+* Status.
+* Effective Date.
+
+Actions:
+
+* Create Store.
+* Edit.
+* Deactivate.
+* View Detail.
+
+SCR-ORG-003 — Store/Branch Detail
+
+Sections:
+
+* General Information.
+* Financial Scope.
+* Members.
+* Configuration Overrides.
+* Financial Overview.
+* Activity History.
+
+SCR-ORG-004 — Departments & Projects
+
+Priority: P2
+
+Fields:
+
+* Name.
+* Code.
+* Type.
+* Parent.
+* Scope.
+* Status.
+
+Dùng làm organizational dimensions để phân tích và phân bổ chi phí khi được bật.
+
+SCR-ORG-005 — Members & Roles
+
+Priority: P1
+
+Table:
+
+* Name.
+* Email.
+* Role.
+* Business Scope.
+* Store/Branch Scope.
+* Status.
+* Last Active.
+
+Actions:
+
+* Invite.
+* Assign Role.
+* Change Scope.
+* Suspend.
+* Revoke Access.
+
+Không hiển thị dữ liệu cá nhân nhạy cảm vượt quá nhu cầu quản trị.
+
+⸻
+
+20. APPROVALS MODULE
+
+SCR-APR-001 — Approval Center
+
+Priority: P1
+
+Sections:
+
+* Pending My Approval.
+* Submitted by Me.
+* Recently Approved.
+* Rejected.
+* Overdue Approvals.
+
+Table:
+
+* Reference.
+* Transaction Type.
+* Submitted By.
+* Amount.
+* Submitted Date.
+* Approval Level.
+* Status.
+
+Filters:
+
+* Transaction Type.
+* Status.
+* Date.
+* Submitter.
+* Amount Range.
+
+SCR-APR-002 — Approval Detail
+
+Sections:
+
+* Transaction Summary.
+* Financial Impact.
+* Supporting Information.
+* Approval History.
+* Comments.
+* Audit Trail.
+
+Actions:
+
+* Approve.
+* Reject.
+* Request Changes.
+* Add Comment.
+
+Confirmation required for material approval actions.
+
+SCR-APR-003 — Approval Rules
+
+Fields:
+
+* Rule Name.
+* Transaction Type.
+* Threshold.
+* Scope.
+* Approval Levels.
+* Assigned Roles.
+* Effective Date.
+* Status.
+
+Rules phải hỗ trợ kế thừa và override theo configuration hierarchy khi policy cho phép.
+
+⸻
+
+21. SETTINGS MODULE
+
+SCR-SET-001 — Settings Overview
+
+Priority: P0
+
+Sections:
+
+* Business Profile.
+* Financial Configuration.
+* Financial Categories.
+* Financial Accounts.
+* Payment Methods.
+* Tax & Fee.
+* Inventory.
+* Financial Periods.
+* Permissions.
+* Audit Log.
+
+Hiển thị các mục cấu hình đã hoàn thành, còn thiếu và cảnh báo cấu hình.
+
+SCR-SET-002 — Financial Configuration
+
+Priority: P0
+
+Đây là màn hình quan trọng quản lý configuration hierarchy.
+
+Hierarchy:
+
+System → Business → Store/Branch.
+
+UI cần thể hiện:
+
+* Current Effective Value.
+* Inherited From.
+* Local Override.
+* Default Value.
+* Effective Date.
+* Version.
+* Status.
+* Change History.
+
+Actions:
+
+* View Effective Configuration.
+* Override.
+* Restore Inherited Value.
+* View Parent Configuration.
+* View Version History.
+
+Không được để người dùng nhầm lẫn giá trị đang kế thừa và giá trị đã override.
+
+SCR-SET-003 — Financial Categories
+
+Quản lý:
+
+* Revenue Categories.
+* Expense Categories.
+* Adjustment Categories.
+* Other Financial Classifications.
+
+Hỗ trợ:
+
+* Parent/Child.
+* Active/Inactive.
+* Effective Date.
+* Scope.
+* Inheritance.
+* Usage Reference.
+
+SCR-SET-004 — Financial Accounts Settings
+
+Fields:
+
+* Account Type.
+* Account Naming Rules.
+* Default Account.
+* Opening Balance Policy.
+* Currency.
+* Status.
+
+Không cho phép cấu hình phá vỡ financial integrity rules.
+
+SCR-SET-005 — Payment Methods
+
+Methods:
+
+* Cash.
+* Bank Transfer.
+* Card.
+* E-wallet.
+* Other.
+
+Fields:
+
+* Name.
+* Code.
+* Type.
+* Fee Policy.
+* Status.
+* Scope.
+
+SCR-SET-006 — Tax Configuration
+
+Fields:
+
+* Tax Type.
+* Tax Method.
+* Tax Rate or Rule Reference.
+* Effective Date.
+* Scope.
+* Status.
+
+Không cung cấp chức năng khai hoặc nộp thuế chính thức trong phạm vi hiện tại.
+
+SCR-SET-007 — Fee Configuration
+
+Fields:
+
+* Fee Name.
+* Fee Type.
+* Calculation Method.
+* Rate/Fixed Amount.
+* Channel.
+* Recognition Treatment.
+* Effective Date.
+
+SCR-SET-008 — Inventory Configuration
+
+Fields:
+
+* Costing Method.
+* Negative Stock Policy.
+* Stock Adjustment Policy.
+* Unit of Measure.
+* Effective Date.
+
+Chỉ hiển thị các phương pháp thực sự được hệ thống hỗ trợ.
+
+SCR-SET-009 — Financial Periods
+
+Fields:
+
+* Fiscal Year.
+* Period Start.
+* Period End.
+* Timezone.
+* Closing Status.
+* Closed By.
+* Closed At.
+
+Actions:
+
+* Close Period.
+* Reopen Period, with permission.
+* View Closing Checklist.
+* View Adjustment History.
+
+SCR-SET-010 — Notifications
+
+Settings:
+
+* Notification Types.
+* In-app Notifications.
+* Email Notifications.
+* Budget Alerts.
+* Overdue Receivables.
+* Due Payables.
+* Approval Notifications.
+
+SCR-SET-011 — Audit Log
+
+Table:
+
+* Timestamp.
+* User.
+* Action.
+* Entity.
+* Entity Reference.
+* Scope.
+* Changed Fields.
+* Result.
+
+Detail view phải thể hiện:
+
+* Before Value.
+* After Value.
+* Change Reason.
+* Actor.
+* Timestamp.
+* Related Entity.
+
+Audit Log phải read-only đối với người dùng thông thường.
+
+SCR-SET-012 — Import & Export
+
+Sections:
+
+* Import Transactions.
+* Import Accounts.
+* Import Categories.
+* Export Financial Data.
+* Import History.
+* Export History.
+
+Import flow:
+
+1. Upload File.
+2. Select Data Type.
+3. Map Columns.
+4. Validate.
+5. Preview.
+6. Confirm Import.
+7. View Results.
+
+Không tự động import các dòng chưa được xác thực.
+
+⸻
+
+PART V — GLOBAL UTILITY REQUIREMENTS
+
+22. Global Search
+
+Searchable entities:
+
+* Revenue Transactions.
+* Expense Transactions.
+* Payments.
+* Receivables.
+* Payables.
+* Financial Accounts.
+* Customers.
+* Vendors.
+* Products.
+* Reports.
+
+Search results phải tôn trọng business scope và permission.
+
+23. Notifications Center
+
+Notification categories:
+
+* Financial Alerts.
+* Approval Requests.
+* Receivable Reminders.
+* Payable Reminders.
+* Budget Alerts.
+* System Notifications.
+
+Interactions:
+
+* Mark as Read.
+* Mark All as Read.
+* Open Related Entity.
+* Filter by Type.
+* Filter by Status.
+
+24. User Profile
+
+Sections:
+
+* Personal Information.
+* Security.
+* Language.
+* Timezone Preference.
+* Notification Preferences.
+* Active Sessions (when supported).
+
+25. System Pages
+
+Các trang hệ thống phải có:
+
+* Clear Error Message.
+* Suggested Recovery Action.
+* Return to Dashboard.
+* Retry when applicable.
+
+Không hiển thị technical stack trace cho end users.
+
+⸻
+
+PART VI — SHARED INTERACTION SPECIFICATIONS
+
+26. Create Transaction Flow
+
+Dùng chung pattern cho Revenue và Expense.
+
+Open Create Form
+       |
+       v
+Enter Basic Information
+       |
+       v
+Enter Financial Details
+       |
+       v
+Configure Payment Information
+       |
+       v
+Review Financial Impact
+       |
+       v
+Save Draft / Submit / Post
+       |
+       v
+Validate Permissions & Rules
+       |
+       v
+Success / Validation Errors
+       |
+       v
+Transaction Detail
+
+Yêu cầu:
+
+* Form phải giữ dữ liệu khi validation thất bại.
+* Có cảnh báo khi rời trang nếu dữ liệu chưa lưu.
+* Không submit lặp khi request đang xử lý.
+* Hiển thị lỗi tại đúng field hoặc section.
+* Với lỗi nghiệp vụ, giải thích nguyên nhân và cách xử lý.
+
+27. Record Collection Flow
+
+Open Receivable
+       |
+       v
+Record Collection
+       |
+       v
+Enter Payment Details
+       |
+       v
+Select Financial Account
+       |
+       v
+Confirm Allocation
+       |
+       v
+Validate Amount
+       |
+       v
+Post Payment
+       |
+       v
+Update Receivable Balance
+
+28. Record Payment Flow
+
+Tương tự collection flow nhưng dành cho Payable.
+
+Không gộp hai nghiệp vụ thành một form không phân biệt direction.
+
+29. Reversal Flow
+
+Open Posted Transaction
+       |
+       v
+Select Reverse
+       |
+       v
+Display Financial Impact
+       |
+       v
+Enter Reversal Reason
+       |
+       v
+Confirm
+       |
+       v
+Create Reversal Event
+       |
+       v
+Update Related Balances
+       |
+       v
+Preserve Original Record
+
+Không xóa hoặc ghi đè giao dịch đã Posted.
+
+30. Configuration Override Flow
+
+Open Configuration
+       |
+       v
+View Effective Value
+       |
+       v
+Identify Inherited Source
+       |
+       v
+Select Override
+       |
+       v
+Enter New Value
+       |
+       v
+Set Effective Date
+       |
+       v
+Validate Impact
+       |
+       v
+Confirm Change
+       |
+       v
+Create New Configuration Version
+
+Restore Inherited Value phải xóa override có hiệu lực tương ứng, không xóa lịch sử.
+
+⸻
+
+PART VII — RESPONSIVE PAGE REQUIREMENTS
+
+31. Desktop
+
+Desktop là môi trường làm việc chính.
+
+* Full sidebar.
+* Multi-column dashboard.
+* Full data tables.
+* Advanced filters.
+* Side panels.
+* Detailed financial breakdown.
+
+32. Tablet
+
+* Collapsible sidebar.
+* Responsive KPI grid.
+* Flexible form layout.
+* Table horizontal scrolling.
+* Compact chart legends.
+
+33. Mobile Web
+
+Mobile ưu tiên các hành động thường xuyên:
+
+* View Overview.
+* View Transactions.
+* Create Revenue.
+* Create Expense.
+* Record Collection.
+* Record Payment.
+* View Receivables.
+* View Payables.
+* Approve Transactions.
+* View Notifications.
+
+Yêu cầu:
+
+* Navigation tối ưu cho màn hình nhỏ.
+* Forms ưu tiên một cột.
+* Dialog có thể chuyển thành full-screen.
+* Tables có thể chuyển sang compact rows/cards nếu phù hợp.
+* Financial values phải dễ đọc.
+* Action buttons không được quá nhỏ.
+* Không bắt buộc hover để thực hiện thao tác.
+
+⸻
+
+PART VIII — PERMISSION & DATA VISIBILITY
+
+34. Permission Matrix
+
+Các nhóm quyền:
+
+* View.
+* Create.
+* Edit.
+* Submit.
+* Approve.
+* Post.
+* Reverse.
+* Export.
+* Configure.
+
+Ví dụ:
+
+Role	View	Create	Approve	Configure
+Business Owner	Yes	Yes	Yes	Yes
+Business Admin	Yes	Yes	Based on policy	Limited
+Accountant	Yes	Yes	Based on policy	Limited
+Store Manager	Scoped	Yes	Based on policy	No
+Finance Staff	Scoped	Yes	No	No
+Viewer	Yes	No	No	No
+
+Đây là permission baseline, không phải ma trận quyền cuối cùng.
+
+Quyền thực tế phải được kiểm soát bởi role, scope và policy.
+
+Ẩn button trên frontend không thay thế backend authorization.
+
+35. Data Visibility Rules
+
+* Chỉ hiển thị dữ liệu trong phạm vi được cấp quyền.
+* Branch-level user không được tự động xem dữ liệu branch khác.
+* Business-level user có thể xem dữ liệu tổng hợp theo quyền.
+* Sensitive financial actions phải kiểm tra quyền riêng.
+* Export phải áp dụng cùng data scope như màn hình.
+* Global Search không được trả về entity ngoài quyền truy cập.
+
+⸻
+
+PART IX — PAGE DATA & VISUALIZATION CONTRACT
+
+36. KPI Contract
+
+Mọi KPI phải xác định:
+
+Property	Description
+Metric ID	Unique identifier
+Label	Display name
+Definition	Business definition
+Formula	Calculation
+Unit	Currency, percentage, count, ratio
+Time Basis	Recognition, transaction, payment, snapshot
+Scope	Business/Store/Branch
+Comparison	Comparison logic
+Availability	Available, unavailable, not tracked
+Drill-down	Destination page
+
+Không tạo KPI chỉ vì có thể tính được một con số.
+
+37. Chart Contract
+
+Mỗi chart phải có:
+
+* Chart ID.
+* Chart Type.
+* Title.
+* Description.
+* Data Source.
+* Metric Definitions.
+* Dimensions.
+* Time Granularity.
+* Unit.
+* Legend.
+* Tooltip.
+* Drill-down Behavior.
+* Empty State.
+* Loading State.
+* Error State.
+
+Chart và table phải thống nhất dữ liệu và filter context.
+
+38. Table Contract
+
+Mỗi table phải xác định:
+
+* Table ID.
+* Data Source.
+* Columns.
+* Sortable Columns.
+* Filterable Fields.
+* Pagination.
+* Row Actions.
+* Bulk Actions.
+* Empty State.
+* Loading State.
+* Export Behavior.
+* Responsive Behavior.
+
+39. Financial Formatting
+
+Quy tắc:
+
+* Hiển thị currency code hoặc đơn vị tiền rõ ràng.
+* Không trộn các currency mà thiếu quy đổi.
+* Phân biệt zero, null, unavailable và not tracked.
+* Negative values có cách hiển thị thống nhất.
+* Percentage phải có denominator hợp lệ.
+* Large numbers có compact format khi phù hợp, nhưng vẫn có cách xem giá trị đầy đủ.
+* Không tự ý thay đổi rounding policy tại UI.
+
+⸻
+
+PART X — WIREFRAME & UI DESIGN HANDOFF
+
+40. Screen Design Deliverables
+
+Mỗi màn hình cần có các deliverables:
+
+1. Screen Overview.
+2. Layout Structure.
+3. Component Inventory.
+4. Data Requirements.
+5. Interaction Specification.
+6. UI States.
+7. Responsive Specification.
+8. Permission Rules.
+9. Navigation Mapping.
+10. Acceptance Criteria.
+
+41. Screen Specification Template
+
+Sử dụng template sau cho từng page trong các tài liệu wireframe tiếp theo.
+
+SCREEN ID:
+SCREEN NAME:
+MODULE:
+PRIORITY:
+PAGE TYPE:
+PRIMARY USER:
+1. PURPOSE
+2. USER GOALS
+3. ENTRY POINTS
+4. EXIT POINTS
+5. PAGE LAYOUT
+6. HEADER REQUIREMENTS
+7. KPI REQUIREMENTS
+8. CHART REQUIREMENTS
+9. TABLE REQUIREMENTS
+10. FORM REQUIREMENTS
+11. FILTER REQUIREMENTS
+12. ACTIONS & INTERACTIONS
+13. UI STATES
+14. VALIDATION RULES
+15. PERMISSIONS
+16. RESPONSIVE BEHAVIOR
+17. NAVIGATION
+18. DATA REQUIREMENTS
+19. ACCEPTANCE CRITERIA
+20. RELATED BUSINESS RULES
+
+42. Design Fidelity Levels
+
+Level 1 — Structural Wireframe
+
+Xác định:
+
+* Layout.
+* Sections.
+* Information hierarchy.
+* Components.
+* Navigation.
+
+Level 2 — Functional Wireframe
+
+Bổ sung:
+
+* Interactions.
+* Filters.
+* Actions.
+* State transitions.
+* Validation.
+
+Level 3 — High-Fidelity UI
+
+Bổ sung:
+
+* Actual Design Tokens.
+* Colors.
+* Typography.
+* Spacing.
+* Icons.
+* Charts.
+* Responsive behavior.
+* Visual states.
+
+Level 4 — Implementation-Ready Specification
+
+Bổ sung:
+
+* Component APIs.
+* Data contracts.
+* API integration requirements.
+* Permissions.
+* Acceptance tests.
+
+Không nên bỏ qua structural và functional wireframes để chuyển thẳng từ ý tưởng sang high-fidelity UI.
+
+⸻
+
+PART XI — MVP SCREEN SCOPE
+
+43. P0 — Core MVP Screens
+
+Các màn hình cần ưu tiên:
+
+Overview
+
+* Financial Overview.
+
+Revenue
+
+* Revenue Transactions.
+* Create Revenue.
+* Revenue Detail.
+* Revenue Categories.
+
+Expenses
+
+* Expense Transactions.
+* Create Expense.
+* Expense Detail.
+* Expense Categories.
+
+Finance
+
+* Financial Accounts.
+* Account Detail.
+* Payments.
+* Create Payment.
+* Payment Detail.
+* Receivables.
+* Receivable Detail.
+* Payables.
+* Payable Detail.
+
+Reports
+
+* Reports Overview.
+* Revenue Reports.
+* Expense Reports.
+* Profitability Reports.
+* Cash Flow Reports.
+* Receivables & Payables Reports.
+* Financial Account Reports.
+
+Organization & Settings
+
+* Business Profile.
+* Settings Overview.
+* Financial Configuration.
+* Financial Categories.
+* User Profile.
+
+Global
+
+* Access Denied.
+* Not Found.
+* System Error.
+
+44. P1 — Financial Control Screens
+
+* Financial Health.
+* Business Activity.
+* Revenue Channels.
+* Recurring Expenses.
+* Transfers.
+* Reconciliation.
+* Assets & Liabilities.
+* Inventory.
+* Budget.
+* Tax & Fee.
+* Store/Branch Management.
+* Members & Roles.
+* Approval Center.
+* Approval Rules.
+* Financial Periods.
+* Audit Log.
+* Import & Export.
+* Notifications.
+
+45. P2 — Advanced Management Screens
+
+* Financial Forecast.
+* Custom Report Builder.
+* Departments & Projects.
+* Advanced Inventory.
+* Advanced Reporting.
+* Advanced Scenario Planning.
+
+⸻
+
+PART XII — QUALITY ASSURANCE & ACCEPTANCE
+
+46. Screen-Level QA Checklist
+
+Mỗi màn hình trước khi được nghiệm thu phải đáp ứng:
+
+Structure
+
+* [ ]	Đúng IA.
+* [ ]	Đúng page template.
+* [ ]	Có title và description.
+* [ ]	Có primary action phù hợp.
+* [ ]	Có breadcrumb hoặc navigation context khi cần.
+
+Data
+
+* [ ]	KPI có định nghĩa.
+* [ ]	Table columns có ý nghĩa rõ ràng.
+* [ ]	Chart dùng đúng metric.
+* [ ]	Financial values được format chính xác.
+* [ ]	Có phân biệt zero/null/unavailable.
+* [ ]	Có drill-down phù hợp.
+
+Interaction
+
+* [ ]	Buttons hoạt động.
+* [ ]	Filters hoạt động.
+* [ ]	Search hoạt động.
+* [ ]	Table sorting/pagination hoạt động khi cần.
+* [ ]	Dialog/Drawer hoạt động.
+* [ ]	Validation có ý nghĩa.
+* [ ]	Có confirmation cho hành động quan trọng.
+
+States
+
+* [ ]	Loading.
+* [ ]	Success.
+* [ ]	Empty.
+* [ ]	Filtered Empty.
+* [ ]	Error.
+* [ ]	Permission Denied.
+* [ ]	Read-only.
+* [ ]	Submitting.
+
+Responsive
+
+* [ ]	Desktop.
+* [ ]	Tablet.
+* [ ]	Mobile.
+* [ ]	Không overflow ngoài ý muốn.
+* [ ]	Không mất thông tin quan trọng.
+
+Financial Integrity
+
+* [ ]	Không nhầm Revenue với Collection.
+* [ ]	Không nhầm Expense với Payment.
+* [ ]	Không nhầm Profit với Cash Flow.
+* [ ]	Accrual/Cash có nhãn rõ.
+* [ ]	Không sai trạng thái.
+* [ ]	Không tự ý làm tròn.
+* [ ]	Không phá vỡ lịch sử giao dịch.
+
+47. Definition of Done
+
+Một màn hình được coi là hoàn thành khi:
+
+* Có Page Requirements.
+* Có Wireframe.
+* Có component mapping.
+* Có data contract.
+* Có interaction specification.
+* Có đầy đủ UI states.
+* Có responsive specification.
+* Có permission specification.
+* Có acceptance criteria.
+* Được triển khai bằng Design System components.
+* Được kiểm thử.
+* Được Product/Design review.
+
+⸻
+
+PART XIII — RECOMMENDED SCREEN DESIGN SEQUENCE
+
+48. Design Order
+
+Không thiết kế theo thứ tự danh sách màn hình một cách máy móc. Nên thiết kế theo thứ tự xây dựng trải nghiệm và tái sử dụng component.
+
+Order	Screen	Reason
+1	Application Shell	Nền tảng cho mọi page
+2	Financial Overview	Định hình visual hierarchy
+3	Revenue Transactions	Chuẩn hóa list pattern
+4	Create Revenue	Chuẩn hóa form và financial preview
+5	Revenue Detail	Chuẩn hóa detail pattern
+6	Expense Transactions	Kiểm chứng khả năng tái sử dụng
+7	Create Expense	Mở rộng form patterns
+8	Expense Detail	Hoàn thiện transaction detail
+9	Financial Accounts	Chuẩn hóa account management
+10	Receivables	Chuẩn hóa aging và settlement
+11	Payables	Tái sử dụng receivable patterns
+12	Payments	Chuẩn hóa cash movement
+13	Reports Overview	Thiết lập report navigation
+14	Profitability Reports	Chuẩn hóa analytics
+15	Cash Flow Reports	Kiểm chứng cash perspective
+16	Remaining Reports	Mở rộng reporting
+17	Settings & Configuration	Hoàn thiện configuration experience
+18	P1/P2 Screens	Mở rộng sau MVP
+
+49. Immediate Next Deliverable
+
+Sau tài liệu này, cần xây dựng các tài liệu chi tiết theo từng nhóm:
+
+Document A — Application Shell & Global Navigation Wireframe Specification
+
+Chi tiết:
+
+* Desktop shell.
+* Sidebar.
+* Topbar.
+* Business Context Selector.
+* Breadcrumb.
+* Global Search.
+* Notifications.
+* Mobile navigation.
+
+Document B — Financial Overview Dashboard Wireframe Specification
+
+Chi tiết:
+
+* Layout.
+* KPI cards.
+* Accrual/Cash switch.
+* Charts.
+* Alerts.
+* Recent Transactions.
+* Quick Actions.
+* Responsive states.
+
+Document C — Transaction Management UI Specification
+
+Chi tiết:
+
+* Revenue List.
+* Create Revenue.
+* Revenue Detail.
+* Expense List.
+* Create Expense.
+* Expense Detail.
+* Shared form patterns.
+
+Document D — Finance & Payment UI Specification
+
+Chi tiết:
+
+* Accounts.
+* Payments.
+* Receivables.
+* Payables.
+* Collection.
+* Payment allocation.
+* Transfers.
+
+Document E — Reporting & Analytics UI Specification
+
+Chi tiết:
+
+* Report navigation.
+* Filters.
+* KPI layouts.
+* Chart layouts.
+* Drill-down.
+* Report tables.
+* Export.
+
+⸻
+
+FINAL PRODUCT DESIGN PRINCIPLE
+
+Business Financial OS must not feel like a collection of disconnected accounting pages.
+
+It should feel like one coherent financial management workspace.
+
+Every screen must help users understand their financial position, take the correct action, and trace the underlying data.
+
+The interface must remain simple enough for a small business owner while providing sufficient depth for professional financial management and analysis.
+
+One platform. One consistent Design System. One reliable financial picture across every business, store and branch.

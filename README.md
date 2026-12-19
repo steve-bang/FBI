@@ -20,3 +20,5 @@ Tài liệu UI/UX:
 - [04-Design-System-Specification.txt](docs/ux/04-Design-System-Specification.txt) – Design System Specification v1.0
 - [05-Design-Tokens-and-Component-Library.txt](docs/ux/05-Design-Tokens-and-Component-Library.txt) – Design Tokens & Component Library v1.0
 - [06-Design-System-Implementation-Blueprint.txt](docs/ux/06-Design-System-Implementation-Blueprint.txt) – Implementation Blueprint & AI Coding Agent Instructions v1.0
+- [07-Screen-Inventory-and-Page-Requirements.txt](docs/ux/07-Screen-Inventory-and-Page-Requirements.txt) – Screen Inventory & Page Requirements v1.0
+- [08-Application-Shell-and-Global-Navigation-Wireframe.txt](docs/ux/08-Application-Shell-and-Global-Navigation-Wireframe.txt) – Application Shell & Global Navigation Wireframe Spec (DOC-UI-001)

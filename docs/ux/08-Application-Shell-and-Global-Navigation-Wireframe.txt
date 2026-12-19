@@ -1,0 +1,1277 @@
+BUSINESS FINANCIAL OS
+
+DOCUMENT A — APPLICATION SHELL & GLOBAL NAVIGATION WIREFRAME SPECIFICATION
+
+Document ID: DOC-UI-001
+Version: 1.0
+Status: Design Baseline
+Platform: Web + Mobile Web
+Design Direction: Modern Enterprise SaaS
+Reference: Stripe-inspired visual language
+Related Documents:
+
+* Information Architecture & Sitemap Specification
+* Design Tokens & Component Library Specification
+* Screen Inventory & Page Requirements Specification
+* Business Rules & Financial Scenarios Specification
+
+⸻
+
+PART 1 — OBJECTIVES & DESIGN PRINCIPLES
+
+1. Purpose
+
+Định nghĩa cấu trúc và hành vi của Application Shell — lớp giao diện bao quanh tất cả màn hình trong Business Financial OS.
+
+Application Shell bao gồm:
+
+1. Main Sidebar.
+2. Topbar.
+3. Business Context Selector.
+4. Breadcrumb Navigation.
+5. Global Search.
+6. Notification Center Entry.
+7. User Profile Menu.
+8. Main Content Container.
+9. Global Quick Actions.
+10. Mobile Navigation.
+
+Mục tiêu là tạo ra một trải nghiệm nhất quán, có khả năng mở rộng và hỗ trợ nhiều loại hình doanh nghiệp.
+
+2. Design Goals
+
+* Professional: Giao diện chuyên nghiệp, hiện đại.
+* Clear: Điều hướng rõ ràng, dễ hiểu.
+* Consistent: Các module dùng chung một hệ thống.
+* Scalable: Hỗ trợ thêm module và tính năng.
+* Context-aware: Luôn nhận biết Business/Store/Branch đang được chọn.
+* Permission-aware: Điều hướng phù hợp với quyền truy cập.
+* Responsive: Desktop, Tablet và Mobile Web.
+* Data-oriented: Ưu tiên không gian làm việc cho dữ liệu tài chính.
+
+3. Core Design Principles
+
+3.1 Persistent Navigation
+
+Sidebar và Topbar phải duy trì nhất quán khi người dùng chuyển giữa các module.
+
+3.2 Context Visibility
+
+Business Context phải luôn có thể nhận biết và truy cập nhanh.
+
+3.3 Predictable Navigation
+
+Cùng một loại thao tác phải có hành vi giống nhau trên toàn hệ thống.
+
+3.4 Progressive Disclosure
+
+Không hiển thị tất cả navigation items ở trạng thái mở rộng cùng lúc nếu gây quá tải.
+
+3.5 Content First
+
+Application Shell không được chiếm quá nhiều diện tích hiển thị của trang nghiệp vụ.
+
+3.6 Permission-aware Navigation
+
+Chỉ hiển thị navigation item người dùng có quyền truy cập. Backend vẫn phải kiểm tra quyền độc lập.
+
+3.7 No Context Ambiguity
+
+Không được để người dùng nhầm lẫn giữa dữ liệu của toàn Business và dữ liệu của một Store/Branch.
+
+⸻
+
+PART 2 — APPLICATION LAYOUT ARCHITECTURE
+
+4. Desktop Application Layout
+
+4.1 Overall Structure
+
+Desktop là môi trường làm việc chính.
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ SIDEBAR        │ TOPBAR                                                   │
+│                ├─────────────────────────────────────────────────────────┤
+│                │                                                         │
+│ Brand / Logo   │                  MAIN CONTENT                           │
+│                │                                                         │
+│ Overview       │  Breadcrumb                                             │
+│                │  Page Header                                            │
+│ Revenue        │                                                         │
+│ Expenses       │  Page Content                                           │
+│ Finance        │                                                         │
+│ Inventory      │                                                         │
+│ Planning       │                                                         │
+│ Reports        │                                                         │
+│ Organization   │                                                         │
+│ Approvals      │                                                         │
+│ Settings       │                                                         │
+│                │                                                         │
+│                │                                                         │
+│                │                                                         │
+│                │                                                         │
+│                │                                                         │
+│ Help           │                                                         │
+│ User Profile   │                                                         │
+└────────────────┴─────────────────────────────────────────────────────────┘
+
+4.2 Layout Dimensions
+
+Các giá trị sau là design baseline, có thể điều chỉnh khi kiểm thử usability.
+
+Element	Baseline
+Expanded Sidebar	248px
+Collapsed Sidebar	72px
+Topbar Height	64px
+Main Content Padding	32px
+Content Maximum Width	1600px
+Mobile Bottom Navigation	64px + safe area
+Desktop Sidebar Position	Fixed
+Main Content	Scrollable
+
+Rules:
+
+* Sidebar có thể collapse.
+* Topbar luôn nằm trên content area.
+* Main content không bị sidebar che khuất.
+* Không tạo horizontal page scrolling ngoài các component cần thiết.
+* Main content sử dụng chiều rộng linh hoạt.
+* Các page có bảng dữ liệu lớn có thể sử dụng full-width layout.
+
+5. Application Layout Components
+
+Component ID	Component	Responsibility
+APP-001	AppShell	Root layout
+APP-002	Sidebar	Primary navigation
+APP-003	SidebarHeader	Brand identity
+APP-004	SidebarNavigation	Navigation groups
+APP-005	SidebarFooter	Help and account shortcuts
+APP-006	Topbar	Global actions
+APP-007	ContextSelector	Business/Store selection
+APP-008	GlobalSearch	Search entities
+APP-009	NotificationButton	Notification access
+APP-010	UserMenu	User actions
+APP-011	Breadcrumb	Hierarchical navigation
+APP-012	MainContent	Page container
+APP-013	QuickCreate	Global create actions
+APP-014	MobileNavigation	Mobile navigation
+APP-015	CommandPalette	Optional keyboard navigation
+
+⸻
+
+PART 3 — SIDEBAR SPECIFICATION
+
+6. Sidebar Overview
+
+Sidebar là primary navigation của hệ thống.
+
+6.1 Sidebar Structure
+
+┌────────────────────────────┐
+│ LOGO  Business Financial OS│
+│                            │
+│ ────────────────────────── │
+│                            │
+│  ◈  Overview               │
+│                            │
+│  REVENUE                   │
+│  ▣  Revenue                │
+│                            │
+│  EXPENSES                  │
+│  ▣  Expenses               │
+│                            │
+│  FINANCE                   │
+│  ▣  Financial Accounts     │
+│  ▣  Payments               │
+│  ▣  Receivables            │
+│  ▣  Payables               │
+│  ▣  Transfers              │
+│  ▣  Reconciliation         │
+│  ▣  Assets & Liabilities   │
+│                            │
+│  INVENTORY                 │
+│  ▣  Inventory              │
+│                            │
+│  PLANNING                  │
+│  ▣  Budgets                │
+│                            │
+│  REPORTS & ANALYTICS       │
+│  ▣  Reports                │
+│                            │
+│  ORGANIZATION              │
+│  ▣  Stores & Branches      │
+│  ▣  Members & Roles        │
+│                            │
+│  APPROVALS                 │
+│  ▣  Approval Center    (3) │
+│                            │
+│  SETTINGS                  │
+│  ▣  Settings               │
+│                            │
+│ ────────────────────────── │
+│  ?  Help Center            │
+│  ◉  User Name              │
+└────────────────────────────┘
+
+6.2 Navigation Groups
+
+Navigation groups:
+
+1. Overview.
+2. Revenue.
+3. Expenses.
+4. Finance.
+5. Inventory.
+6. Planning.
+7. Reports & Analytics.
+8. Organization.
+9. Approvals.
+10. Settings.
+
+6.3 Navigation Hierarchy
+
+Group	Navigation Item	Destination
+Overview	Financial Overview	/overview
+Revenue	Revenue Transactions	/revenue/transactions
+Revenue	Revenue Categories	/revenue/categories
+Expenses	Expense Transactions	/expenses/transactions
+Expenses	Expense Categories	/expenses/categories
+Expenses	Recurring Expenses	/expenses/recurring
+Finance	Financial Accounts	/finance/accounts
+Finance	Payments	/finance/payments
+Finance	Receivables	/finance/receivables
+Finance	Payables	/finance/payables
+Finance	Transfers	/finance/transfers
+Finance	Reconciliation	/finance/reconciliation
+Finance	Assets & Liabilities	/finance/assets-liabilities
+Inventory	Inventory Overview	/inventory
+Inventory	Products & Items	/inventory/items
+Inventory	Inventory Transactions	/inventory/transactions
+Planning	Budgets	/planning/budgets
+Planning	Forecast	/planning/forecast
+Reports	Reports Overview	/reports
+Reports	Revenue Reports	/reports/revenue
+Reports	Expense Reports	/reports/expenses
+Reports	Profitability	/reports/profitability
+Reports	Cash Flow	/reports/cash-flow
+Reports	AR & AP	/reports/receivables-payables
+Reports	Financial Accounts	/reports/accounts
+Organization	Business Profile	/organization/business
+Organization	Stores & Branches	/organization/branches
+Organization	Members & Roles	/organization/members
+Approvals	Approval Center	/approvals
+Settings	Settings Overview	/settings
+Settings	Financial Configuration	/settings/configuration
+Settings	Financial Categories	/settings/categories
+Settings	Financial Periods	/settings/periods
+Settings	Audit Log	/settings/audit-log
+Settings	Import & Export	/settings/data-management
+
+Navigation items có thể được bổ sung khi mở rộng sản phẩm. Bảng này là navigation baseline, không phải danh sách route cuối cùng của toàn bộ ứng dụng.
+
+6.4 Navigation Group Behavior
+
+* Click group header để expand/collapse.
+* Click item để điều hướng.
+* Active group tự động expanded.
+* Active item được highlight.
+* Chỉ cho phép một nhóm expanded hoặc nhiều nhóm expanded theo lựa chọn UX cuối cùng; ưu tiên hỗ trợ nhiều nhóm mở nếu người dùng cần chuyển module thường xuyên.
+* Khi chuyển route, không reset trạng thái collapse không cần thiết.
+* Nếu navigation item có child pages, click parent có thể điều hướng đến landing page; chevron riêng dùng để mở submenu.
+
+6.5 Active State
+
+Active item cần có:
+
+* Background highlight.
+* Text emphasis.
+* Icon emphasis.
+* Visual indicator ở cạnh trái nếu phù hợp.
+
+Không chỉ sử dụng màu sắc để biểu thị trạng thái active.
+
+6.6 Collapsed Sidebar
+
+Khi collapsed:
+
+┌────────┐
+│   Z    │
+│────────│
+│   ◈    │
+│   ▣    │
+│   ▣    │
+│   ▣    │
+│   ▣    │
+│   ▣    │
+│   ▣    │
+│   ▣    │
+│   ▣    │
+│   ▣    │
+│────────│
+│   ?    │
+│   ◉    │
+└────────┘
+
+Requirements:
+
+* Chỉ hiển thị icon.
+* Tooltip khi hover hoặc focus.
+* Không mất active state.
+* Tooltip chứa tên navigation item.
+* Không dùng icon giống nhau cho các module khác nhau nếu gây nhầm lẫn.
+* Collapse state được lưu theo user preference.
+
+6.7 Sidebar Footer
+
+Bao gồm:
+
+* Help Center.
+* User Profile Shortcut.
+* Collapse/Expand Control.
+
+Không đặt các hành động quan trọng như Logout trực tiếp thành navigation item.
+
+⸻
+
+PART 4 — TOPBAR SPECIFICATION
+
+7. Topbar Overview
+
+Topbar chứa các thao tác toàn cục và context của phiên làm việc.
+
+7.1 Topbar Layout
+
+┌───────────────────────────────────────────────────────────────────────┐
+│ [Business Context ▼]       [ Search transactions, reports... ]        │
+│                                                                       │
+│                                                   [+ Create] [🔔] [👤] │
+└───────────────────────────────────────────────────────────────────────┘
+
+Recommended alignment:
+
+* Left: Context Selector.
+* Center: Global Search.
+* Right: Quick Create, Notifications, User Menu.
+
+Ở desktop rộng, Global Search có thể nằm giữa. Ở viewport nhỏ, bố cục được thu gọn.
+
+7.2 Topbar Components
+
+Component	Priority	Behavior
+Context Selector	P0	Switch Business/Branch
+Global Search	P1	Search across entities
+Quick Create	P0	Create financial records
+Notifications	P1	Open notification panel
+User Menu	P0	User actions
+
+⸻
+
+PART 5 — BUSINESS CONTEXT SELECTOR
+
+8. Context Selector Overview
+
+Đây là thành phần quan trọng nhất của Topbar.
+
+Hệ thống hỗ trợ hierarchy:
+
+System → Business → Store/Branch.
+
+Tuy nhiên, người dùng thông thường chỉ thao tác trong phạm vi Business mà họ có quyền.
+
+8.1 Visual Structure
+
+Collapsed:
+
+┌────────────────────────────────┐
+│ [Business Icon] Acme Business ▼│
+└────────────────────────────────┘
+
+Expanded:
+
+┌───────────────────────────────────────┐
+│ CURRENT WORKSPACE                     │
+│                                       │
+│ [B] Acme Business                     │
+│     All Stores                        │
+│                                       │
+│ ───────────────────────────────────── │
+│                                       │
+│ SEARCH STORES                         │
+│ [Search branch...]                    │
+│                                       │
+│ ◉ All Stores                          │
+│                                       │
+│ STORES & BRANCHES                     │
+│ ○ Ho Chi Minh Store                   │
+│ ○ Hanoi Store                         │
+│ ○ Da Nang Store                       │
+│                                       │
+│ ───────────────────────────────────── │
+│                                       │
+│ Manage Business                       │
+└───────────────────────────────────────┘
+
+8.2 Context Levels
+
+Supported context:
+
+* Business.
+* All Stores.
+* Individual Store.
+* Individual Branch.
+
+Business context hiển thị consolidated data theo quyền và policy.
+
+All Stores chỉ có ý nghĩa khi Business có nhiều Store/Branch.
+
+Nếu chỉ có một Store, UI không cần tạo thêm một lựa chọn All Stores gây dư thừa.
+
+8.3 Selection Behavior
+
+Khi người dùng chọn context mới:
+
+1. Close selector.
+2. Update current scope.
+3. Validate access.
+4. Update current page data.
+5. Reset invalid filters.
+6. Preserve compatible filters.
+7. Show loading state.
+8. Update breadcrumb or context indicator if required.
+9. Update URL/session state theo chiến lược đã chọn.
+
+Không được hiển thị dữ liệu scope cũ trong khi đang tải dữ liệu scope mới.
+
+8.4 Context Indicator
+
+Các page cần hiển thị scope trong Page Header hoặc global context tùy mức độ quan trọng.
+
+Ví dụ:
+
+Financial Overview
+Acme Business / All Stores
+December 2026
+
+Không cần lặp lại Business name ở mọi vị trí nếu Topbar đã hiển thị rõ và context không thay đổi.
+
+8.5 Permission Behavior
+
+* Chỉ hiển thị Business và Branch người dùng được phép truy cập.
+* Không hiển thị branch bị thu hồi quyền.
+* Không cho phép truy cập bằng cách thay đổi URL thủ công.
+* Backend phải kiểm tra scope cho mọi query và mutation.
+* Nếu context hiện tại bị thu hồi quyền, yêu cầu chọn lại context hợp lệ.
+
+8.6 Configuration Behavior
+
+Context Selector không phải Configuration Manager.
+
+Người dùng có thể chuyển scope tại đây, nhưng việc chỉnh sửa configuration inheritance được thực hiện trong Settings.
+
+8.7 Acceptance Criteria
+
+* Chuyển Business/Branch thành công.
+* Không rò rỉ dữ liệu giữa hai scope.
+* Có loading và error state.
+* Hiển thị chính xác current context.
+* Không hiển thị scope ngoài quyền.
+* Hỗ trợ Business chỉ có một Store.
+* Hỗ trợ Business có nhiều Store.
+* Context được khôi phục khi mở lại ứng dụng theo session preference.
+
+⸻
+
+PART 6 — GLOBAL SEARCH
+
+9. Search Overview
+
+Global Search giúp tìm kiếm dữ liệu trên toàn hệ thống.
+
+9.1 Searchable Entities
+
+* Revenue Transactions.
+* Expense Transactions.
+* Payments.
+* Receivables.
+* Payables.
+* Financial Accounts.
+* Customers.
+* Vendors.
+* Products.
+* Reports.
+* Stores/Branches.
+* Configuration Items.
+
+9.2 Search UI
+
+┌────────────────────────────────────────────────────┐
+│ Search transactions, accounts, reports...          │
+└────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────┐
+│ RECENT SEARCHES                                    │
+│ Revenue December                                   │
+│                                                   │
+│ TRANSACTIONS                                       │
+│ INV-2026-001   Revenue     12,500,000 VND          │
+│ EXP-2026-018   Expense      3,200,000 VND          │
+│                                                   │
+│ ACCOUNTS                                          │
+│ Main Bank Account                                  │
+│                                                   │
+│ REPORTS                                           │
+│ Profitability Report                               │
+└────────────────────────────────────────────────────┘
+
+9.3 Search Behavior
+
+* Search input có debounce.
+* Hỗ trợ keyboard navigation.
+* Enter mở kết quả được chọn hoặc trang kết quả.
+* Escape đóng search.
+* Arrow Up/Down điều hướng kết quả.
+* Highlight keyword.
+* Có loading indicator.
+* Có empty state.
+* Có error state.
+
+9.4 Search Result Structure
+
+Mỗi kết quả:
+
+* Entity Icon.
+* Entity Type.
+* Primary Name/Reference.
+* Secondary Information.
+* Amount/Status nếu phù hợp.
+* Navigation Target.
+
+9.5 Search Permissions
+
+* Search chỉ trong scope được cấp quyền.
+* Không trả về entity mà user không được xem.
+* Không dùng frontend filtering thay cho backend authorization.
+
+9.6 Search Page
+
+Route: /search
+
+Khi người dùng Enter với từ khóa chưa có kết quả phù hợp trong quick search, điều hướng đến Search Results Page.
+
+Search Results Page gồm:
+
+* Search Query.
+* Entity Filters.
+* Search Results.
+* Pagination.
+* Sorting nếu được hỗ trợ.
+
+⸻
+
+PART 7 — QUICK CREATE
+
+10. Quick Create Overview
+
+Quick Create là global action giúp người dùng tạo nhanh các đối tượng nghiệp vụ phổ biến.
+
+10.1 Trigger
+
+Button:
+
++ Create
+
+10.2 Menu
+
+┌──────────────────────────────┐
+│ CREATE NEW                   │
+│                              │
+│ Revenue                      │
+│ Expense                      │
+│ Payment / Collection         │
+│ Transfer                     │
+│ Budget                       │
+│ Financial Account            │
+│                              │
+└──────────────────────────────┘
+
+10.3 Quick Create Rules
+
+* Chỉ hiển thị action user có quyền.
+* Chỉ hiển thị module đã enabled.
+* Giữ current Business/Store context.
+* Form phải prefill context.
+* Không bỏ qua validation hoặc approval rules.
+* Không tự động Post chỉ vì người dùng tạo từ Quick Create.
+
+10.4 Quick Create Priorities
+
+P0:
+
+* Revenue.
+* Expense.
+* Payment/Collection.
+
+P1:
+
+* Transfer.
+* Budget.
+* Financial Account.
+
+Các action có thể được mở rộng sau.
+
+⸻
+
+PART 8 — NOTIFICATION CENTER
+
+11. Notification Entry
+
+Notification button hiển thị unread count.
+
+11.1 Notification Categories
+
+* Approval Requests.
+* Receivables Overdue.
+* Payables Due Soon.
+* Budget Alerts.
+* Low Cash Balance.
+* Inventory Alerts.
+* System Notifications.
+
+11.2 Notification Popover
+
+┌─────────────────────────────────────┐
+│ Notifications              View All │
+│                                     │
+│ TODAY                               │
+│                                     │
+│ Approval Required                   │
+│ Expense EXP-001 requires approval   │
+│ 10 minutes ago                      │
+│                                     │
+│ Overdue Receivable                  │
+│ AR-2026-012 is overdue               │
+│ 1 hour ago                          │
+│                                     │
+│ Budget Alert                        │
+│ Marketing budget reached 90%        │
+│ 3 hours ago                         │
+│                                     │
+│ Mark all as read                    │
+└─────────────────────────────────────┘
+
+11.3 Interactions
+
+* Open Notification.
+* Mark as Read.
+* Mark All as Read.
+* View All.
+* Filter by Category.
+
+Click notification phải mở đúng entity và đúng scope nếu user còn quyền truy cập.
+
+11.4 Notification Rules
+
+* Unread count cập nhật phù hợp.
+* Không hiển thị notification ngoài scope.
+* Notification có thể được nhóm theo thời gian.
+* Không dùng notification thay thế approval workflow.
+
+⸻
+
+PART 9 — USER MENU
+
+12. User Menu Structure
+
+┌─────────────────────────────┐
+│ Sang Pham                   │
+│ sang@example.com            │
+│ Accountant                  │
+│                             │
+│ My Profile                  │
+│ Preferences                 │
+│ Notification Settings       │
+│                             │
+│ Help & Support              │
+│                             │
+│ Sign Out                    │
+└─────────────────────────────┘
+
+Các thông tin trên chỉ là minh họa.
+
+12.1 Menu Items
+
+* My Profile.
+* Preferences.
+* Notification Settings.
+* Help & Support.
+* Sign Out.
+
+12.2 Sign Out Behavior
+
+* Có confirmation nếu ứng dụng có dữ liệu hoặc hành động chưa hoàn tất.
+* Xóa session theo cơ chế authentication.
+* Điều hướng về login page.
+* Không giữ dữ liệu nhạy cảm trong UI sau khi logout.
+
+⸻
+
+PART 10 — BREADCRUMB & PAGE HEADER
+
+13. Breadcrumb
+
+Breadcrumb giúp người dùng nhận biết vị trí hiện tại trong hệ thống.
+
+Example:
+
+Finance / Receivables / AR-2026-001
+
+Rules:
+
+* Hiển thị từ cấp module trở xuống.
+* Các cấp trước có thể click.
+* Current page không cần clickable.
+* Không đưa toàn bộ URL hoặc technical identifiers vào breadcrumb.
+* Trên mobile có thể thu gọn các cấp trung gian.
+
+14. Global Page Header Contract
+
+Mọi page phải tuân theo cấu trúc:
+
+┌─────────────────────────────────────────────────────────────┐
+│ Breadcrumb                                                  │
+│                                                             │
+│ Page Title                                  Primary Action   │
+│ Description                                                  │
+│                                                             │
+│ Context / Filters / Period                                   │
+└─────────────────────────────────────────────────────────────┘
+
+Header requirements:
+
+* Title rõ ràng.
+* Description ngắn.
+* Primary action phù hợp.
+* Secondary actions có thể nằm trong overflow menu.
+* Context hiển thị khi cần.
+* Không đưa quá nhiều filters vào header.
+* Không lặp thông tin đã có trong Topbar nếu không cần thiết.
+
+⸻
+
+PART 11 — MOBILE APPLICATION SHELL
+
+15. Mobile Design Strategy
+
+Mobile Web không phải bản desktop thu nhỏ.
+
+Mobile ưu tiên:
+
+* Xem tình hình tài chính.
+* Xem giao dịch.
+* Tạo giao dịch.
+* Ghi nhận thanh toán.
+* Phê duyệt.
+* Nhận thông báo.
+
+Các thao tác phân tích chuyên sâu có thể được tối ưu theo dạng responsive layout thay vì cố giữ nguyên toàn bộ desktop structure.
+
+16. Mobile Layout
+
+┌──────────────────────────────┐
+│ [Logo] [Business ▼] [Avatar] │
+├──────────────────────────────┤
+│                              │
+│ Page Title                   │
+│ Description                  │
+│                              │
+│ Page Content                 │
+│                              │
+│ KPI Cards                    │
+│                              │
+│ Charts                       │
+│                              │
+│ Data / Transactions          │
+│                              │
+│                              │
+├──────────────────────────────┤
+│ Home   Revenue  Expenses     │
+│ Finance   More                │
+└──────────────────────────────┘
+
+17. Mobile Bottom Navigation
+
+Primary items:
+
+1. Home.
+2. Revenue.
+3. Expenses.
+4. Finance.
+5. More.
+
+More Menu
+
+* Inventory.
+* Planning.
+* Reports.
+* Organization.
+* Approvals.
+* Settings.
+* Help.
+
+Các mục có thể được thay đổi dựa trên role và usage patterns, nhưng không tự ý thay đổi vị trí mà không có quy tắc rõ ràng.
+
+18. Mobile Topbar
+
+Components:
+
+* Brand/Logo.
+* Compact Context Selector.
+* User Avatar.
+
+Global Search có thể nằm trong một dedicated search icon.
+
+Notification access có thể nằm trong More hoặc topbar tùy kết quả kiểm thử usability.
+
+19. Mobile Context Selector
+
+Khi click Business Context:
+
+┌──────────────────────────────┐
+│ Select Workspace             │
+│                              │
+│ Acme Business                │
+│                              │
+│ ○ All Stores                 │
+│ ○ Ho Chi Minh Store          │
+│ ○ Hanoi Store                │
+│                              │
+│ Search Branches              │
+│                              │
+│ Manage Business              │
+└──────────────────────────────┘
+
+Mobile có thể sử dụng full-screen drawer hoặc bottom sheet.
+
+20. Mobile Interaction Rules
+
+* Touch target tối thiểu theo WCAG 2.2 AA target size và platform usability guidance.
+* Không yêu cầu hover.
+* Không đặt action quan trọng chỉ trong context menu khó truy cập.
+* Form một cột.
+* Dialog ưu tiên full-screen khi nội dung dài.
+* Table có thể chuyển sang card layout.
+* Chart phải hỗ trợ xem tooltip bằng tap.
+* Financial amount không bị truncate gây hiểu sai.
+* Sticky bottom action bar có thể dùng trong form dài.
+
+⸻
+
+PART 12 — RESPONSIVE BREAKPOINTS
+
+21. Breakpoint Baseline
+
+Device	Width	Layout
+Mobile Small	320–374px	Compact
+Mobile	375–767px	Mobile Navigation
+Tablet	768–1023px	Collapsible Sidebar
+Desktop	1024–1439px	Standard Sidebar
+Large Desktop	1440px+	Expanded Content
+
+Breakpoint chính thức phải được đồng bộ với Design Tokens.
+
+Responsive Behavior
+
+Component	Desktop	Tablet	Mobile
+Sidebar	Expanded/Collapsed	Collapsible	Hidden
+Topbar	Full	Compact	Minimal
+Context Selector	Dropdown	Dropdown/Drawer	Bottom Sheet
+Search	Input	Compact Input	Search Page/Modal
+Quick Create	Menu	Menu	Floating/Context Action
+Notifications	Popover	Popover	Dedicated Page
+User Menu	Popover	Popover	Drawer
+Breadcrumb	Full	Compact	Collapsed
+Bottom Navigation	Hidden	Optional	Visible
+
+⸻
+
+PART 13 — GLOBAL INTERACTION STATES
+
+22. Application-Level States
+
+Initial Loading
+
+* Render shell structure.
+* Show page skeleton.
+* Do not display stale business data from previous scope.
+
+Context Switching
+
+* Disable repeated context switching while critical transition is in progress.
+* Show loading state.
+* Prevent stale response from overwriting data for the newly selected scope.
+
+Network Error
+
+* Preserve safe navigation state.
+* Show retry action.
+* Avoid exposing technical error details.
+
+Session Expired
+
+* Stop protected data access.
+* Preserve a safe return destination if supported.
+* Redirect to authentication.
+
+Permission Changed
+
+* Refresh relevant navigation and access state.
+* Remove inaccessible data.
+* Show an explanation if the current page is no longer available.
+
+Mobile Offline
+
+* Clearly indicate connection state.
+* Do not pretend an action was successfully posted when offline.
+* Only support offline actions if a defined synchronization model exists.
+
+⸻
+
+PART 14 — ACCESSIBILITY
+
+23. Accessibility Requirements
+
+Target: WCAG 2.2 AA.
+
+Requirements:
+
+* Keyboard navigation.
+* Visible focus states.
+* Screen-reader labels.
+* Accessible names for icon-only buttons.
+* Sufficient contrast.
+* Logical heading hierarchy.
+* Correct focus management in dialogs and drawers.
+* Escape to close dismissible overlays.
+* No color-only status indication.
+* Reduced-motion support.
+* Touch target size compliance.
+* Correct ARIA semantics where needed.
+
+⸻
+
+PART 15 — TECHNICAL & COMPONENT CONTRACT
+
+24. Component Architecture
+
+Suggested component tree:
+
+App
+└── AppShell
+    ├── Sidebar
+    │   ├── SidebarHeader
+    │   ├── NavigationGroups
+    │   │   └── NavigationItem
+    │   └── SidebarFooter
+    │
+    ├── Topbar
+    │   ├── ContextSelector
+    │   ├── GlobalSearch
+    │   ├── QuickCreate
+    │   ├── NotificationButton
+    │   └── UserMenu
+    │
+    └── MainContent
+        ├── Breadcrumb
+        ├── PageHeader
+        └── RouteOutlet
+
+Mobile can use a responsive variation of the same navigation model.
+
+25. Shared State Requirements
+
+Global application state should include:
+
+* Authenticated User.
+* Current Business.
+* Current Store/Branch Scope.
+* Accessible Navigation.
+* Sidebar State.
+* User Preferences.
+* Notification Summary.
+* Active Global Overlays.
+
+Page-specific filters and form data should not automatically be placed in global state.
+
+26. Context State Model
+
+Conceptual contract:
+
+type BusinessScope = {
+  businessId: string;
+  scopeType: "business" | "all-stores" | "store" | "branch";
+  scopeId?: string;
+};
+type AppContext = {
+  userId: string;
+  currentScope: BusinessScope;
+  availableScopes: BusinessScope[];
+};
+
+This is a UI-facing conceptual contract. The backend must independently resolve and authorize every requested scope.
+
+27. Navigation Item Contract
+
+type NavigationItem = {
+  id: string;
+  label: string;
+  href: string;
+  icon: string;
+  requiredPermissions?: string[];
+  children?: NavigationItem[];
+  badge?: {
+    type: "count" | "status";
+    value?: number;
+  };
+};
+
+Rules:
+
+* Stable ID.
+* No duplicate routes within the same navigation context.
+* Icons use the approved icon library.
+* Labels use product terminology.
+* Permissions are derived from authoritative access data.
+* Badges are not substitutes for actual page state.
+
+28. Routing Requirements
+
+* Use stable, human-readable URLs.
+* Support deep linking.
+* Support browser Back/Forward.
+* Protect routes.
+* Preserve safe filters in URL when appropriate.
+* Do not place sensitive data in URL query parameters.
+* Handle not-found and access-denied routes.
+* Support direct refresh on nested routes.
+
+Example:
+
+/overview
+/revenue/transactions
+/revenue/transactions/:id
+/revenue/categories
+/expenses/transactions
+/expenses/transactions/:id
+/finance/accounts
+/finance/accounts/:id
+/finance/payments
+/finance/receivables
+/finance/payables
+/reports
+/reports/profitability
+/reports/cash-flow
+/settings
+/settings/configuration
+
+⸻
+
+PART 16 — DESIGN HANDOFF REQUIREMENTS
+
+29. Required Wireframe Screens
+
+The design team or AI design agent must produce the following frames.
+
+Desktop
+
+Frame ID	Frame Name	Required
+WF-SHELL-001	App Shell — Expanded Sidebar	Yes
+WF-SHELL-002	App Shell — Collapsed Sidebar	Yes
+WF-SHELL-003	Sidebar — Expanded Navigation Groups	Yes
+WF-SHELL-004	Context Selector — Open	Yes
+WF-SHELL-005	Global Search — Open	Yes
+WF-SHELL-006	Quick Create — Open	Yes
+WF-SHELL-007	Notifications — Open	Yes
+WF-SHELL-008	User Menu — Open	Yes
+WF-SHELL-009	Breadcrumb & Page Header	Yes
+WF-SHELL-010	App Shell — Long Page Scrolling	Yes
+
+Tablet
+
+Frame ID	Frame Name	Required
+WF-SHELL-011	Tablet — Collapsed Sidebar	Yes
+WF-SHELL-012	Tablet — Navigation Drawer	Yes
+WF-SHELL-013	Tablet — Context Selector	Yes
+
+Mobile
+
+Frame ID	Frame Name	Required
+WF-SHELL-014	Mobile — Home Shell	Yes
+WF-SHELL-015	Mobile — More Navigation	Yes
+WF-SHELL-016	Mobile — Context Selector	Yes
+WF-SHELL-017	Mobile — Global Search	Yes
+WF-SHELL-018	Mobile — Notifications	Yes
+WF-SHELL-019	Mobile — User Menu	Yes
+WF-SHELL-020	Mobile — Long Page	Yes
+
+30. Design Tokens Mapping
+
+Use the existing Design Tokens & Component Library Specification.
+
+Required components:
+
+* AppShell.
+* Sidebar.
+* SidebarNavigationItem.
+* Topbar.
+* ContextSelector.
+* SearchInput.
+* CommandPalette.
+* IconButton.
+* Button.
+* Popover.
+* Drawer.
+* Badge.
+* Avatar.
+* Breadcrumb.
+* Tooltip.
+* NotificationItem.
+* BottomNavigation.
+
+Do not create new color, typography, spacing or radius values without updating the design system specification.
+
+⸻
+
+PART 17 — ACCEPTANCE CRITERIA
+
+31. Application Shell
+
+* [ ]	All authenticated pages use the same AppShell.
+* [ ]	Sidebar remains consistent across modules.
+* [ ]	Topbar remains consistent.
+* [ ]	Main content does not overlap navigation.
+* [ ]	Sidebar collapse works.
+* [ ]	Active navigation is correct.
+* [ ]	Browser Back/Forward works.
+* [ ]	Direct route refresh works.
+
+32. Context Selector
+
+* [ ]	Displays the current Business/Store context.
+* [ ]	Shows only accessible scopes.
+* [ ]	Supports switching scope.
+* [ ]	Refreshes page data correctly.
+* [ ]	Prevents stale cross-scope data.
+* [ ]	Supports single-store and multi-store businesses.
+* [ ]	Handles revoked permissions.
+
+33. Global Search
+
+* [ ]	Search can be opened from any eligible page.
+* [ ]	Supports keyboard interaction.
+* [ ]	Results respect permission and scope.
+* [ ]	Result opens correct entity.
+* [ ]	Empty and error states exist.
+
+34. Quick Create
+
+* [ ]	Available from all eligible pages.
+* [ ]	Displays actions according to permission.
+* [ ]	Carries current scope.
+* [ ]	Opens correct form.
+* [ ]	Does not bypass business rules.
+
+35. Notifications
+
+* [ ]	Unread count is accurate.
+* [ ]	Notification links work.
+* [ ]	Mark as read works.
+* [ ]	Scope and permission are enforced.
+
+36. Responsive
+
+* [ ]	Desktop layout works.
+* [ ]	Tablet layout works.
+* [ ]	Mobile layout works.
+* [ ]	No unexpected overflow.
+* [ ]	All important actions remain accessible.
+* [ ]	Keyboard and screen reader behavior is supported.
+
+⸻
+
+PART 18 — IMPLEMENTATION PRIORITY
+
+37. Implementation Phases
+
+Phase 1 — Application Foundation
+
+* AppShell.
+* Sidebar.
+* Topbar.
+* Main Content.
+* Breadcrumb.
+* Routing integration.
+
+Phase 2 — Global Context
+
+* Business Context Selector.
+* Scope switching.
+* Permission-aware navigation.
+* Context persistence.
+
+Phase 3 — Global Actions
+
+* Quick Create.
+* Global Search.
+* Notification Center.
+* User Menu.
+
+Phase 4 — Responsive Experience
+
+* Tablet navigation.
+* Mobile navigation.
+* Mobile Context Selector.
+* Responsive drawers and overlays.
+
+Phase 5 — Quality & Accessibility
+
+* Keyboard navigation.
+* Accessibility.
+* Loading/error states.
+* Performance.
+* Cross-browser testing.
+
+38. Implementation Definition of Done
+
+Application Shell is complete when:
+
+1. All authenticated pages share the same shell.
+2. Navigation matches approved IA.
+3. Context switching is reliable.
+4. Global actions work.
+5. Responsive behavior is implemented.
+6. Permission rules are enforced.
+7. Accessibility baseline is met.
+8. All required wireframes have been implemented.
+9. Automated tests cover navigation and context switching.
+10. Design review and Product review are approved.
+
+⸻
+
+FINAL DESIGN DIRECTION
+
+Business Financial OS should provide a calm, professional financial workspace.
+
+The Application Shell should feel lightweight, predictable and unobtrusive.
+
+The sidebar provides orientation.
+The topbar provides global control.
+The context selector establishes financial scope.
+The content area provides the actual working experience.
+
+The user should always know:
+
+* Where am I?
+* Which business or branch am I viewing?
+* What can I do here?
+* Where can I go next?
+
+One consistent workspace across every financial workflow.
