@@ -1,0 +1,1508 @@
+PRODUCT REQUIREMENTS DOCUMENT (PRD)
+
+BUSINESS FINANCIAL OS
+
+Phiên bản: 1.0
+Thị trường: Việt Nam
+Đối tượng khách hàng: Hộ kinh doanh, cửa hàng, doanh nghiệp siêu nhỏ, doanh nghiệp nhỏ và vừa (SME)
+Phạm vi kế toán: Quản trị tài chính (Management Accounting)
+Phạm vi thuế: Theo dõi nghĩa vụ thuế và các khoản liên quan
+Nền tảng: Web và Mobile Web
+Định hướng UX: Professional – chuyên nghiệp, đầy đủ nghiệp vụ, có thể cấu hình theo quy mô doanh nghiệp.
+
+⸻
+
+1. PRODUCT OVERVIEW
+
+1.1. Product Vision
+
+Business Financial OS là nền tảng quản trị tài chính dành cho mọi loại hình kinh doanh, giúp chủ doanh nghiệp hiểu rõ:
+
+* Doanh nghiệp đang tạo ra bao nhiêu doanh thu?
+* Doanh thu thực tế đến từ đâu?
+* Tổng chi phí vận hành là bao nhiêu?
+* Chi phí nào đang chiếm tỷ trọng lớn?
+* Doanh nghiệp thực sự đang có lãi hay lỗ?
+* Tiền hiện có là bao nhiêu?
+* Khách hàng còn nợ bao nhiêu?
+* Doanh nghiệp đang nợ nhà cung cấp bao nhiêu?
+* Các khoản thuế, phí và nghĩa vụ tài chính sắp đến hạn là gì?
+* Nếu duy trì tình hình hiện tại, tài chính trong tương lai sẽ như thế nào?
+
+Sản phẩm cung cấp một hệ thống dữ liệu tài chính thống nhất, từ đó tạo ra báo cáo lợi nhuận, dòng tiền, công nợ, ngân sách và phân tích hiệu quả kinh doanh.
+
+1.2. Product Positioning
+
+Business Financial OS không định vị là:
+
+* POS: Không tập trung vào thao tác bán hàng tại quầy.
+* Inventory Management: Không thay thế hệ thống quản lý kho chuyên sâu.
+* Accounting Software: Không hướng đến thay thế toàn bộ hệ thống kế toán pháp định.
+* Expense Tracker: Không chỉ ghi nhận thu và chi.
+
+Sản phẩm định vị là:
+
+Business Financial Management System – Hệ thống quản trị tài chính kinh doanh.
+
+1.3. Product Principles
+
+1. Universal Core: Một hệ thống nghiệp vụ chung cho nhiều ngành nghề.
+2. Configurable: Doanh nghiệp tự cấu hình danh mục, phương pháp ghi nhận và quy tắc quản trị.
+3. Financial Accuracy: Các chỉ số tài chính phải được tính toán từ dữ liệu nguồn có thể truy vết.
+4. Cash vs Profit Separation: Phân biệt lợi nhuận và dòng tiền.
+5. Progressive Financial Detail: Hỗ trợ nghiệp vụ chuyên nghiệp nhưng không bắt buộc người dùng sử dụng tất cả tính năng.
+6. Auditability: Mọi thay đổi dữ liệu tài chính phải có lịch sử.
+7. Management First: Ưu tiên báo cáo quản trị và ra quyết định kinh doanh.
+
+⸻
+
+2. CUSTOMER & BUSINESS SCOPE
+
+2.1. Customer Scope
+
+Sản phẩm phục vụ nhiều quy mô và loại hình kinh doanh.
+
+Nhóm	Nhu cầu chính
+Micro Business	Theo dõi doanh thu, chi phí, lãi lỗ, tiền mặt
+Retail Store	Quản lý doanh thu, giá vốn, hàng tồn, phí bán hàng
+F&B	Theo dõi doanh thu, nguyên vật liệu, nhân sự, mặt bằng
+Service Business	Theo dõi doanh thu dịch vụ, chi phí nhân sự, dự án
+Trading Business	Theo dõi nhập hàng, giá vốn, công nợ, thanh toán
+E-commerce	Theo dõi nhiều kênh bán hàng, phí sàn, phí thanh toán, đối soát
+SME	Quản trị tài chính theo phòng ban, chi nhánh, dự án và ngân sách
+
+2.2. Universal Business Model
+
+Không xây dựng một quy trình riêng cho từng ngành.
+
+Sản phẩm sử dụng:
+
+Universal Financial Core + Configurable Business Rules + Industry Templates
+
+Ví dụ:
+
+* Cửa hàng bán lẻ: Doanh thu bán hàng, giá vốn, phí sàn, vận chuyển.
+* Nhà hàng: Doanh thu món ăn, nguyên vật liệu, nhân viên, mặt bằng.
+* Công ty dịch vụ: Doanh thu hợp đồng, chi phí nhân sự, chi phí dự án.
+* Công ty thương mại: Doanh thu bán hàng, giá vốn, công nợ nhà cung cấp.
+
+Các template chỉ cung cấp cấu hình khởi tạo, không tạo ra các hệ thống nghiệp vụ độc lập.
+
+⸻
+
+3. PRODUCT OBJECTIVES
+
+3.1. Business Objectives
+
+* Tập trung toàn bộ dữ liệu tài chính về một nơi.
+* Giảm phụ thuộc vào Excel và ghi chép thủ công.
+* Theo dõi được lợi nhuận thực tế.
+* Kiểm soát chi phí cố định và biến đổi.
+* Theo dõi công nợ phải thu và phải trả.
+* Theo dõi nghĩa vụ thuế và các khoản phí.
+* Quản lý dòng tiền và khả năng thanh toán.
+* So sánh kết quả thực tế với ngân sách.
+* Hỗ trợ ra quyết định dựa trên dữ liệu.
+
+3.2. Product Success Metrics
+
+Metric	Ý nghĩa
+Active Businesses	Số doanh nghiệp hoạt động
+Weekly Active Users	Người dùng hoạt động hàng tuần
+Financial Transactions	Số giao dịch tài chính được ghi nhận
+Monthly Financial Completion	Mức độ hoàn thiện dữ liệu tài chính tháng
+Report Usage	Tần suất sử dụng báo cáo
+Reconciliation Rate	Tỷ lệ giao dịch đã được đối soát
+Data Completeness	Mức độ đầy đủ của dữ liệu tài chính
+Business Retention	Tỷ lệ doanh nghiệp tiếp tục sử dụng
+
+⸻
+
+4. DOMAIN MODEL
+
+4.1. Domain Architecture
+
+Hệ thống được chia thành các domain nghiệp vụ sau:
+
+1. Business & Organization
+2. Financial Account Management
+3. Revenue Management
+4. Expense Management
+5. Cost Management
+6. Transaction & Payment Management
+7. Receivables Management
+8. Payables Management
+9. Inventory & COGS
+10. Tax & Fee Management
+11. Asset & Liability Management
+12. Budget & Financial Planning
+13. Financial Reporting
+14. Financial Analytics
+15. Financial Audit & Period Management
+
+4.2. Core Domain Entities
+
+A. Organization Domain
+
+Entity	Mục đích	Thuộc tính chính
+Business	Doanh nghiệp hoặc đơn vị kinh doanh	Name, BusinessType, Industry, Currency, TaxProfile
+Branch	Chi nhánh	Name, Address, BusinessId
+Department	Phòng ban	Name, Code
+BusinessUnit	Đơn vị kinh doanh	Name, Description
+Project	Dự án	Name, StartDate, EndDate, Status
+User	Người sử dụng	Name, Email, Status
+Role	Vai trò	Name, Permissions
+FinancialPeriod	Kỳ tài chính	StartDate, EndDate, Status
+
+Business có thể có nhiều chi nhánh, phòng ban, dự án và người dùng.
+
+Mỗi giao dịch tài chính phải thuộc một Business. Các dimension như Branch, Department và Project là tùy chọn theo cấu hình.
+
+B. Financial Account Domain
+
+Entity	Mục đích	Thuộc tính chính
+FinancialAccount	Tài khoản quản lý tiền	Name, AccountType, Currency
+AccountBalance	Số dư tài khoản	AccountId, Balance, AsOfDate
+AccountTransaction	Biến động tài khoản	TransactionId, Amount, Date
+Transfer	Chuyển tiền nội bộ	FromAccount, ToAccount, Amount
+
+AccountType:
+
+* Cash
+* Bank
+* E-Wallet
+* Payment Gateway
+* Other Financial Account
+
+Phải phân biệt số dư thực tế và số dư được tính từ các giao dịch đã ghi nhận.
+
+C. Revenue Domain
+
+Entity	Mục đích	Thuộc tính chính
+Revenue	Sự kiện phát sinh doanh thu	RevenueDate, Amount, RevenueType
+RevenueItem	Chi tiết doanh thu	ItemName, Quantity, UnitPrice
+RevenueChannel	Kênh doanh thu	Name, ChannelType
+RevenueAdjustment	Điều chỉnh doanh thu	Type, Amount, Reason
+Customer	Khách hàng	Name, ContactInfo
+SalesDocument	Chứng từ doanh thu	DocumentType, DocumentNumber
+
+RevenueType:
+
+* Product Sales
+* Service Revenue
+* Contract Revenue
+* Online Sales
+* Other Operating Revenue
+* Financial Income
+* Other Income
+
+Một Revenue có thể gồm nhiều RevenueItem và có thể được thanh toán nhiều lần.
+
+D. Expense Domain
+
+Entity	Mục đích	Thuộc tính chính
+Expense	Sự kiện phát sinh chi phí	ExpenseDate, Amount, ExpenseType
+ExpenseItem	Chi tiết chi phí	Name, Quantity, UnitCost
+ExpenseCategory	Danh mục chi phí	Name, ParentCategory
+CostBehavior	Tính chất chi phí	Fixed, Variable, SemiVariable, OneTime
+ExpenseSchedule	Lịch chi phí định kỳ	Frequency, NextDueDate
+ExpenseAllocation	Phân bổ chi phí	Target, Amount, AllocationMethod
+ExpenseDocument	Chứng từ chi phí	DocumentType, FileReference
+
+ExpenseCategory và CostBehavior là hai chiều phân loại độc lập.
+
+Ví dụ:
+
+* Tiền thuê mặt bằng: Operating Expense + Fixed.
+* Hoa hồng bán hàng: Selling Expense + Variable.
+* Điện nước: Utilities + Semi-variable.
+* Mua thiết bị: Asset Acquisition, không mặc định là Expense.
+
+E. Transaction & Payment Domain
+
+Entity	Mục đích	Thuộc tính chính
+FinancialTransaction	Giao dịch tài chính	Type, Amount, Date, Status
+Payment	Khoản thanh toán	PaymentDate, Amount, Method
+PaymentAllocation	Phân bổ thanh toán	PaymentId, TargetId, Amount
+TransactionLink	Liên kết nghiệp vụ	SourceType, SourceId
+Reconciliation	Đối soát	AccountId, Period, Status
+
+TransactionType:
+
+* Income Receipt
+* Expense Payment
+* Receivable Collection
+* Payable Settlement
+* Account Transfer
+* Loan Receipt
+* Loan Repayment
+* Owner Contribution
+* Owner Withdrawal
+* Asset Purchase
+* Tax Payment
+* Refund
+
+FinancialTransaction ghi nhận sự kiện tiền thực tế biến động. Revenue và Expense ghi nhận sự kiện kinh tế phát sinh.
+
+Hai khái niệm này không được nhập nhằng.
+
+F. Receivable & Payable Domain
+
+Entity	Mục đích	Thuộc tính chính
+Receivable	Khoản phải thu	CustomerId, Amount, DueDate
+ReceivablePayment	Thanh toán công nợ	Amount, PaymentDate
+Payable	Khoản phải trả	SupplierId, Amount, DueDate
+PayablePayment	Thanh toán công nợ	Amount, PaymentDate
+Contact	Đối tượng giao dịch	Name, Type
+PaymentTerm	Điều khoản thanh toán	DueDays, Description
+
+Một khoản phải thu hoặc phải trả có thể được thanh toán nhiều lần.
+
+G. Inventory & COGS Domain
+
+Entity	Mục đích	Thuộc tính chính
+Product	Sản phẩm	SKU, Name, Unit
+InventoryItem	Tồn kho	ProductId, Quantity
+InventoryMovement	Biến động kho	MovementType, Quantity
+InventoryValuation	Giá trị tồn kho	Quantity, UnitCost
+COGSEvent	Sự kiện giá vốn	ProductId, Quantity, Cost
+
+MVP hỗ trợ quản lý sản phẩm, số lượng và giá vốn cơ bản.
+
+Không hướng đến thay thế hệ thống quản lý kho chuyên sâu.
+
+H. Tax & Fee Domain
+
+Entity	Mục đích	Thuộc tính chính
+TaxProfile	Hồ sơ thuế	BusinessType, TaxMethod
+TaxType	Loại thuế	Name, Code
+TaxRule	Quy tắc tính thuế	Rate, Base, EffectiveDate
+TaxObligation	Nghĩa vụ thuế	Amount, DueDate, Status
+TaxPayment	Thanh toán thuế	Amount, PaymentDate
+FeeCategory	Danh mục phí	Name, Type
+FeeTransaction	Giao dịch phí	Amount, Date, Source
+
+Tax tracking chỉ nhằm quản lý thông tin và nghĩa vụ thuế, không tự nhận là hệ thống kê khai thuế pháp định.
+
+I. Asset & Liability Domain
+
+Entity	Mục đích
+Asset	Tài sản
+AssetAcquisition	Sự kiện mua tài sản
+DepreciationRecord	Khấu hao quản trị
+Liability	Khoản nợ
+Loan	Khoản vay
+LoanSchedule	Lịch trả nợ
+EquityTransaction	Góp vốn hoặc rút vốn
+
+J. Budget & Planning Domain
+
+Entity	Mục đích
+Budget	Ngân sách
+BudgetLine	Ngân sách theo danh mục
+Forecast	Dự báo tài chính
+FinancialTarget	Mục tiêu tài chính
+BudgetVariance	Chênh lệch ngân sách
+
+K. Reporting & Audit Domain
+
+Entity	Mục đích
+FinancialJournal	Bản ghi quản trị tài chính
+JournalEntry	Bút toán quản trị
+JournalLine	Dòng ghi nhận
+AuditLog	Lịch sử thay đổi
+Attachment	Tài liệu đính kèm
+ReportSnapshot	Ảnh chụp báo cáo theo kỳ
+PeriodClosing	Khóa kỳ quản trị
+
+FinancialJournal là lớp ghi nhận thống nhất để tổng hợp báo cáo. Đây là sổ quản trị nội bộ, không mặc định là sổ kế toán pháp định.
+
+4.3. Domain Relationships
+
+* Business có nhiều Branch, User, FinancialAccount và FinancialPeriod.
+* Revenue có nhiều RevenueItem, Payment và Receivable.
+* Expense có nhiều ExpenseItem, Payment và Payable.
+* Payment có thể phân bổ vào một hoặc nhiều khoản phải thu/phải trả.
+* Revenue và Expense có thể liên kết với Customer, Supplier, Branch, Department, Project và Channel.
+* Expense có thể được phân bổ cho nhiều đối tượng.
+* Product liên kết với InventoryMovement và COGSEvent.
+* TaxObligation liên kết với TaxRule và TaxPayment.
+* Asset liên kết với AssetAcquisition và DepreciationRecord.
+* FinancialTransaction và các sự kiện kinh tế được ánh xạ vào FinancialJournal.
+* Financial Reports được tổng hợp từ dữ liệu quản trị đã ghi nhận.
+
+4.4. Financial Dimensions
+
+Mỗi giao dịch có thể gắn các chiều phân tích:
+
+* Business
+* Branch
+* Department
+* Project
+* Business Unit
+* Revenue Channel
+* Customer
+* Supplier
+* Product/Service
+* Expense Category
+* Cost Behavior
+* Financial Account
+* Currency
+
+Không bắt buộc mọi giao dịch đều phải có đầy đủ các chiều. Business được phép cấu hình trường bắt buộc theo nghiệp vụ.
+
+⸻
+
+5. FINANCIAL BUSINESS RULES
+
+5.1. General Rules
+
+BR-001: Mỗi giao dịch tài chính phải thuộc một Business.
+
+BR-002: Mỗi giao dịch phải có ngày phát sinh, số tiền, loại giao dịch và trạng thái.
+
+BR-003: Giao dịch có thể liên kết với chứng từ hoặc nguồn nghiệp vụ.
+
+BR-004: Số tiền phải lớn hơn 0 đối với giao dịch thông thường. Các khoản điều chỉnh âm phải sử dụng loại nghiệp vụ phù hợp.
+
+BR-005: Không cho phép xóa cứng giao dịch đã ghi nhận chính thức. Người dùng phải hủy, đảo hoặc điều chỉnh có lưu lịch sử.
+
+BR-006: Mọi thay đổi về số tiền, ngày phát sinh, danh mục và tài khoản phải được ghi AuditLog.
+
+BR-007: Giao dịch đã đối soát hoặc thuộc kỳ đã khóa phải tuân thủ quyền điều chỉnh đặc biệt.
+
+BR-008: Các báo cáo phải có khả năng truy ngược về giao dịch nguồn.
+
+5.2. Revenue Rules
+
+BR-009: Doanh thu được ghi nhận theo ngày phát sinh kinh tế, không mặc định theo ngày nhận tiền.
+
+BR-010: Một khoản thu tiền từ công nợ không được ghi nhận thành doanh thu lần thứ hai.
+
+BR-011: Giảm giá, chiết khấu và hàng trả lại phải được thể hiện như các khoản điều chỉnh doanh thu.
+
+BR-012: Tiền đặt cọc hoặc ứng trước không mặc định là doanh thu. Phải có trạng thái và quy tắc ghi nhận riêng.
+
+BR-013: Khoản vay và tiền góp vốn không được ghi nhận là doanh thu.
+
+BR-014: Phí sàn, phí thanh toán và hoa hồng phải được ghi nhận riêng, không tự động làm giảm doanh thu gộp.
+
+BR-015: Doanh thu chưa thu tiền phải được phản ánh vào khoản phải thu nếu nghiệp vụ phát sinh công nợ.
+
+5.3. Expense Rules
+
+BR-016: Chi phí được ghi nhận theo thời điểm phát sinh nghĩa vụ kinh tế, không mặc định theo ngày thanh toán.
+
+BR-017: Thanh toán khoản phải trả không được ghi nhận chi phí lần thứ hai.
+
+BR-018: Một khoản chi trả trước cho nhiều kỳ phải có khả năng phân bổ theo thời gian.
+
+BR-019: Chi phí cố định, biến đổi và bán biến đổi là thuộc tính quản trị, không phải loại giao dịch.
+
+BR-020: Khoản mua tài sản không mặc định được ghi nhận toàn bộ vào chi phí trong kỳ.
+
+BR-021: Chi phí phải có danh mục và có thể gắn bộ phận, chi nhánh hoặc dự án.
+
+BR-022: Chi phí định kỳ dự kiến không được tính vào chi phí thực tế trước khi phát sinh.
+
+5.4. Cash & Transaction Rules
+
+BR-023: Mọi khoản tiền nhận hoặc chi phải được gắn với FinancialAccount.
+
+BR-024: Chuyển tiền giữa hai tài khoản nội bộ không phải doanh thu hoặc chi phí.
+
+BR-025: Tiền vay nhận được làm tăng tiền và nợ phải trả, không làm tăng lợi nhuận.
+
+BR-026: Trả nợ gốc làm giảm tiền và nợ phải trả, không phải chi phí hoạt động.
+
+BR-027: Lãi vay là chi phí tài chính.
+
+BR-028: Góp vốn và rút vốn của chủ sở hữu không phải doanh thu hoặc chi phí hoạt động.
+
+BR-029: Một Payment có thể thanh toán một phần hoặc nhiều khoản công nợ.
+
+BR-030: Tổng số tiền phân bổ của một Payment không được vượt quá số tiền Payment, trừ khi phần chênh lệch được ghi nhận thành nghiệp vụ khác.
+
+5.5. Inventory & COGS Rules
+
+BR-031: Mua hàng tồn kho không mặc định được ghi nhận ngay thành giá vốn.
+
+BR-032: Giá vốn được ghi nhận khi hàng hóa hoặc dịch vụ liên quan được bán hoặc cung cấp.
+
+BR-033: Hàng trả lại phải có quy tắc điều chỉnh doanh thu và giá vốn tương ứng.
+
+BR-034: Hàng hư hỏng, thất thoát hoặc điều chỉnh tồn kho phải có loại nghiệp vụ riêng.
+
+BR-035: Nếu doanh nghiệp không sử dụng quản lý tồn kho, hệ thống có thể cho phép nhập giá vốn trực tiếp nhưng phải đánh dấu là phương pháp ước tính hoặc ghi nhận thủ công.
+
+5.6. Tax Rules
+
+BR-036: Thuế được quản lý như một domain độc lập.
+
+BR-037: Không mặc định mọi khoản thuế đều là chi phí.
+
+BR-038: Thuế gián thu thu hộ hoặc phải nộp có thể là nghĩa vụ phải trả, tùy phương pháp và loại hình kinh doanh.
+
+BR-039: Quy tắc thuế phải có ngày hiệu lực và phiên bản.
+
+BR-040: Việc thay đổi quy tắc thuế không được tự động làm thay đổi các kỳ đã khóa mà không có quy trình điều chỉnh.
+
+BR-041: Tax tracking không đồng nghĩa với xác nhận hồ sơ kê khai đúng quy định pháp luật.
+
+5.7. Period & Audit Rules
+
+BR-042: Mỗi kỳ quản trị có trạng thái Open, Closing hoặc Closed.
+
+BR-043: Không được chỉnh sửa trực tiếp giao dịch trong kỳ Closed nếu không có quyền và quy trình mở lại kỳ.
+
+BR-044: Mọi điều chỉnh sau khóa kỳ phải lưu ngày điều chỉnh, lý do, người thực hiện và giao dịch gốc.
+
+BR-045: Báo cáo kỳ đã khóa phải có thể tái tạo từ dữ liệu và quy tắc áp dụng tại thời điểm khóa.
+
+⸻
+
+6. FINANCIAL CALCULATIONS
+
+6.1. Revenue Calculations
+
+Gross Revenue:
+
+Tổng doanh thu trước giảm giá, hàng trả lại và các khoản điều chỉnh doanh thu.
+
+Net Revenue:
+
+Net Revenue = Gross Revenue - Discounts - Sales Returns - Revenue Adjustments
+
+Lưu ý: Cách trình bày thuế gián thu trong doanh thu phụ thuộc vào cấu hình phương pháp quản trị và hồ sơ thuế. Hệ thống phải tránh cộng khoản thu hộ nhà nước vào doanh thu kinh tế khi không phù hợp.
+
+6.2. Cost of Goods Sold
+
+COGS = Tổng giá vốn của hàng hóa hoặc dịch vụ đã bán/cung cấp trong kỳ.
+
+Đối với sản phẩm:
+
+COGS = Quantity Sold × Unit Cost
+
+MVP có thể hỗ trợ phương pháp giá vốn đơn giản được cấu hình rõ ràng. Khi triển khai sâu hơn có thể hỗ trợ bình quân gia quyền hoặc FIFO.
+
+6.3. Gross Profit
+
+Gross Profit = Net Revenue - COGS
+
+Gross Profit Margin = Gross Profit / Net Revenue × 100%
+
+Nếu Net Revenue bằng 0, tỷ suất lợi nhuận phải hiển thị N/A thay vì chia cho 0.
+
+6.4. Contribution Margin
+
+Contribution Margin = Net Revenue - Variable Costs
+
+Contribution Margin Ratio = Contribution Margin / Net Revenue × 100%
+
+Đây là chỉ số quan trọng để đánh giá mỗi đồng doanh thu đóng góp bao nhiêu vào việc bù đắp chi phí cố định và tạo lợi nhuận.
+
+6.5. Operating Expenses
+
+Operating Expenses gồm các nhóm:
+
+* Personnel
+* Rent & Facilities
+* Utilities
+* Marketing
+* Logistics
+* Administration
+* Technology
+* Maintenance
+* Depreciation
+* Other Operating Expenses
+
+Operating Profit = Gross Profit - Operating Expenses
+
+Nếu doanh nghiệp sử dụng mô hình phân loại chi phí khác, hệ thống phải cho phép cấu hình cách tổng hợp báo cáo.
+
+6.6. Profit Before Tax
+
+Profit Before Tax = Operating Profit + Financial Income - Financial Expenses + Other Income - Other Expenses
+
+6.7. Net Profit
+
+Net Profit = Profit Before Tax - Income Tax Expense
+
+Đây là lợi nhuận quản trị sau thuế ước tính hoặc đã ghi nhận theo cấu hình. Không được tự nhận là lợi nhuận chịu thuế hoặc kết quả kê khai thuế pháp định.
+
+6.8. Cash Flow
+
+Net Cash Flow = Total Cash Inflow - Total Cash Outflow
+
+Ending Cash Balance = Opening Cash Balance + Net Cash Flow
+
+Dòng tiền được phân loại:
+
+1. Operating Cash Flow
+2. Investing Cash Flow
+3. Financing Cash Flow
+
+Ví dụ:
+
+* Thu tiền bán hàng: Operating Inflow.
+* Trả nhà cung cấp: Operating Outflow.
+* Mua máy móc: Investing Outflow.
+* Nhận khoản vay: Financing Inflow.
+* Trả nợ gốc: Financing Outflow.
+
+6.9. Receivables
+
+Outstanding Receivables = Total Receivables - Allocated Collections - Valid Adjustments
+
+Aging Buckets:
+
+* Not Due
+* 1–30 Days Overdue
+* 31–60 Days Overdue
+* 61–90 Days Overdue
+* Over 90 Days
+
+6.10. Payables
+
+Outstanding Payables = Total Payables - Allocated Payments - Valid Adjustments
+
+Cần hỗ trợ theo dõi ngày đến hạn, số ngày quá hạn và lịch thanh toán.
+
+6.11. Fixed Cost & Variable Cost
+
+Fixed Cost Ratio = Fixed Costs / Net Revenue × 100%
+
+Variable Cost Ratio = Variable Costs / Net Revenue × 100%
+
+Cost Behavior phải có thể cấu hình theo từng doanh nghiệp, không tự suy luận chỉ từ tên danh mục.
+
+6.12. Break-even Point
+
+Break-even Revenue = Fixed Costs / Contribution Margin Ratio
+
+Chỉ tính khi Contribution Margin Ratio lớn hơn 0.
+
+Nếu tỷ lệ đóng góp bằng 0 hoặc âm, hệ thống phải thông báo rằng mô hình hiện tại chưa có điểm hòa vốn doanh thu khả thi theo giả định đang sử dụng.
+
+6.13. Budget Variance
+
+Budget Variance = Actual - Budget
+
+Variance Percentage = (Actual - Budget) / Budget × 100%
+
+Đối với chi phí, chênh lệch dương thường là vượt ngân sách; đối với doanh thu, chênh lệch dương thường là kết quả tốt hơn kế hoạch.
+
+6.14. Cash Forecast
+
+Projected Cash Balance:
+
+Opening Cash + Expected Inflows - Expected Outflows
+
+Forecast cần tính đến:
+
+* Công nợ phải thu dự kiến.
+* Công nợ phải trả.
+* Chi phí định kỳ.
+* Thuế và nghĩa vụ đến hạn.
+* Khoản vay và lịch trả nợ.
+* Kế hoạch đầu tư.
+* Dự báo doanh thu.
+
+Forecast phải phân biệt số liệu thực tế, số liệu đã cam kết và số liệu dự báo.
+
+6.15. Financial Calculation Policies
+
+Mỗi Business cần cấu hình:
+
+* Functional Currency.
+* Reporting Period.
+* Revenue Recognition Basis.
+* Expense Recognition Basis.
+* Inventory Costing Method.
+* Tax Profile.
+* Rounding Policy.
+* Financial Report Mapping.
+
+Sản phẩm nên hỗ trợ hai góc nhìn:
+
+1. Accrual View: Theo thời điểm phát sinh doanh thu và chi phí.
+2. Cash View: Theo thời điểm tiền thực tế được thu hoặc chi.
+
+Hai góc nhìn sử dụng chung dữ liệu nghiệp vụ nhưng không được cộng trùng.
+
+⸻
+
+7. MODULE BREAKDOWN
+
+7.1. Dashboard
+
+Mục tiêu: Cung cấp bức tranh tài chính tổng quan.
+
+Thông tin:
+
+* Total Revenue.
+* Net Revenue.
+* Total Expenses.
+* Gross Profit.
+* Operating Profit.
+* Net Profit.
+* Cash Balance.
+* Receivables.
+* Payables.
+* Tax Obligations.
+* Budget Status.
+* Financial Alerts.
+
+Bộ lọc:
+
+* Date Range.
+* Branch.
+* Department.
+* Project.
+* Revenue Channel.
+* Business Unit.
+
+Dashboard cần có khả năng drill-down đến báo cáo và giao dịch nguồn.
+
+7.2. Revenue Management
+
+Chức năng:
+
+* Tạo doanh thu.
+* Chỉnh sửa doanh thu.
+* Quản lý doanh thu theo danh mục.
+* Quản lý kênh doanh thu.
+* Quản lý giảm giá.
+* Quản lý hàng trả lại.
+* Theo dõi thanh toán.
+* Theo dõi doanh thu chưa thu tiền.
+* Đính kèm chứng từ.
+* Import dữ liệu từ Excel.
+
+Thông tin nhập:
+
+* Revenue Date.
+* Customer.
+* Revenue Category.
+* Revenue Channel.
+* Revenue Items.
+* Gross Amount.
+* Discount.
+* Adjustment.
+* Tax Treatment.
+* Net Amount.
+* Payment Status.
+* Due Date.
+* Financial Account.
+* Branch/Department/Project.
+
+7.3. Expense Management
+
+Chức năng:
+
+* Tạo chi phí.
+* Phân loại chi phí.
+* Quản lý chi phí định kỳ.
+* Quản lý chi phí cố định, biến đổi, bán biến đổi.
+* Theo dõi chi phí chưa thanh toán.
+* Theo dõi chi phí trả trước.
+* Đính kèm hóa đơn/chứng từ.
+* Phân bổ chi phí.
+* Import Excel.
+
+Expense phải hỗ trợ các trạng thái:
+
+* Draft
+* Pending Approval
+* Approved
+* Partially Paid
+* Paid
+* Overdue
+* Cancelled
+
+Trạng thái nghiệp vụ và trạng thái thanh toán phải được quản lý độc lập.
+
+7.4. Cost Management
+
+Chức năng:
+
+* Thiết lập Cost Categories.
+* Thiết lập Cost Behavior.
+* Phân tích Fixed Costs.
+* Phân tích Variable Costs.
+* Phân tích Semi-variable Costs.
+* Theo dõi tỷ trọng chi phí.
+* Phân bổ chi phí theo bộ phận, chi nhánh và dự án.
+* Phân tích chi phí trên doanh thu.
+* Phân tích biến động chi phí.
+
+7.5. Financial Accounts
+
+Chức năng:
+
+* Quản lý tiền mặt.
+* Quản lý tài khoản ngân hàng.
+* Quản lý ví điện tử.
+* Quản lý tài khoản nhận tiền từ nền tảng thanh toán.
+* Theo dõi số dư.
+* Chuyển tiền nội bộ.
+* Đối soát số dư.
+* Theo dõi lịch sử biến động.
+
+7.6. Receivables
+
+Chức năng:
+
+* Tạo khoản phải thu.
+* Theo dõi khách hàng nợ.
+* Theo dõi hạn thanh toán.
+* Ghi nhận thanh toán một phần.
+* Ghi nhận thanh toán nhiều lần.
+* Theo dõi công nợ quá hạn.
+* Báo cáo tuổi nợ.
+* Nhắc hạn thanh toán.
+
+7.7. Payables
+
+Chức năng:
+
+* Tạo khoản phải trả.
+* Theo dõi nhà cung cấp.
+* Theo dõi ngày đến hạn.
+* Ghi nhận thanh toán một phần.
+* Lập kế hoạch thanh toán.
+* Theo dõi công nợ quá hạn.
+* Báo cáo tuổi nợ.
+
+7.8. Inventory & COGS
+
+MVP:
+
+* Danh mục sản phẩm.
+* Đơn vị tính.
+* Số lượng tồn cơ bản.
+* Giá nhập.
+* Giá vốn.
+* Ghi nhận nhập kho và xuất kho.
+* Ghi nhận giá vốn khi bán.
+* Điều chỉnh tồn kho.
+
+Không bao gồm:
+
+* Quản lý kho nhiều vị trí chuyên sâu.
+* Serial/Batch.
+* Quy trình mua hàng phức tạp.
+* Quản lý sản xuất.
+* Định giá tồn kho nâng cao.
+
+7.9. Tax & Fee Management
+
+Tax Tracking:
+
+* Hồ sơ thuế doanh nghiệp.
+* Loại thuế.
+* Phương pháp tính thuế được cấu hình.
+* Kỳ thuế.
+* Nghĩa vụ thuế dự kiến.
+* Nghĩa vụ thuế đã xác nhận.
+* Số tiền đã thanh toán.
+* Số tiền còn phải nộp.
+* Ngày đến hạn.
+* Lịch sử thanh toán.
+* Tài liệu liên quan.
+
+Fee Tracking:
+
+* Marketplace Fees.
+* Payment Gateway Fees.
+* Bank Fees.
+* Delivery Fees.
+* Commission.
+* Service Fees.
+* Penalties.
+* Other Fees.
+
+Tax và Fee phải tách biệt về nghiệp vụ.
+
+7.10. Assets & Liabilities
+
+Assets:
+
+* Cash.
+* Bank Balance.
+* Receivables.
+* Inventory.
+* Equipment.
+* Machinery.
+* Vehicles.
+* Other Assets.
+
+Liabilities:
+
+* Payables.
+* Loans.
+* Payroll Payables.
+* Tax Payables.
+* Other Liabilities.
+
+Equity:
+
+* Owner Contribution.
+* Owner Withdrawal.
+* Retained Profit.
+* Other Equity Adjustments.
+
+MVP hỗ trợ theo dõi số dư và biến động cơ bản, chưa cần triển khai toàn bộ nghiệp vụ kế toán tài sản.
+
+7.11. Budget & Planning
+
+Chức năng:
+
+* Lập ngân sách tháng/quý/năm.
+* Ngân sách doanh thu.
+* Ngân sách chi phí.
+* Ngân sách theo danh mục.
+* Ngân sách theo chi nhánh/phòng ban.
+* So sánh thực tế và kế hoạch.
+* Cảnh báo vượt ngân sách.
+* Dự báo tài chính.
+
+Ngưỡng cảnh báo mặc định:
+
+* 80% ngân sách.
+* 100% ngân sách.
+* Trên 100%.
+
+Các ngưỡng có thể tùy chỉnh.
+
+7.12. Financial Reports
+
+Các báo cáo chính:
+
+1. Profit & Loss Statement.
+2. Cash Flow Statement.
+3. Revenue Report.
+4. Expense Report.
+5. Cost Structure Report.
+6. Gross Profit Report.
+7. Contribution Margin Report.
+8. Break-even Analysis.
+9. Receivables Report.
+10. Payables Report.
+11. Tax Obligations Report.
+12. Asset & Liability Overview.
+13. Budget vs Actual Report.
+14. Financial Performance Report.
+
+Báo cáo phải hỗ trợ lọc, drill-down, export Excel/PDF và so sánh theo kỳ.
+
+7.13. Financial Analytics
+
+Các phân tích:
+
+* Revenue Growth.
+* Profit Margin.
+* Expense Growth.
+* Cost-to-Revenue Ratio.
+* Fixed Cost Burden.
+* Contribution Margin.
+* Break-even.
+* Cash Runway.
+* Receivables Aging.
+* Payables Aging.
+* Budget Variance.
+* Profitability by Channel.
+* Profitability by Branch.
+* Profitability by Project.
+
+Các cảnh báo nên dựa trên quy tắc có thể kiểm chứng, không chỉ dựa vào AI.
+
+⸻
+
+8. KEY BUSINESS WORKFLOWS
+
+8.1. Revenue Workflow
+
+1. Người dùng tạo giao dịch doanh thu.
+2. Chọn danh mục, kênh doanh thu và khách hàng.
+3. Nhập chi tiết sản phẩm/dịch vụ hoặc tổng giá trị.
+4. Nhập giảm giá và các khoản điều chỉnh.
+5. Xác định ngày ghi nhận doanh thu.
+6. Chọn trạng thái thanh toán.
+7. Nếu đã thu tiền, tạo Payment.
+8. Nếu chưa thu tiền, tạo Receivable.
+9. Hệ thống ghi nhận dữ liệu tài chính.
+10. Báo cáo doanh thu, lợi nhuận và công nợ được cập nhật.
+
+Ví dụ:
+
+Doanh nghiệp bán hàng trị giá 10.000.000 đồng, khách hàng mới thanh toán 6.000.000 đồng.
+
+Kết quả:
+
+* Doanh thu: 10.000.000.
+* Tiền thu: 6.000.000.
+* Phải thu: 4.000.000.
+
+Không được ghi doanh thu 6.000.000 rồi ghi tiếp 4.000.000 khi khách hàng thanh toán phần còn lại.
+
+8.2. Expense Workflow
+
+1. Người dùng tạo chi phí.
+2. Chọn danh mục.
+3. Chọn Cost Behavior.
+4. Nhập số tiền và ngày phát sinh.
+5. Chọn nhà cung cấp nếu có.
+6. Chọn phương thức thanh toán.
+7. Nếu đã thanh toán, ghi nhận Payment.
+8. Nếu chưa thanh toán, tạo Payable.
+9. Đính kèm chứng từ.
+10. Hệ thống cập nhật chi phí, công nợ và báo cáo.
+
+8.3. Partial Payment Workflow
+
+Ví dụ:
+
+Doanh nghiệp có khoản phải trả nhà cung cấp 20.000.000 đồng.
+
+* Lần 1: Thanh toán 5.000.000.
+* Lần 2: Thanh toán 10.000.000.
+* Lần 3: Thanh toán 5.000.000.
+
+Sau lần 1:
+
+Outstanding Payable = 15.000.000.
+
+Sau lần 2:
+
+Outstanding Payable = 5.000.000.
+
+Sau lần 3:
+
+Outstanding Payable = 0.
+
+Chi phí chỉ được ghi nhận một lần theo ngày phát sinh, không ghi lại ở từng lần thanh toán.
+
+8.4. Recurring Expense Workflow
+
+1. Người dùng tạo mẫu chi phí định kỳ.
+2. Chọn tần suất: hàng tuần, hàng tháng, hàng quý hoặc hàng năm.
+3. Chọn ngày bắt đầu và ngày kết thúc.
+4. Chọn danh mục và số tiền dự kiến.
+5. Hệ thống tạo lịch dự kiến.
+6. Đến hạn, hệ thống nhắc người dùng xác nhận.
+7. Người dùng xác nhận chi phí thực tế.
+8. Hệ thống ghi nhận Expense.
+9. Nếu thanh toán, tạo Payment.
+10. Nếu chưa thanh toán, tạo Payable.
+
+Lưu ý: Lịch dự kiến không được tự động biến thành chi phí thực tế nếu chưa có căn cứ xác nhận.
+
+8.5. Internal Transfer Workflow
+
+Ví dụ chuyển 10.000.000 từ ngân hàng sang quỹ tiền mặt.
+
+1. Chọn tài khoản nguồn.
+2. Chọn tài khoản đích.
+3. Nhập số tiền.
+4. Xác nhận giao dịch.
+5. Giảm số dư tài khoản nguồn.
+6. Tăng số dư tài khoản đích.
+7. Không phát sinh doanh thu hoặc chi phí.
+
+8.6. Loan Workflow
+
+Nhận khoản vay 100.000.000:
+
+* Tiền tăng 100.000.000.
+* Nợ vay tăng 100.000.000.
+* Không phát sinh doanh thu.
+
+Trả nợ gốc 10.000.000:
+
+* Tiền giảm 10.000.000.
+* Nợ vay giảm 10.000.000.
+* Không phát sinh chi phí hoạt động.
+
+Trả lãi 1.000.000:
+
+* Tiền giảm 1.000.000.
+* Chi phí tài chính tăng 1.000.000.
+
+8.7. Marketplace Settlement Workflow
+
+Ví dụ:
+
+* Giá trị bán hàng: 1.000.000.
+* Phí sàn: 50.000.
+* Phí thanh toán: 10.000.
+* Tiền thực nhận: 940.000.
+
+Kết quả:
+
+* Doanh thu gộp: 1.000.000.
+* Chi phí phí sàn: 50.000.
+* Chi phí thanh toán: 10.000.
+* Tiền thực nhận: 940.000.
+
+Hệ thống cần cho phép đối soát doanh thu, phí và tiền thực nhận theo từng kỳ thanh toán.
+
+8.8. Month-End Closing Workflow
+
+1. Kiểm tra doanh thu trong kỳ.
+2. Kiểm tra chi phí.
+3. Kiểm tra các khoản thu/chi chưa phân loại.
+4. Kiểm tra công nợ phải thu.
+5. Kiểm tra công nợ phải trả.
+6. Kiểm tra số dư tiền mặt và ngân hàng.
+7. Kiểm tra hàng tồn kho và giá vốn.
+8. Kiểm tra nghĩa vụ thuế.
+9. Xem báo cáo P&L.
+10. Xem báo cáo Cash Flow.
+11. Xác nhận các điều chỉnh.
+12. Khóa kỳ quản trị.
+
+Khi kỳ đã khóa, hệ thống không cho phép thay đổi trực tiếp dữ liệu lịch sử nếu chưa thực hiện quy trình điều chỉnh.
+
+⸻
+
+9. EDGE CASES & EXCEPTION HANDLING
+
+9.1. Revenue Edge Cases
+
+Trường hợp	Cách xử lý
+Khách hàng thanh toán một phần	Ghi nhận Payment và phần Receivable còn lại
+Khách hàng thanh toán nhiều lần	Cho phép nhiều Payment
+Khách hàng trả hàng	Tạo Revenue Adjustment
+Hủy giao dịch đã ghi nhận	Hủy/đảo giao dịch có AuditLog
+Nhận tiền đặt cọc	Ghi nhận khoản ứng trước hoặc nghĩa vụ tương ứng, không mặc định là doanh thu
+Nhận tiền nhưng chưa xác định nguồn	Ghi nhận giao dịch chờ phân loại
+Thu tiền nhiều đơn hàng	Một Payment có thể phân bổ cho nhiều khoản phải thu
+Doanh thu qua sàn chưa đối soát	Theo dõi khoản chờ đối soát/thu tiền
+
+9.2. Expense Edge Cases
+
+Trường hợp	Cách xử lý
+Chi phí chưa thanh toán	Ghi nhận Expense và Payable
+Thanh toán một phần	Cập nhật số dư Payable
+Trả trước nhiều tháng	Ghi nhận Prepaid Expense và lịch phân bổ
+Chi phí không có hóa đơn	Cho phép ghi nhận nhưng đánh dấu tình trạng chứng từ
+Chi phí phát sinh bất thường	Gắn One-time Cost
+Chi phí bị hoàn lại	Ghi nhận Expense Reversal hoặc Refund
+Chi phí dùng chung nhiều bộ phận	Phân bổ theo tỷ lệ hoặc tiêu thức
+Chi phí định kỳ thay đổi số tiền	Cho phép xác nhận giá trị thực tế từng kỳ
+
+9.3. Financial Edge Cases
+
+Trường hợp	Cách xử lý
+Chuyển tiền giữa tài khoản	Không ghi doanh thu/chi phí
+Góp vốn	Tăng tiền và vốn chủ sở hữu
+Rút vốn	Giảm tiền và vốn chủ sở hữu
+Vay vốn	Tăng tiền và nợ vay
+Trả nợ gốc	Giảm tiền và nợ vay
+Trả lãi	Ghi nhận chi phí tài chính
+Mua thiết bị	Ghi nhận tài sản, không mặc định ghi toàn bộ chi phí
+Khấu hao	Ghi nhận chi phí quản trị theo kỳ
+Số dư tài khoản âm	Cảnh báo và yêu cầu xác nhận theo cấu hình
+Giao dịch trùng	Cảnh báo dựa trên ngày, số tiền, tài khoản và nguồn
+
+9.4. Inventory Edge Cases
+
+* Bán vượt số lượng tồn kho.
+* Hàng trả lại nhưng không nhập lại kho.
+* Hàng hư hỏng.
+* Điều chỉnh giá nhập.
+* Tồn kho âm.
+* Giá vốn bằng 0.
+* Sản phẩm thay đổi đơn vị tính.
+* Nhiều lần nhập cùng một sản phẩm với giá khác nhau.
+
+MVP cần có cơ chế cảnh báo và chính sách cho phép hoặc không cho phép tồn kho âm theo cấu hình.
+
+9.5. Tax Edge Cases
+
+* Thay đổi phương pháp tính thuế.
+* Thay đổi mức thuế theo thời gian.
+* Nghĩa vụ thuế chưa xác định chính xác.
+* Đã phát sinh nghĩa vụ nhưng chưa thanh toán.
+* Thanh toán thuế một phần.
+* Điều chỉnh nghĩa vụ thuế của kỳ trước.
+* Khoản thuế được hoàn.
+* Khoản thuế không được xem là chi phí.
+* Thiếu chứng từ phục vụ đối chiếu.
+
+Hệ thống phải cho phép phân biệt:
+
+* Estimated Tax: Ước tính.
+* Confirmed Tax: Đã xác nhận.
+* Paid Tax: Đã thanh toán.
+* Outstanding Tax: Còn phải nộp.
+
+9.6. Data Integrity Edge Cases
+
+* Người dùng tạo hai giao dịch giống nhau.
+* Người dùng sửa giao dịch sau khi báo cáo đã được tạo.
+* Giao dịch thuộc kỳ đã khóa.
+* Người dùng bị thu hồi quyền trong lúc đang nhập dữ liệu.
+* Import Excel chứa dòng lỗi.
+* Hai người cùng sửa một giao dịch.
+* Payment bị hủy sau khi đã phân bổ.
+* Giao dịch nguồn bị đảo nhưng giao dịch liên quan chưa được xử lý.
+
+Tất cả phải có quy tắc xử lý nhất quán, tránh tạo số dư âm hoặc làm sai lệch báo cáo.
+
+⸻
+
+10. USER ROLES & PERMISSIONS
+
+10.1. Roles
+
+Role	Trách nhiệm
+Business Owner	Toàn quyền quản lý tài chính
+Business Admin	Quản trị dữ liệu và người dùng
+Finance Manager	Quản lý tài chính và báo cáo
+Accountant/Bookkeeper	Nhập liệu, đối chiếu và kiểm tra
+Department Manager	Theo dõi dữ liệu thuộc bộ phận
+Branch Manager	Theo dõi dữ liệu chi nhánh
+Viewer	Chỉ xem báo cáo được cấp quyền
+
+10.2. Permission Groups
+
+* View Financial Data.
+* Create Revenue.
+* Edit Revenue.
+* Approve Revenue.
+* Create Expense.
+* Approve Expense.
+* Manage Payments.
+* Manage Receivables.
+* Manage Payables.
+* Manage Financial Accounts.
+* Manage Tax.
+* Manage Budgets.
+* View Reports.
+* Export Reports.
+* Manage Users.
+* Close Financial Period.
+* Reopen Financial Period.
+
+Phải hỗ trợ phân quyền theo Business, Branch, Department và phạm vi dữ liệu.
+
+⸻
+
+11. NON-FUNCTIONAL BUSINESS REQUIREMENTS
+
+11.1. Accuracy
+
+* Không được làm tròn số tiền tùy tiện trong quá trình tính toán.
+* Phải cấu hình quy tắc làm tròn.
+* Tổng báo cáo phải khớp với tổng giao dịch nguồn.
+* Phải phân biệt số liệu thực tế, ước tính và dự báo.
+
+11.2. Traceability
+
+Mọi con số trong báo cáo phải có thể truy xuất:
+
+Report → Financial Journal → Source Transaction → Supporting Document.
+
+11.3. Auditability
+
+Lưu:
+
+* Người tạo.
+* Người cập nhật.
+* Thời gian tạo.
+* Thời gian cập nhật.
+* Giá trị trước và sau.
+* Lý do điều chỉnh.
+* Nguồn thay đổi.
+
+11.4. Security
+
+* Dữ liệu phải được phân tách giữa các Business.
+* Không cho phép người dùng truy cập dữ liệu ngoài phạm vi được cấp quyền.
+* Kiểm soát quyền xem và xuất báo cáo tài chính.
+* Lưu vết các thao tác nhạy cảm.
+
+11.5. Data Import & Export
+
+MVP cần hỗ trợ:
+
+* Import Revenue từ Excel.
+* Import Expense từ Excel.
+* Import danh mục.
+* Import số dư ban đầu.
+* Export báo cáo Excel/PDF.
+* Báo cáo lỗi import theo từng dòng.
+
+11.6. Mobile Experience
+
+Mobile Web phải hỗ trợ:
+
+* Xem Dashboard.
+* Thêm doanh thu.
+* Thêm chi phí.
+* Ghi nhận thanh toán.
+* Theo dõi công nợ.
+* Xem báo cáo chính.
+* Nhận cảnh báo.
+
+Các báo cáo chuyên sâu có thể ưu tiên trải nghiệm màn hình lớn.
+
+⸻
+
+12. MVP SCOPE
+
+12.1. MVP Objective
+
+MVP phải giải quyết được một bài toán hoàn chỉnh:
+
+Một doanh nghiệp có thể nhập doanh thu, chi phí, tiền thực tế, công nợ và các khoản nghĩa vụ; từ đó biết được doanh thu, chi phí, lợi nhuận, dòng tiền và tình hình tài chính trong một kỳ.
+
+Không nên triển khai tất cả nghiệp vụ nâng cao ngay từ đầu.
+
+12.2. MVP Modules
+
+Module	MVP Scope	Priority
+Business Setup	Hồ sơ doanh nghiệp, tiền tệ, kỳ tài chính	P0
+Organization	Chi nhánh, phòng ban cơ bản	P1
+Financial Accounts	Tiền mặt, ngân hàng, ví	P0
+Revenue	Tạo và quản lý doanh thu	P0
+Expense	Tạo và quản lý chi phí	P0
+Cost Management	Danh mục và tính chất chi phí	P0
+Payments	Thu, chi, thanh toán một phần	P0
+Receivables	Công nợ phải thu	P0
+Payables	Công nợ phải trả	P0
+COGS	Giá vốn thủ công và cơ bản	P0
+Tax Tracking	Nghĩa vụ thuế và lịch thanh toán	P1
+Fee Management	Phí sàn, phí thanh toán, phí ngân hàng	P0
+Assets & Liabilities	Tài sản, khoản vay và vốn cơ bản	P1
+Dashboard	Tổng quan tài chính	P0
+P&L	Báo cáo kết quả kinh doanh quản trị	P0
+Cash Flow	Báo cáo dòng tiền	P0
+Budget	Ngân sách cơ bản	P1
+Financial Analytics	Phân tích doanh thu, chi phí và lợi nhuận	P1
+Audit Log	Lịch sử thay đổi	P0
+Import/Export	Excel cơ bản	P1
+Period Closing	Khóa kỳ quản trị	P1
+User Permissions	Vai trò và phân quyền cơ bản	P1
+
+P0: Bắt buộc để MVP giải quyết được bài toán cốt lõi.
+P1: Nên có trong MVP mở rộng, sau khi luồng tài chính cơ bản ổn định.
+
+12.3. Out of Scope for MVP
+
+* Kế toán kép đầy đủ theo chuẩn pháp định.
+* Tự động lập và nộp tờ khai thuế.
+* Tích hợp nộp thuế điện tử.
+* Tích hợp hóa đơn điện tử đầy đủ.
+* Tự động đồng bộ ngân hàng.
+* Tích hợp tự động mọi sàn thương mại điện tử.
+* Quản lý kho chuyên sâu.
+* Quản lý sản xuất.
+* Payroll chuyên sâu.
+* Multi-currency accounting nâng cao.
+* Consolidated Financial Statements.
+* Dự báo AI nâng cao.
+* Tự động đề xuất tối ưu thuế.
+* Quản lý tài sản cố định đầy đủ theo chuẩn kế toán.
+
+12.4. MVP Acceptance Criteria
+
+MVP chỉ được xem là đạt yêu cầu khi:
+
+1. Người dùng tạo được Business và cấu hình thông tin tài chính.
+2. Người dùng tạo được doanh thu và chi phí.
+3. Người dùng ghi nhận được khoản thu/chi thực tế.
+4. Hệ thống hỗ trợ thanh toán một phần và nhiều lần.
+5. Hệ thống phân biệt được doanh thu và tiền thu.
+6. Hệ thống phân biệt được chi phí và tiền chi.
+7. Hệ thống tính được giá vốn và lợi nhuận gộp.
+8. Hệ thống tính được lợi nhuận hoạt động và lợi nhuận ròng quản trị theo cấu hình.
+9. Hệ thống hiển thị được dòng tiền.
+10. Hệ thống quản lý được công nợ.
+11. Hệ thống không ghi trùng doanh thu hoặc chi phí khi thanh toán công nợ.
+12. Hệ thống xử lý đúng chuyển khoản nội bộ, vay vốn, trả nợ và góp vốn.
+13. Hệ thống có thể truy xuất giao dịch nguồn từ báo cáo.
+14. Hệ thống lưu lịch sử thay đổi dữ liệu tài chính.
+15. Hệ thống xuất được báo cáo cơ bản.
+
+⸻
+
+13. EXAMPLE FINANCIAL REPORT
+
+Giả sử một doanh nghiệp có dữ liệu trong tháng:
+
+Chỉ tiêu	Giá trị
+Gross Revenue	200.000.000
+Discounts & Returns	5.000.000
+Net Revenue	195.000.000
+COGS	80.000.000
+Gross Profit	115.000.000
+Personnel Expense	20.000.000
+Rent Expense	10.000.000
+Marketing Expense	8.000.000
+Other Operating Expense	7.000.000
+Operating Profit	70.000.000
+Financial Net Expense	3.000.000
+Other Net Income	2.000.000
+Profit Before Tax	69.000.000
+Estimated Income Tax Expense	10.000.000
+Net Profit	59.000.000
+
+Đây là báo cáo quản trị minh họa. Cách phân loại và tính thuế thực tế phải theo cấu hình doanh nghiệp và phương pháp áp dụng.
+
+⸻
+
+14. PRODUCT CONFIGURATION & INDUSTRY TEMPLATES
+
+14.1. General Configuration
+
+Khi tạo Business, người dùng thiết lập:
+
+* Business Name.
+* Business Type.
+* Industry.
+* Currency.
+* Financial Period.
+* Revenue Categories.
+* Expense Categories.
+* Cost Behavior.
+* Financial Accounts.
+* Tax Profile.
+* Inventory Usage.
+* Branch/Department Usage.
+* Reporting Preferences.
+
+14.2. Industry Templates
+
+Retail Template
+
+Danh mục mặc định:
+
+* Product Revenue.
+* COGS.
+* Inventory Purchase.
+* Marketplace Fee.
+* Shipping.
+* Marketing.
+* Rent.
+* Employee Cost.
+
+F&B Template
+
+* Food Revenue.
+* Beverage Revenue.
+* Raw Material Cost.
+* Labor Cost.
+* Rent.
+* Utilities.
+* Delivery Platform Fee.
+* Marketing.
+
+Service Template
+
+* Service Revenue.
+* Contract Revenue.
+* Personnel Cost.
+* Project Cost.
+* Software Subscription.
+* Marketing.
+* Administration.
+
+Trading Template
+
+* Product Revenue.
+* Import Cost.
+* COGS.
+* Logistics.
+* Customs-related Costs.
+* Supplier Payables.
+* Bank Fees.
+
+Template chỉ là bộ danh mục, quy tắc gợi ý và cấu hình ban đầu. Người dùng có thể chỉnh sửa.
+
+⸻
+
+15. FUTURE ROADMAP
+
+Phase 1 – Financial Foundation
+
+* Revenue.
+* Expense.
+* Accounts.
+* Payments.
+* Receivables.
+* Payables.
+* P&L.
+* Cash Flow.
+* Basic COGS.
+* Audit.
+
+Phase 2 – Financial Control
+
+* Budget.
+* Tax Tracking.
+* Assets & Liabilities.
+* Period Closing.
+* Advanced Cost Management.
+* Multi-branch.
+* Financial Forecast.
+
+Phase 3 – Business Intelligence
+
+* Channel Profitability.
+* Product Profitability.
+* Branch Profitability.
+* Cash Forecast.
+* Business Health Score.
+* Financial Alerts.
+* AI Financial Assistant.
+
+Phase 4 – Financial Ecosystem
+
+* Bank Integrations.
+* E-invoice Integrations.
+* Marketplace Integrations.
+* Payment Gateway Integrations.
+* Accounting Software Integrations.
+* Advanced Inventory.
+* Multi-currency.
+* Consolidated Reporting.
+
+⸻
+
+16. CRITICAL PRODUCT DECISIONS
+
+Các quyết định dưới đây cần được giữ nhất quán trong quá trình phát triển:
+
+1. Business Financial OS là hệ thống quản trị tài chính, không phải phần mềm kế toán pháp định.
+2. Universal Core là nền tảng nghiệp vụ chung; ngành nghề chỉ thay đổi cấu hình.
+3. Doanh thu và dòng tiền là hai khái niệm khác nhau.
+4. Chi phí và thanh toán chi phí là hai khái niệm khác nhau.
+5. Giá vốn phải được xử lý riêng với chi phí vận hành.
+6. Fixed/Variable là tính chất chi phí, không phải danh mục chi phí.
+7. Thuế và phí là hai domain khác nhau.
+8. Vay vốn, góp vốn, rút vốn và chuyển tiền nội bộ không phải doanh thu/chi phí.
+9. Công nợ phải được quản lý xuyên suốt vòng đời từ phát sinh đến thanh toán.
+10. Báo cáo phải truy xuất được về dữ liệu nguồn.
+11. Không được thay đổi dữ liệu lịch sử mà không có Audit Trail.
+12. AI chỉ hỗ trợ giải thích, phát hiện bất thường và đề xuất; số liệu tài chính phải do Financial Calculation Engine tính toán.
+
+⸻
+
+17. DEFINITION OF PRODUCT SUCCESS
+
+Business Financial OS thành công khi một chủ doanh nghiệp có thể mở hệ thống và trả lời được năm câu hỏi:
+
+1. Doanh nghiệp đã kiếm được bao nhiêu tiền?
+2. Doanh nghiệp đã tiêu bao nhiêu tiền và tiêu vào đâu?
+3. Doanh nghiệp thực sự đang có lãi hay lỗ?
+4. Doanh nghiệp hiện có bao nhiêu tiền và còn những khoản nợ nào?
+5. Nếu tiếp tục hoạt động theo tình hình hiện tại, tài chính sắp tới sẽ ra sao?
+
+Product Promise:
+
+“Understand your business. Control your money. Know your profit.”
+
+Business Financial OS không chỉ ghi lại những gì đã xảy ra. Sản phẩm phải giúp doanh nghiệp hiểu tình hình tài chính hiện tại và chủ động đưa ra quyết định tiếp theo.

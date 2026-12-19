@@ -1,0 +1,2040 @@
+BUSINESS FINANCIAL OS
+
+BUSINESS RULES & FINANCIAL SCENARIOS SPECIFICATION
+
+Document Version: 1.0
+Product: Business Financial OS
+Market: Vietnam
+Scope: Management Financial System
+Tax Scope: Tax Tracking
+Customer Scope: Universal – Micro Business, Stores, Small Businesses, SMEs
+Platform: Web / Mobile Web
+UX Approach: Professional, Configuration-driven, Hierarchical Inheritance
+
+⸻
+
+PART I. BUSINESS RULES SPECIFICATION
+
+1. PURPOSE & SCOPE
+
+1.1. Purpose
+
+Tài liệu này định nghĩa các quy tắc nghiệp vụ tài chính và những tình huống vận hành mà Business Financial OS phải xử lý chính xác.
+
+Mục tiêu:
+
+* Chuẩn hóa cách ghi nhận doanh thu và chi phí.
+* Phân biệt sự kiện kinh tế với giao dịch tiền.
+* Quản lý công nợ xuyên suốt vòng đời.
+* Tính toán lợi nhuận và dòng tiền chính xác.
+* Quản lý giá vốn và chi phí vận hành.
+* Theo dõi thuế, phí, tài sản và nghĩa vụ tài chính.
+* Đảm bảo dữ liệu nhất quán giữa các báo cáo.
+* Cho phép cấu hình theo nhiều cấp.
+* Hỗ trợ nhiều ngành nghề mà không tạo workflow riêng cho từng ngành.
+* Đảm bảo mọi dữ liệu tài chính có thể truy xuất nguồn gốc.
+
+1.2. Scope Boundaries
+
+Hệ thống là Management Financial System.
+
+Hệ thống không mặc định thực hiện:
+
+* Hạch toán đầy đủ theo chế độ kế toán pháp định.
+* Lập và nộp tờ khai thuế.
+* Tự động xác nhận nghĩa vụ thuế pháp lý.
+* Thay thế phần mềm hóa đơn điện tử.
+* Thay thế hệ thống POS hoặc ERP chuyên sâu.
+
+Các báo cáo được cung cấp là báo cáo quản trị. Việc sử dụng dữ liệu cho mục đích kế toán, thuế hoặc pháp lý cần được kiểm tra theo quy định và loại hình kinh doanh tương ứng.
+
+⸻
+
+2. CORE FINANCIAL CONCEPTS
+
+Đây là nhóm khái niệm bắt buộc phải thống nhất trong toàn bộ sản phẩm.
+
+2.1. Economic Event
+
+Sự kiện kinh tế phát sinh trong hoạt động kinh doanh.
+
+Ví dụ:
+
+* Bán hàng.
+* Cung cấp dịch vụ.
+* Phát sinh chi phí thuê mặt bằng.
+* Mua hàng tồn kho.
+* Mua thiết bị.
+* Nhận khoản vay.
+* Phát sinh nghĩa vụ phải trả.
+
+Economic Event quyết định doanh thu, chi phí, tài sản, công nợ hoặc vốn thay đổi như thế nào.
+
+2.2. Cash Transaction
+
+Giao dịch làm thay đổi số dư tiền.
+
+Ví dụ:
+
+* Thu tiền khách hàng.
+* Thanh toán nhà cung cấp.
+* Thanh toán tiền thuê.
+* Chuyển tiền giữa tài khoản.
+* Nhận tiền vay.
+* Trả nợ.
+
+Cash Transaction không mặc định là doanh thu hoặc chi phí.
+
+2.3. Financial Obligation
+
+Nghĩa vụ tài chính phát sinh, bao gồm:
+
+* Receivable: Phải thu.
+* Payable: Phải trả.
+* Tax Payable: Thuế phải nộp.
+* Loan Payable: Khoản vay phải trả.
+* Other Liability: Nghĩa vụ khác.
+
+2.4. Management Financial Record
+
+Bản ghi quản trị tài chính được tạo từ Economic Event và Cash Transaction.
+
+Đây là nguồn dữ liệu để tổng hợp:
+
+* Profit & Loss.
+* Cash Flow.
+* Receivables.
+* Payables.
+* Assets & Liabilities.
+* Budget.
+* Financial Analytics.
+
+2.5. Recognition Basis
+
+Hệ thống hỗ trợ hai góc nhìn quản trị:
+
+Accrual View
+
+Ghi nhận doanh thu và chi phí theo thời điểm phát sinh kinh tế.
+
+Cash View
+
+Ghi nhận thu nhập và chi tiêu theo thời điểm tiền thực tế biến động.
+
+Hai góc nhìn phải dùng chung dữ liệu nguồn và không được cộng trùng.
+
+Mỗi Business cần cấu hình phương pháp ghi nhận mặc định cho báo cáo. Người dùng có thể chuyển đổi góc nhìn khi xem các báo cáo được hỗ trợ.
+
+Lưu ý: Cash View không được gọi nhầm là báo cáo lợi nhuận kế toán. Cần phân biệt rõ tên gọi và công thức.
+
+⸻
+
+3. CONFIGURATION & INHERITANCE RULES
+
+Đây là nguyên tắc nền tảng của toàn hệ thống.
+
+3.1. Configuration Hierarchy
+
+Cấu hình được quản lý theo cấu trúc:
+
+System → Business → Store/Branch
+
+Trong đó:
+
+* System: Cấu hình mặc định toàn nền tảng.
+* Business: Cấu hình của một doanh nghiệp.
+* Store/Branch: Cấu hình riêng của cửa hàng hoặc chi nhánh.
+
+Industry Template là nguồn cấu hình khởi tạo, không phải một cấp quyền cao hơn System hoặc Business.
+
+3.2. Configuration Categories
+
+Các nhóm cấu hình tối thiểu:
+
+Group	Configurable Values
+Revenue	Revenue Categories, Revenue Types, Channels
+Expense	Expense Categories, Expense Types
+Cost	Cost Behavior, Cost Classification
+Transaction	Transaction Types, Statuses
+Account	Account Types, Payment Methods
+Payment	Payment Rules, Allocation Policies
+Financial	Recognition Basis, Reporting Period
+Calculation	Formula Parameters, Rounding Rules
+Tax	Tax Types, Tax Methods, Tax Periods
+Fee	Fee Categories, Fee Treatment
+Inventory	Costing Method, Stock Policies
+Budget	Alert Thresholds, Budget Categories
+Approval	Approval Workflow, Approval Limits
+Organization	Branch, Department, Project Dimensions
+Reporting	Report Templates, Grouping Rules
+Notification	Reminder Rules, Alert Rules
+Industry	Industry Templates
+
+3.3. Configuration Inheritance
+
+CFG-001: Mỗi cấu hình phải xác định phạm vi áp dụng.
+
+CFG-002: Cấu hình tại System là giá trị mặc định toàn hệ thống.
+
+CFG-003: Business kế thừa cấu hình System nếu chưa có override.
+
+CFG-004: Store/Branch kế thừa cấu hình hiệu lực từ Business.
+
+CFG-005: Store/Branch có thể override cấu hình nếu loại cấu hình đó cho phép.
+
+CFG-006: Cấu hình cấp dưới không được thay đổi trực tiếp cấu hình cấp trên.
+
+CFG-007: Khi bỏ override, hệ thống phải sử dụng lại cấu hình kế thừa.
+
+CFG-008: Cấu hình mới tại cấp trên chỉ ảnh hưởng các cấp dưới đang kế thừa, không được tự động ghi đè cấu hình đã override.
+
+CFG-009: Mỗi cấu hình phải xác định khả năng kế thừa, override, thêm mới, chỉnh sửa và vô hiệu hóa.
+
+CFG-010: Cấu hình bắt buộc của hệ thống không được xóa tùy tiện.
+
+CFG-011: Cấu hình có ảnh hưởng đến báo cáo tài chính phải có version và thời gian hiệu lực.
+
+CFG-012: Mọi thay đổi cấu hình phải được lưu AuditLog.
+
+CFG-013: Cấu hình mới không được làm thay đổi ngược kết quả của kỳ đã khóa.
+
+CFG-014: Khi cấu hình bị deprecated, dữ liệu lịch sử vẫn phải đọc được.
+
+CFG-015: Cấu hình có tham chiếu đến giao dịch lịch sử không được xóa vật lý.
+
+3.4. Configuration Resolution
+
+Thứ tự tìm cấu hình hiệu lực:
+
+1. Store/Branch Override.
+2. Business Override.
+3. System Default.
+4. Industry Template chỉ được dùng khi khởi tạo hoặc khi được lựa chọn rõ ràng.
+
+Ví dụ:
+
+System quy định Expense Category mặc định là Marketing.
+
+Business A thêm Digital Advertising.
+
+Store A1 kế thừa cả hai.
+
+Store A2 override tên hoặc quy tắc hiển thị của một danh mục được phép.
+
+Các danh mục riêng của Business không tự động xuất hiện trong Business khác.
+
+3.5. Configuration Change Scenarios
+
+Scenario	Expected Result
+System thêm danh mục mới	Business chưa override nhận được danh mục mới theo chính sách áp dụng
+Business thêm danh mục	Các Store thuộc Business có thể kế thừa
+Store override danh mục	Chỉ Store đó sử dụng cấu hình riêng
+Business đổi tên danh mục	Store kế thừa nhận tên mới; Store override giữ cấu hình riêng
+System deprecated danh mục	Không cho tạo giao dịch mới bằng danh mục đó sau thời điểm hiệu lực
+Danh mục đã được sử dụng	Giữ nguyên tham chiếu lịch sử
+Store bỏ override	Quay về giá trị kế thừa hiện tại
+Cấu hình có hiệu lực từ kỳ sau	Giao dịch trước ngày hiệu lực giữ cách xử lý cũ
+
+3.6. Configuration Types
+
+Nên phân biệt ba nhóm:
+
+A. Reference Configuration
+
+Danh mục, loại giao dịch, phương thức thanh toán, trạng thái.
+
+Có thể thêm mới và tùy chỉnh trong phạm vi được cấp quyền.
+
+B. Business Policy Configuration
+
+Quy tắc duyệt, ngưỡng cảnh báo, kỳ tài chính, cách phân loại và báo cáo.
+
+Có thể override theo phạm vi được cấp quyền.
+
+C. Financial Integrity Rules
+
+Quy tắc bảo vệ tính đúng đắn của dữ liệu tài chính.
+
+Ví dụ:
+
+* Không ghi nhận doanh thu lần hai khi thu công nợ.
+* Không ghi nhận chuyển khoản nội bộ là doanh thu.
+* Không cho phép thanh toán vượt số dư khoản phải trả nếu không có nghiệp vụ tương ứng.
+
+Các quy tắc này không được cho phép Business tùy tiện vô hiệu hóa.
+
+⸻
+
+4. GENERAL FINANCIAL RULES
+
+4.1. Data Ownership
+
+FIN-001: Mỗi Financial Event phải thuộc một Business.
+
+FIN-002: Mỗi Financial Event có thể thuộc một Branch, Department hoặc Project.
+
+FIN-003: Giao dịch phải xác định rõ loại nghiệp vụ.
+
+FIN-004: Mọi giao dịch đã ghi nhận phải có ngày phát sinh và giá trị tiền tệ.
+
+FIN-005: Giao dịch có thể liên kết với Customer, Supplier hoặc Contact.
+
+FIN-006: Mọi giao dịch có thể đính kèm chứng từ.
+
+FIN-007: Không cho phép một giao dịch thuộc đồng thời nhiều Business.
+
+FIN-008: Người dùng chỉ được xem và thao tác dữ liệu thuộc phạm vi được cấp quyền.
+
+4.2. Monetary Rules
+
+FIN-009: Tiền tệ mặc định được cấu hình ở cấp Business.
+
+FIN-010: Giao dịch sử dụng đồng tiền khác phải có tỷ giá và ngày áp dụng nếu hệ thống hỗ trợ đa tiền tệ.
+
+FIN-011: Phải lưu giá trị gốc và giá trị quy đổi nếu có.
+
+FIN-012: Không làm tròn từng bước trung gian nếu việc đó gây sai lệch tổng.
+
+FIN-013: Quy tắc làm tròn phải được cấu hình và áp dụng nhất quán.
+
+FIN-014: Số tiền bằng 0 chỉ được phép với loại nghiệp vụ được định nghĩa rõ.
+
+FIN-015: Không sử dụng số âm tùy tiện để biểu diễn giao dịch đảo. Phải có Adjustment, Refund hoặc Reversal tương ứng.
+
+4.3. Transaction Lifecycle
+
+Financial Event cần hỗ trợ trạng thái nghiệp vụ:
+
+* Draft
+* Pending Approval
+* Approved
+* Posted
+* Reversed
+* Cancelled
+
+Trạng thái thanh toán được quản lý độc lập:
+
+* Unpaid
+* Partially Paid
+* Paid
+* Overpaid / Unapplied Credit nếu được hỗ trợ
+* Not Applicable
+
+Không được dùng một trạng thái duy nhất để đại diện cả trạng thái phê duyệt và trạng thái thanh toán.
+
+4.4. Audit Rules
+
+FIN-016: Giao dịch đã Posted không được xóa cứng.
+
+FIN-017: Thay đổi giao dịch Posted phải tạo lịch sử.
+
+FIN-018: Đảo giao dịch phải tham chiếu giao dịch gốc.
+
+FIN-019: Lưu người tạo, người cập nhật, thời điểm và lý do.
+
+FIN-020: Không được chỉnh sửa trực tiếp dữ liệu nguồn thông qua chức năng sửa báo cáo.
+
+FIN-021: Tổng hợp báo cáo phải tái tạo được từ dữ liệu nguồn.
+
+⸻
+
+5. REVENUE BUSINESS RULES
+
+5.1. Revenue Recognition
+
+REV-001: Doanh thu được ghi nhận theo ngày phát sinh kinh tế.
+
+REV-002: Ngày thu tiền không thay thế ngày ghi nhận doanh thu trong Accrual View.
+
+REV-003: Doanh thu có thể phát sinh trước, đồng thời hoặc sau thời điểm thu tiền tùy nghiệp vụ và chính sách ghi nhận.
+
+REV-004: Doanh thu chưa thu tiền có thể tạo Receivable.
+
+REV-005: Thu tiền từ Receivable không tạo thêm Revenue.
+
+REV-006: Doanh thu phải có Revenue Category.
+
+REV-007: Revenue Channel là chiều phân tích độc lập với Revenue Category.
+
+REV-008: Discount và Sales Return phải được thể hiện riêng.
+
+REV-009: Tiền đặt cọc không mặc định là doanh thu.
+
+REV-010: Doanh thu tài chính và thu nhập khác phải được phân biệt với doanh thu hoạt động.
+
+5.2. Revenue Amount
+
+Gross Revenue = Quantity × Unit Price, tổng hợp theo các Revenue Items trước các khoản giảm trừ.
+
+Net Revenue = Gross Revenue - Discounts - Sales Returns - Revenue Adjustments
+
+Nếu có thuế gián thu, hệ thống phải lưu riêng thành phần thuế và cấu hình cách trình bày doanh thu quản trị.
+
+5.3. Revenue Status
+
+Status	Meaning
+Draft	Đang nhập
+Pending Approval	Chờ duyệt
+Approved	Đã duyệt
+Posted	Đã ghi nhận
+Partially Paid	Đã thu một phần
+Paid	Đã thu đủ
+Reversed	Đã đảo
+Cancelled	Đã hủy
+
+Posted và Payment Status là hai thuộc tính độc lập.
+
+5.4. Revenue Adjustments
+
+Các loại điều chỉnh:
+
+* Discount.
+* Sales Return.
+* Refund.
+* Price Adjustment.
+* Revenue Correction.
+* Cancellation.
+
+Mỗi điều chỉnh phải tham chiếu Revenue gốc nếu có liên quan.
+
+⸻
+
+6. EXPENSE BUSINESS RULES
+
+6.1. Expense Recognition
+
+EXP-001: Chi phí được ghi nhận theo thời điểm phát sinh nghĩa vụ kinh tế.
+
+EXP-002: Ngày thanh toán không mặc định là ngày phát sinh chi phí.
+
+EXP-003: Chi phí chưa thanh toán phải được thể hiện trong Payables nếu có nghĩa vụ phải trả.
+
+EXP-004: Thanh toán Payable không ghi nhận Expense lần thứ hai.
+
+EXP-005: Expense phải có Expense Category.
+
+EXP-006: Expense có thể có Cost Behavior.
+
+EXP-007: Cost Behavior không được suy luận chỉ từ tên danh mục.
+
+EXP-008: Expense có thể phân bổ theo Branch, Department, Project hoặc Business Unit.
+
+EXP-009: Chi phí trả trước phải có cơ chế phân bổ theo kỳ.
+
+EXP-010: Chi phí định kỳ dự kiến không phải chi phí thực tế.
+
+6.2. Expense Classification
+
+Hai chiều phân loại độc lập:
+
+Expense Category
+
+* Cost of Goods Sold.
+* Personnel.
+* Rent.
+* Utilities.
+* Marketing.
+* Logistics.
+* Administration.
+* Technology.
+* Financial Expense.
+* Tax Expense.
+* Maintenance.
+* Depreciation.
+* Other.
+
+Cost Behavior
+
+* Fixed.
+* Variable.
+* Semi-variable.
+* One-time / Irregular.
+* Unclassified.
+
+Một danh mục có thể chứa nhiều loại hành vi chi phí tùy từng giao dịch.
+
+6.3. Recurring Expense
+
+EXP-011: Recurring Schedule chỉ tạo nghĩa vụ dự kiến hoặc bản nháp, không mặc định ghi nhận chi phí thực tế.
+
+EXP-012: Người dùng có thể xác nhận số tiền thực tế khác số dự kiến.
+
+EXP-013: Schedule có thể thay đổi từ kỳ sau mà không sửa lịch sử.
+
+EXP-014: Có thể tạm dừng hoặc kết thúc lịch định kỳ.
+
+EXP-015: Một kỳ không được tự động tạo hai Expense trùng nhau từ cùng Schedule.
+
+6.4. Expense Allocation
+
+Hỗ trợ các phương pháp:
+
+* Percentage.
+* Fixed Amount.
+* Equal Allocation.
+* Quantity-based Allocation.
+* Revenue-based Allocation.
+* Custom Allocation.
+
+Tổng phân bổ phải khớp tổng chi phí nguồn.
+
+Nếu phân bổ chưa đủ 100%, hệ thống phải giữ phần chưa phân bổ và cảnh báo.
+
+⸻
+
+7. PAYMENT & CASH RULES
+
+7.1. Payment
+
+PAY-001: Payment phải thuộc một Financial Account.
+
+PAY-002: Payment phải có Payment Date.
+
+PAY-003: Payment có thể liên kết với Revenue, Expense, Receivable hoặc Payable.
+
+PAY-004: Một Payment có thể phân bổ cho nhiều khoản.
+
+PAY-005: Một khoản công nợ có thể nhận nhiều Payment.
+
+PAY-006: Tổng Payment Allocation không được vượt Payment Amount.
+
+PAY-007: Phần Payment chưa phân bổ phải được thể hiện rõ.
+
+PAY-008: Payment bị hủy phải đảo biến động tài khoản và xử lý lại các Allocation liên quan.
+
+PAY-009: Không được xóa Payment đã đối soát mà không có quy trình điều chỉnh.
+
+7.2. Internal Transfer
+
+PAY-010: Internal Transfer gồm tài khoản nguồn và tài khoản đích.
+
+PAY-011: Hai tài khoản phải thuộc phạm vi Business hợp lệ.
+
+PAY-012: Transfer không tạo Revenue hoặc Expense.
+
+PAY-013: Phí chuyển khoản phải là một Expense riêng nếu có.
+
+PAY-014: Transfer liên tài khoản khác tiền tệ phải có tỷ giá và xử lý chênh lệch theo cấu hình.
+
+7.3. Account Balance
+
+Account Balance = Opening Balance + Posted Inflows - Posted Outflows
+
+Số dư cần phân biệt:
+
+* Book Balance: Số dư theo giao dịch hệ thống.
+* Reconciled Balance: Số dư đã đối soát.
+* Available Balance: Số dư có thể sử dụng theo chính sách tài khoản, nếu có dữ liệu hỗ trợ.
+
+Không được mặc định ba số dư này giống nhau.
+
+⸻
+
+8. RECEIVABLE & PAYABLE RULES
+
+8.1. Receivable
+
+AR-001: Receivable phát sinh từ doanh thu hoặc nghiệp vụ tạo quyền thu tiền.
+
+AR-002: Một Revenue có thể tạo một hoặc nhiều Receivable theo điều khoản.
+
+AR-003: Receivable có thể thanh toán một phần.
+
+AR-004: Receivable có thể thanh toán nhiều lần.
+
+AR-005: Thu tiền phải phân bổ vào Receivable.
+
+AR-006: Collection không tạo doanh thu mới.
+
+AR-007: Receivable có thể được điều chỉnh hoặc xóa nợ theo nghiệp vụ riêng và có quyền phê duyệt.
+
+AR-008: Receivable phải có Due Date nếu có điều khoản thanh toán.
+
+AR-009: Hệ thống phải hỗ trợ Aging.
+
+8.2. Payable
+
+AP-001: Payable phát sinh từ Expense hoặc nghiệp vụ tạo nghĩa vụ thanh toán.
+
+AP-002: Một Expense có thể tạo một hoặc nhiều Payables.
+
+AP-003: Payable có thể thanh toán một phần hoặc nhiều lần.
+
+AP-004: Thanh toán Payable không ghi nhận Expense mới.
+
+AP-005: Payable có thể được điều chỉnh theo quy trình.
+
+AP-006: Payable phải hỗ trợ Due Date và Aging.
+
+8.3. Aging
+
+Aging phải sử dụng ngày báo cáo và ngày đến hạn.
+
+Nhóm mặc định:
+
+* Not Due.
+* 1–30 Days Overdue.
+* 31–60 Days Overdue.
+* 61–90 Days Overdue.
+* Over 90 Days.
+
+Các khoảng thời gian phải cho phép cấu hình.
+
+⸻
+
+9. INVENTORY & COGS RULES
+
+INV-001: Mua hàng tồn kho không tự động ghi nhận toàn bộ vào COGS.
+
+INV-002: COGS được ghi nhận khi hàng được bán hoặc dịch vụ được cung cấp theo phương pháp ghi nhận đã chọn.
+
+INV-003: Inventory Purchase phải tạo biến động tồn kho nếu doanh nghiệp sử dụng Inventory Module.
+
+INV-004: Goods Return phải có chính sách xử lý số lượng và giá vốn.
+
+INV-005: Stock Adjustment phải có lý do.
+
+INV-006: Negative Stock phải theo chính sách cấu hình.
+
+INV-007: Giá vốn phải xác định phương pháp tính.
+
+INV-008: Giá vốn bằng 0 phải có cảnh báo.
+
+INV-009: Hàng hư hỏng hoặc thất thoát phải được phân loại riêng.
+
+INV-010: Không được vừa ghi nhận giá vốn thủ công vừa tự động ghi nhận giá vốn tồn kho cho cùng một lượng hàng.
+
+MVP hỗ trợ:
+
+* Manual COGS.
+* Simple Inventory Quantity.
+* Configurable Unit Cost.
+* Basic Stock Adjustment.
+
+FIFO và Weighted Average có thể triển khai ở giai đoạn sau.
+
+⸻
+
+10. TAX & FEE RULES
+
+10.1. Tax Tracking
+
+TAX-001: Tax Profile phải gắn với Business.
+
+TAX-002: Tax Rule phải có Effective From và Effective To.
+
+TAX-003: Tax Obligation phải có trạng thái Estimated, Confirmed, Partially Paid, Paid hoặc Adjusted.
+
+TAX-004: Thanh toán thuế không được tự động tạo thêm Tax Expense nếu nghĩa vụ thuế đã được ghi nhận.
+
+TAX-005: Thuế gián thu có thể là nghĩa vụ phải trả thay vì chi phí tùy phương pháp áp dụng.
+
+TAX-006: Tax Rule thay đổi không tự động viết lại kỳ lịch sử.
+
+TAX-007: Thuế ước tính phải phân biệt với thuế đã xác nhận.
+
+TAX-008: Mọi Tax Adjustment phải có lý do và AuditLog.
+
+TAX-009: Hệ thống không được tuyên bố Tax Tracking tương đương kê khai thuế pháp định.
+
+10.2. Fee Tracking
+
+Fee Categories:
+
+* Marketplace Fee.
+* Payment Processing Fee.
+* Bank Fee.
+* Delivery Fee.
+* Commission.
+* Service Fee.
+* Penalty.
+* Other Fee.
+
+FEE-001: Fee phải được ghi nhận theo nghiệp vụ nguồn.
+
+FEE-002: Fee phải được phân loại riêng với Revenue.
+
+FEE-003: Fee có thể được khấu trừ trực tiếp vào khoản thanh toán từ đối tác.
+
+FEE-004: Fee không được làm mất khả năng truy xuất Gross Revenue.
+
+FEE-005: Một khoản Fee không được ghi nhận hai lần khi đối soát.
+
+⸻
+
+11. ASSET, LIABILITY & EQUITY RULES
+
+11.1. Assets
+
+AST-001: Mua tài sản không mặc định là Expense toàn bộ trong kỳ.
+
+AST-002: Asset phải có Acquisition Date và Acquisition Cost.
+
+AST-003: Asset có thể có Useful Life và Depreciation Method.
+
+AST-004: Khấu hao quản trị phải được ghi nhận theo kỳ.
+
+AST-005: Thanh lý tài sản phải ghi nhận tiền thu, giá trị còn lại và lãi/lỗ quản trị nếu được hỗ trợ.
+
+11.2. Liabilities
+
+LIA-001: Loan Receipt làm tăng Cash và Loan Liability.
+
+LIA-002: Loan Principal Repayment làm giảm Cash và Loan Liability.
+
+LIA-003: Interest Expense được ghi nhận riêng.
+
+LIA-004: Payroll Payable, Tax Payable và Supplier Payable không được ghi nhận trùng.
+
+11.3. Equity
+
+EQU-001: Owner Contribution không phải Revenue.
+
+EQU-002: Owner Withdrawal không phải Operating Expense.
+
+EQU-003: Retained Profit phải được tổng hợp từ kết quả kinh doanh theo quy tắc quản trị.
+
+⸻
+
+12. BUDGET & FORECAST RULES
+
+BUD-001: Budget phải xác định kỳ áp dụng.
+
+BUD-002: Budget có thể phân theo Revenue, Expense, Branch, Department hoặc Project.
+
+BUD-003: Actual phải lấy từ dữ liệu tài chính đã ghi nhận, không lấy từ dữ liệu dự kiến.
+
+BUD-004: Budget không được cộng vào P&L.
+
+BUD-005: Budget Variance phải tính từ Actual và Budget cùng phạm vi.
+
+BUD-006: Ngưỡng cảnh báo có thể cấu hình.
+
+BUD-007: Forecast phải phân biệt Actual, Committed và Estimated.
+
+BUD-008: Forecast không được trộn với số liệu thực tế trong báo cáo lịch sử.
+
+BUD-009: Thay đổi Forecast không được làm thay đổi giao dịch nguồn.
+
+⸻
+
+13. FINANCIAL PERIOD & CLOSING RULES
+
+PER-001: Business phải có Financial Period Configuration.
+
+PER-002: Financial Period có trạng thái Open, Closing, Closed.
+
+PER-003: Giao dịch thuộc kỳ Closed không được chỉnh sửa trực tiếp.
+
+PER-004: Điều chỉnh kỳ đã khóa phải có quyền phù hợp.
+
+PER-005: Mọi điều chỉnh phải tham chiếu giao dịch gốc nếu có.
+
+PER-006: Báo cáo kỳ đã khóa phải tái tạo được.
+
+PER-007: Mở lại kỳ phải ghi AuditLog và lý do.
+
+PER-008: Cấu hình mới không được tự động làm thay đổi báo cáo kỳ đã khóa.
+
+⸻
+
+14. FINANCIAL CALCULATION SPECIFICATION
+
+14.1. Profit & Loss
+
+Gross Revenue = Tổng doanh thu trước giảm trừ.
+
+Net Revenue = Gross Revenue - Discounts - Returns - Revenue Adjustments.
+
+Gross Profit = Net Revenue - COGS.
+
+Contribution Margin = Net Revenue - Variable Costs.
+
+Operating Profit = Gross Profit - Operating Expenses.
+
+Profit Before Tax = Operating Profit + Financial Income - Financial Expenses + Other Income - Other Expenses.
+
+Net Profit = Profit Before Tax - Income Tax Expense.
+
+Các nhóm phải được mapping thông qua Report Configuration. Không hardcode tên danh mục cụ thể vào công thức báo cáo.
+
+14.2. Cash Flow
+
+Net Cash Flow = Cash Inflows - Cash Outflows.
+
+Ending Cash = Opening Cash + Net Cash Flow.
+
+Cash Flow Categories:
+
+* Operating.
+* Investing.
+* Financing.
+
+Cash Flow Classification phải dựa trên loại nghiệp vụ và cấu hình được kiểm soát.
+
+14.3. Receivable
+
+Outstanding Receivable = Original Receivable - Allocated Collections - Valid Adjustments.
+
+14.4. Payable
+
+Outstanding Payable = Original Payable - Allocated Payments - Valid Adjustments.
+
+14.5. Contribution Margin Ratio
+
+Contribution Margin Ratio = Contribution Margin / Net Revenue.
+
+Nếu Net Revenue bằng 0, trả về N/A.
+
+14.6. Break-even Revenue
+
+Break-even Revenue = Fixed Costs / Contribution Margin Ratio.
+
+Chỉ tính khi Contribution Margin Ratio lớn hơn 0.
+
+14.7. Budget Variance
+
+Budget Variance = Actual - Budget.
+
+Variance Percentage = (Actual - Budget) / Budget × 100%.
+
+Nếu Budget bằng 0, không tính phần trăm theo phép chia thông thường; phải hiển thị trạng thái phù hợp.
+
+14.8. Calculation Consistency
+
+CAL-001: Một giao dịch chỉ được tính vào một nhóm báo cáo tương ứng theo mapping hiệu lực.
+
+CAL-002: Không được cộng cùng một giá trị vào nhiều nhóm P&L do nhiều mapping trùng.
+
+CAL-003: Tổng chi tiết phải khớp tổng báo cáo.
+
+CAL-004: Reversal phải đảo ảnh hưởng của giao dịch gốc.
+
+CAL-005: Adjustment chỉ ảnh hưởng phần điều chỉnh, không sửa mất lịch sử.
+
+CAL-006: Số liệu báo cáo phải có thể truy xuất đến Financial Event.
+
+CAL-007: Công thức phải có version.
+
+CAL-008: Cùng một dữ liệu, cùng cấu hình và cùng kỳ phải cho cùng kết quả.
+
+CAL-009: Công thức không được phụ thuộc vào tên hiển thị của danh mục.
+
+CAL-010: Thay đổi công thức phải có hiệu lực rõ ràng và không tự động viết lại kỳ đã khóa.
+
+⸻
+
+PART II. FINANCIAL SCENARIOS SPECIFICATION
+
+15. SCENARIO FORMAT
+
+Mỗi Financial Scenario phải mô tả:
+
+1. Scenario ID.
+2. Business Context.
+3. Preconditions.
+4. User Actions.
+5. Financial Events.
+6. Expected Financial Impact.
+7. Expected Report Impact.
+8. Validation Rules.
+9. Edge Cases.
+
+Các giá trị trong ví dụ sử dụng VND và mang tính minh họa.
+
+Quy ước:
+
+* Revenue: Doanh thu.
+* Expense: Chi phí.
+* Cash: Tiền.
+* AR: Receivable.
+* AP: Payable.
+* COGS: Giá vốn.
+* P&L: Báo cáo kết quả kinh doanh.
+
+⸻
+
+16. REVENUE SCENARIOS
+
+REV-S01: Bán hàng và thu tiền ngay
+
+Context: Cửa hàng bán sản phẩm và khách hàng thanh toán ngay.
+
+Preconditions:
+
+* Business đã có Financial Account.
+* Revenue Category đã được cấu hình.
+* Sản phẩm có giá bán và giá vốn nếu sử dụng Inventory.
+
+Input:
+
+* Gross Revenue: 10,000,000.
+* Discount: 0.
+* Customer Payment: 10,000,000.
+
+Expected:
+
+Item	Amount
+Revenue	+10,000,000
+Cash	+10,000,000
+AR	0
+
+P&L:
+
+* Net Revenue tăng 10,000,000.
+* COGS tăng theo giá vốn nếu có.
+* Profit được tính theo COGS và các chi phí liên quan.
+
+Cash Flow:
+
+* Operating Inflow +10,000,000.
+
+Validation:
+
+* Không tạo AR nếu đã thanh toán đủ.
+* Không tạo Payment trùng.
+* Revenue và Payment phải liên kết.
+
+REV-S02: Bán hàng công nợ
+
+Input:
+
+* Revenue: 10,000,000.
+* Payment: 6,000,000.
+* Credit: 4,000,000.
+
+Expected:
+
+Item	Amount
+Revenue	+10,000,000
+Cash	+6,000,000
+AR	+4,000,000
+
+P&L:
+
+* Revenue +10,000,000.
+
+Cash Flow:
+
+* Inflow +6,000,000.
+
+Validation:
+
+* Không ghi Revenue theo số tiền đã thu.
+* AR phải bằng phần chưa thanh toán.
+
+REV-S03: Thu công nợ nhiều lần
+
+Initial AR: 4,000,000.
+
+Payments:
+
+* Payment 1: 1,000,000.
+* Payment 2: 2,000,000.
+* Payment 3: 1,000,000.
+
+Expected:
+
+Stage	Outstanding AR
+Initial	4,000,000
+After Payment 1	3,000,000
+After Payment 2	1,000,000
+After Payment 3	0
+
+Revenue không thay đổi trong các lần thu tiền.
+
+REV-S04: Bán hàng có giảm giá
+
+Input:
+
+* Gross Revenue: 10,000,000.
+* Discount: 1,000,000.
+* Payment: 9,000,000.
+
+Expected:
+
+* Gross Revenue: 10,000,000.
+* Discount: 1,000,000.
+* Net Revenue: 9,000,000.
+* Cash: +9,000,000.
+
+Discount phải hiển thị riêng trong báo cáo.
+
+REV-S05: Khách hàng trả hàng
+
+Original Sale:
+
+* Revenue: 10,000,000.
+* COGS: 6,000,000.
+
+Return:
+
+* Refund: 2,000,000.
+* Returned goods cost: 1,200,000.
+
+Expected:
+
+* Revenue Adjustment: -2,000,000.
+* Net Revenue còn 8,000,000.
+* Cash Outflow: 2,000,000 nếu đã hoàn tiền.
+* Inventory tăng 1,200,000 nếu hàng được nhập lại kho và đủ điều kiện.
+* COGS được đảo tương ứng 1,200,000.
+
+Nếu hàng không thể bán lại, phần giá trị không thu hồi phải được xử lý theo chính sách hàng hư hỏng.
+
+REV-S06: Nhận tiền đặt cọc
+
+Input:
+
+* Customer Deposit: 5,000,000.
+* Goods/Service chưa được cung cấp.
+
+Expected:
+
+* Cash +5,000,000.
+* Customer Advance Liability +5,000,000.
+* Revenue: 0.
+
+Khi giao hàng hoặc hoàn thành dịch vụ:
+
+* Chuyển phần phù hợp từ Customer Advance sang Revenue.
+* Phần chưa thực hiện vẫn được theo dõi như nghĩa vụ.
+
+REV-S07: Doanh thu từ nhiều kênh
+
+Một Business có:
+
+* Direct Sales: 20,000,000.
+* Facebook: 10,000,000.
+* Marketplace: 30,000,000.
+
+Expected:
+
+* Total Gross Revenue: 60,000,000.
+* Báo cáo phân tách theo Revenue Channel.
+* Phí nền tảng được ghi nhận riêng.
+* Không tạo Business riêng chỉ vì có nhiều kênh bán hàng.
+
+REV-S08: Hủy giao dịch đã Posted
+
+Preconditions:
+
+* Revenue đã Posted.
+* Payment đã ghi nhận.
+
+Expected:
+
+* Tạo Reversal hoặc Adjustment phù hợp.
+* Đảo công nợ và biến động tiền liên quan nếu nghiệp vụ yêu cầu.
+* Lưu liên kết với giao dịch gốc.
+* Không xóa lịch sử giao dịch.
+
+⸻
+
+17. EXPENSE SCENARIOS
+
+EXP-S01: Chi phí phát sinh và thanh toán ngay
+
+Input:
+
+* Rent Expense: 5,000,000.
+* Payment: 5,000,000.
+
+Expected:
+
+* Expense +5,000,000.
+* Cash -5,000,000.
+* AP = 0.
+
+P&L:
+
+* Operating Expense +5,000,000.
+
+Cash Flow:
+
+* Operating Outflow 5,000,000.
+
+EXP-S02: Chi phí phát sinh nhưng chưa thanh toán
+
+Input:
+
+* Supplier Expense: 8,000,000.
+* Payment: 0.
+
+Expected:
+
+* Expense +8,000,000.
+* AP +8,000,000.
+* Cash unchanged.
+
+P&L:
+
+* Expense +8,000,000.
+
+Cash Flow:
+
+* Không phát sinh Outflow.
+
+EXP-S03: Thanh toán chi phí nhiều lần
+
+Initial AP: 8,000,000.
+
+Payments:
+
+* 3,000,000.
+* 2,000,000.
+* 3,000,000.
+
+Expected:
+
+* AP lần lượt còn 5,000,000; 3,000,000; 0.
+* Expense chỉ được ghi nhận một lần.
+
+EXP-S04: Chi phí cố định
+
+Input:
+
+* Monthly Rent: 10,000,000.
+* Cost Behavior: Fixed.
+* Recurrence: Monthly.
+
+Expected:
+
+* Tạo Expense Schedule.
+* Đến kỳ, tạo Draft hoặc nhắc xác nhận.
+* Khi xác nhận, ghi nhận Expense.
+* Nếu thanh toán, ghi nhận Cash Outflow.
+
+EXP-S05: Chi phí biến đổi
+
+Input:
+
+* Sales Commission: 5% doanh thu đủ điều kiện.
+
+Expected:
+
+* Commission được tính theo cấu hình.
+* Chi phí được ghi nhận theo điều kiện phát sinh.
+* Không mặc định tính từ toàn bộ Gross Revenue nếu quy tắc hoa hồng sử dụng Net Revenue.
+
+Công thức và cơ sở tính phải được cấu hình rõ.
+
+EXP-S06: Chi phí bán biến đổi
+
+Input:
+
+* Electricity Base Fee: 500,000.
+* Variable Usage Fee: 2,000,000.
+
+Expected:
+
+* Tổng Expense: 2,500,000.
+* Cost Behavior: Semi-variable.
+* Có thể phân tích phần cố định và phần biến đổi nếu người dùng nhập tách riêng.
+
+EXP-S07: Chi phí trả trước
+
+Input:
+
+* Annual Insurance: 12,000,000.
+* Coverage: 12 months.
+* Payment: 12,000,000.
+
+Expected:
+
+Khi thanh toán:
+
+* Cash -12,000,000.
+* Prepaid Asset +12,000,000.
+* Expense chưa ghi nhận toàn bộ.
+
+Mỗi tháng:
+
+* Prepaid Asset -1,000,000.
+* Expense +1,000,000.
+
+Tổng Expense trong 12 tháng: 12,000,000.
+
+EXP-S08: Chi phí định kỳ thay đổi
+
+Input:
+
+* Tháng 1: 2,000,000.
+* Tháng 2: 2,500,000.
+* Tháng 3: 1,800,000.
+
+Expected:
+
+* Schedule vẫn giữ quy tắc định kỳ.
+* Expense thực tế được xác nhận theo từng kỳ.
+* Không tự động dùng 2,000,000 cho toàn bộ các tháng.
+
+EXP-S09: Chi phí dùng chung nhiều chi nhánh
+
+Input:
+
+* Shared Marketing Cost: 10,000,000.
+* Branch A: 60%.
+* Branch B: 40%.
+
+Expected:
+
+* Branch A: 6,000,000.
+* Branch B: 4,000,000.
+* Tổng phân bổ: 10,000,000.
+
+Không tạo thêm chi phí 10,000,000 cho mỗi chi nhánh.
+
+EXP-S10: Chi phí không có chứng từ
+
+Expected:
+
+* Cho phép ghi nhận nếu quyền hạn cho phép.
+* Document Status = Missing.
+* Hiển thị cảnh báo.
+* Báo cáo có thể lọc theo tình trạng chứng từ.
+* Không tự kết luận khoản chi được chấp nhận khi quyết toán thuế.
+
+⸻
+
+18. CASH & ACCOUNT SCENARIOS
+
+CASH-S01: Chuyển tiền nội bộ
+
+Input:
+
+* From Bank: 10,000,000.
+* To Cash: 10,000,000.
+
+Expected:
+
+* Bank -10,000,000.
+* Cash +10,000,000.
+* Total Cash and Cash Equivalents không đổi.
+* Revenue = 0.
+* Expense = 0.
+
+CASH-S02: Chuyển tiền có phí
+
+Input:
+
+* Transfer: 10,000,000.
+* Bank Fee: 10,000.
+
+Expected:
+
+* Source Account giảm 10,010,000.
+* Destination Account tăng 10,000,000.
+* Expense tăng 10,000.
+* Không ghi nhận 10,000,000 thành Expense.
+
+CASH-S03: Số dư đầu kỳ
+
+Input:
+
+* Cash Opening Balance: 20,000,000.
+* Bank Opening Balance: 80,000,000.
+
+Expected:
+
+* Opening Cash: 100,000,000.
+* Không ghi nhận Revenue 100,000,000.
+* Có nguồn dữ liệu và ngày bắt đầu quản lý rõ ràng.
+
+CASH-S04: Tài khoản bị âm
+
+Expected:
+
+* Hệ thống kiểm tra chính sách Negative Balance.
+* Cảnh báo nếu không được phép.
+* Cho phép theo dõi trường hợp thấu chi nếu cấu hình hỗ trợ.
+* Không âm thầm sửa số dư.
+
+CASH-S05: Giao dịch trùng
+
+Input:
+
+Hai giao dịch có cùng:
+
+* Date.
+* Amount.
+* Account.
+* Description.
+
+Expected:
+
+* Cảnh báo nghi trùng.
+* Không tự động xóa hoặc từ chối mọi trường hợp vì có thể là giao dịch hợp lệ.
+* Cho phép người dùng xác nhận.
+
+⸻
+
+19. RECEIVABLE & PAYABLE SCENARIOS
+
+AR-S01: Một khách hàng có nhiều khoản phải thu
+
+Expected:
+
+* Mỗi khoản phải thu giữ nguồn doanh thu riêng.
+* Customer Overview tổng hợp tất cả khoản phải thu.
+* Có thể xem theo Due Date và Aging.
+
+AR-S02: Một lần thu tiền cho nhiều khoản phải thu
+
+Input:
+
+* Invoice A: 3,000,000.
+* Invoice B: 5,000,000.
+* Collection: 6,000,000.
+
+Allocation:
+
+* Invoice A: 3,000,000.
+* Invoice B: 3,000,000.
+
+Expected:
+
+* Invoice A: 0.
+* Invoice B: 2,000,000.
+* Cash +6,000,000.
+
+AR-S03: Thu thừa công nợ
+
+Input:
+
+* AR: 5,000,000.
+* Payment: 6,000,000.
+
+Expected:
+
+* AR được thanh toán tối đa 5,000,000.
+* Phần 1,000,000 còn lại phải là Unapplied Customer Credit hoặc nghiệp vụ khác được xác định.
+* Không tự ghi phần thừa thành Revenue.
+
+AP-S01: Một nhà cung cấp có nhiều khoản phải trả
+
+Expected:
+
+* Theo dõi riêng từng khoản.
+* Tổng hợp theo Supplier.
+* Có Aging và Due Date.
+
+AP-S02: Thanh toán nhiều khoản phải trả
+
+Expected:
+
+* Một Payment có thể phân bổ cho nhiều AP.
+* Tổng Allocation không vượt Payment.
+* AP còn lại phải tính đúng sau phân bổ.
+
+AP-S03: Nhà cung cấp hoàn tiền
+
+Expected:
+
+* Ghi nhận Refund hoặc Payable Adjustment.
+* Không tạo doanh thu bán hàng.
+* Không tự ghi giảm Expense nếu khoản hoàn không liên quan tới chi phí đã ghi nhận; phải xác định nguồn nghiệp vụ.
+
+⸻
+
+20. INVENTORY & COGS SCENARIOS
+
+INV-S01: Nhập hàng tồn kho
+
+Input:
+
+* Quantity: 100.
+* Unit Cost: 50,000.
+* Total: 5,000,000.
+
+Expected:
+
+* Inventory Quantity +100.
+* Inventory Value +5,000,000.
+* Cash/AP thay đổi tùy thanh toán.
+* COGS chưa phát sinh chỉ vì nhập kho.
+
+INV-S02: Bán hàng có giá vốn
+
+Input:
+
+* Quantity Sold: 10.
+* Unit Cost: 50,000.
+* Revenue: 1,000,000.
+
+Expected:
+
+* Revenue +1,000,000.
+* COGS +500,000.
+* Inventory Quantity -10.
+* Gross Profit +500,000 trước các chi phí khác.
+
+INV-S03: Bán vượt tồn kho
+
+Expected:
+
+* Nếu Negative Stock = Disabled: chặn giao dịch hoặc yêu cầu xử lý tồn kho.
+* Nếu Negative Stock = Enabled: ghi nhận theo chính sách và cảnh báo.
+* Không được tự ý dùng giá vốn 0.
+
+INV-S04: Hàng trả lại
+
+Expected:
+
+* Revenue Adjustment.
+* Refund nếu đã hoàn tiền.
+* Inventory Movement nếu nhập lại kho.
+* COGS Reversal nếu hàng đủ điều kiện nhập lại.
+* Nếu hàng hỏng, ghi nhận tổn thất riêng.
+
+INV-S05: Hàng thất thoát
+
+Input:
+
+* Quantity Lost: 5.
+* Unit Cost: 50,000.
+
+Expected:
+
+* Inventory Quantity -5.
+* Inventory Value -250,000.
+* Ghi nhận Inventory Loss hoặc Expense theo cấu hình.
+* Không ghi nhận Sales Revenue.
+
+INV-S06: Điều chỉnh giá nhập
+
+Expected:
+
+* Giá trị tồn kho được điều chỉnh theo chính sách.
+* Nếu hàng đã bán, phần ảnh hưởng đến COGS phải được xử lý rõ.
+* Không tự sửa lịch sử giao dịch nhập kho.
+
+⸻
+
+21. TAX & FEE SCENARIOS
+
+TAX-S01: Ghi nhận nghĩa vụ thuế dự kiến
+
+Input:
+
+* Estimated Tax: 5,000,000.
+* Due Date: Configured.
+
+Expected:
+
+* Tax Obligation = Estimated.
+* Hiển thị trong Tax Dashboard.
+* Không mặc định là số thuế đã xác nhận.
+* Ảnh hưởng đến Forecast nếu được đưa vào kế hoạch dòng tiền.
+
+TAX-S02: Xác nhận nghĩa vụ thuế
+
+Expected:
+
+* Estimated Tax chuyển sang Confirmed Tax hoặc tạo phiên bản xác nhận mới.
+* Lưu nguồn và ngày xác nhận.
+* Không ghi nhận thêm một nghĩa vụ trùng.
+
+TAX-S03: Thanh toán thuế một phần
+
+Input:
+
+* Tax Obligation: 5,000,000.
+* Payment: 2,000,000.
+
+Expected:
+
+* Tax Paid: 2,000,000.
+* Outstanding Tax: 3,000,000.
+* Cash giảm 2,000,000.
+* Không tạo thêm nghĩa vụ thuế.
+
+TAX-S04: Thay đổi quy tắc thuế
+
+Expected:
+
+* Tax Rule mới có Effective Date.
+* Giao dịch trước ngày hiệu lực giữ nguyên quy tắc lịch sử.
+* Nghĩa vụ cũ không tự động thay đổi.
+* Người dùng phải thực hiện Adjustment nếu cần.
+
+FEE-S01: Doanh thu qua sàn
+
+Input:
+
+* Gross Sales: 1,000,000.
+* Marketplace Fee: 50,000.
+* Payment Fee: 10,000.
+* Settlement: 940,000.
+
+Expected:
+
+Item	Amount
+Gross Revenue	1,000,000
+Marketplace Fee	50,000
+Payment Fee	10,000
+Net Settlement	940,000
+
+Không được chỉ ghi Revenue 940,000 nếu 1,000,000 là doanh thu bán hàng gộp theo chính sách ghi nhận.
+
+FEE-S02: Phí chưa bị trừ khỏi tài khoản
+
+Expected:
+
+* Ghi nhận Fee Expense theo ngày phát sinh.
+* Theo dõi Payable hoặc Settlement Receivable phù hợp.
+* Không giảm Cash trước khi tiền thực tế bị trừ.
+
+⸻
+
+22. LOAN, ASSET & EQUITY SCENARIOS
+
+FIN-S01: Nhận khoản vay
+
+Input:
+
+* Loan: 100,000,000.
+
+Expected:
+
+* Cash +100,000,000.
+* Loan Liability +100,000,000.
+* Revenue = 0.
+* Profit không đổi.
+
+FIN-S02: Trả nợ gốc
+
+Input:
+
+* Principal Repayment: 10,000,000.
+
+Expected:
+
+* Cash -10,000,000.
+* Loan Liability -10,000,000.
+* Expense không đổi.
+
+FIN-S03: Trả lãi vay
+
+Input:
+
+* Interest: 1,000,000.
+
+Expected:
+
+* Cash -1,000,000.
+* Financial Expense +1,000,000.
+* Loan Principal không thay đổi.
+
+FIN-S04: Góp vốn
+
+Input:
+
+* Owner Contribution: 50,000,000.
+
+Expected:
+
+* Cash +50,000,000.
+* Equity +50,000,000.
+* Revenue = 0.
+
+FIN-S05: Chủ sở hữu rút tiền
+
+Input:
+
+* Owner Withdrawal: 5,000,000.
+
+Expected:
+
+* Cash -5,000,000.
+* Equity giảm 5,000,000.
+* Operating Expense không tăng.
+
+FIN-S06: Mua tài sản
+
+Input:
+
+* Equipment: 60,000,000.
+* Payment: 60,000,000.
+
+Expected:
+
+* Cash -60,000,000.
+* Asset +60,000,000.
+* Expense không tự động tăng 60,000,000.
+
+FIN-S07: Khấu hao
+
+Input:
+
+* Asset Cost: 60,000,000.
+* Useful Life: 60 months.
+* Residual Value: 0.
+* Straight-line management depreciation.
+
+Expected:
+
+* Monthly Depreciation: 1,000,000.
+* Expense +1,000,000 mỗi tháng.
+* Asset Book Value giảm theo lịch khấu hao quản trị.
+
+Phương pháp này phải được gắn nhãn là Management Depreciation, không tự nhận là khấu hao thuế hoặc khấu hao pháp định.
+
+⸻
+
+23. BUDGET & FORECAST SCENARIOS
+
+BUD-S01: Tạo ngân sách chi phí
+
+Input:
+
+* Monthly Marketing Budget: 10,000,000.
+* Actual: 8,000,000.
+
+Expected:
+
+* Budget: 10,000,000.
+* Actual: 8,000,000.
+* Remaining: 2,000,000.
+* Utilization: 80%.
+
+BUD-S02: Vượt ngân sách
+
+Input:
+
+* Budget: 10,000,000.
+* Actual: 12,000,000.
+
+Expected:
+
+* Variance: +2,000,000.
+* Variance Percentage: +20%.
+* Cảnh báo vượt ngân sách.
+
+BUD-S03: Dự báo dòng tiền
+
+Input:
+
+* Opening Cash: 50,000,000.
+* Expected Receivables: 20,000,000.
+* Expected Payables: 15,000,000.
+* Expected Recurring Costs: 5,000,000.
+
+Expected:
+
+Projected Cash = 50,000,000 + 20,000,000 - 15,000,000 - 5,000,000 = 50,000,000.
+
+Các khoản chưa chắc chắn phải được đánh dấu là Forecast, không hiển thị như tiền thực tế.
+
+⸻
+
+24. MULTI-BRANCH & CONFIGURATION SCENARIOS
+
+CFG-S01: Business có nhiều cửa hàng
+
+Business A có:
+
+* Store A1.
+* Store A2.
+* Store A3.
+
+Expected:
+
+* Mỗi Store có thể có Financial Accounts riêng.
+* Mỗi Store có thể có Revenue và Expense riêng.
+* Business Owner xem báo cáo từng Store và báo cáo tổng hợp.
+* Không cộng trùng giao dịch khi tổng hợp.
+
+CFG-S02: Store kế thừa danh mục từ Business
+
+Business có Expense Categories:
+
+* Rent.
+* Marketing.
+* Utilities.
+
+Store A1 chưa override.
+
+Expected:
+
+* Store A1 sử dụng cả ba danh mục.
+* Không cần tạo bản sao cấu hình độc lập.
+
+CFG-S03: Store thêm danh mục riêng
+
+Store A1 thêm:
+
+* Store Maintenance.
+
+Expected:
+
+* Danh mục chỉ áp dụng Store A1.
+* Không xuất hiện trong Store A2.
+* Business Owner có thể xem dữ liệu Store A1 theo danh mục đó.
+
+CFG-S04: Business thay đổi cấu hình
+
+Business đổi tên danh mục Marketing thành Marketing & Advertising.
+
+Expected:
+
+* Store kế thừa nhận tên mới.
+* Store đã override giữ cấu hình riêng.
+* Giao dịch lịch sử vẫn truy xuất được.
+* Không thay đổi giá trị tài chính.
+
+CFG-S05: System thay đổi cấu hình mặc định
+
+System bổ sung danh mục mới.
+
+Expected:
+
+* Cấu hình được cung cấp theo chính sách inheritance.
+* Business có thể bật hoặc sử dụng theo quyền cấu hình.
+* Không tự động làm thay đổi báo cáo cũ.
+
+CFG-S06: Cấu hình có hiệu lực từ tương lai
+
+Input:
+
+* New Cost Classification Effective Date: Next Month.
+
+Expected:
+
+* Giao dịch tháng hiện tại dùng cấu hình cũ.
+* Giao dịch tháng sau dùng cấu hình mới.
+* Lịch sử không bị viết lại.
+
+CFG-S07: Store bị ngừng hoạt động
+
+Expected:
+
+* Không cho tạo giao dịch mới nếu Store đã đóng.
+* Giao dịch lịch sử vẫn xem được.
+* Công nợ và nghĩa vụ chưa hoàn tất vẫn được quản lý.
+* Dữ liệu không bị xóa.
+
+⸻
+
+25. PERIOD CLOSING SCENARIOS
+
+PER-S01: Đóng kỳ tài chính
+
+Preconditions:
+
+* Giao dịch đã được kiểm tra.
+* Các khoản cần đối soát đã được xử lý.
+* Người dùng có quyền Close Period.
+
+Expected:
+
+* Period chuyển từ Open sang Closing.
+* Hệ thống thực hiện các kiểm tra.
+* Người dùng xác nhận.
+* Period chuyển sang Closed.
+* Lưu Report Snapshot và thông tin đóng kỳ.
+
+PER-S02: Sửa giao dịch kỳ đã khóa
+
+Expected:
+
+* Không cho chỉnh sửa trực tiếp.
+* Yêu cầu quyền đặc biệt.
+* Phải tạo Adjustment hoặc mở lại kỳ.
+* Lưu AuditLog.
+
+PER-S03: Mở lại kỳ
+
+Expected:
+
+* Chỉ người có quyền được mở.
+* Bắt buộc nhập lý do.
+* Lưu thời gian và người thực hiện.
+* Sau khi điều chỉnh, kỳ phải được đóng lại.
+
+⸻
+
+PART III. CROSS-SCENARIO FINANCIAL VALIDATION
+
+26. FINANCIAL INVARIANTS
+
+Đây là những điều kiện phải luôn đúng, bất kể nghiệp vụ hoặc ngành nghề.
+
+INV-001: Thu công nợ không được làm tăng doanh thu lần hai.
+
+INV-002: Thanh toán công nợ không được làm tăng chi phí lần hai.
+
+INV-003: Chuyển tiền nội bộ không làm thay đổi tổng tiền của doanh nghiệp, ngoại trừ phí hoặc chênh lệch ngoại tệ.
+
+INV-004: Vay vốn không làm tăng lợi nhuận.
+
+INV-005: Trả nợ gốc không làm giảm lợi nhuận.
+
+INV-006: Góp vốn và rút vốn không được đưa vào doanh thu hoặc chi phí hoạt động.
+
+INV-007: Mua hàng tồn kho không mặc định làm tăng COGS.
+
+INV-008: Mua tài sản không mặc định làm tăng toàn bộ Expense.
+
+INV-009: Reversal phải đảo đúng ảnh hưởng của giao dịch gốc.
+
+INV-010: Tổng Payment Allocation không vượt Payment Amount.
+
+INV-011: Tổng Expense Allocation phải bằng tổng chi phí được phân bổ.
+
+INV-012: Một Financial Event không được ghi nhận trùng trong cùng một báo cáo.
+
+INV-013: Báo cáo phải tái tạo được từ giao dịch nguồn và cấu hình hiệu lực.
+
+INV-014: Cấu hình cấp dưới không được làm thay đổi cấu hình cấp trên.
+
+INV-015: Thay đổi cấu hình không được viết lại kỳ đã khóa.
+
+26.1. Management Balance Check
+
+Đối với những dữ liệu mà hệ thống quản lý đủ thành phần tài sản, nợ phải trả và vốn chủ sở hữu, cần kiểm tra:
+
+Assets = Liabilities + Equity.
+
+Nếu hệ thống chưa quản lý đầy đủ một nhóm dữ liệu, báo cáo phải đánh dấu là Partial Management View và không được tuyên bố đã cân đối hoàn chỉnh.
+
+⸻
+
+PART IV. WORKFLOW & STATUS SPECIFICATION
+
+27. COMMON FINANCIAL EVENT WORKFLOW
+
+1. Create Draft.
+2. Validate Input.
+3. Submit for Approval (nếu cần).
+4. Approve.
+5. Post Financial Event.
+6. Generate Related Receivable/Payable/Inventory/Asset Records.
+7. Record Payment.
+8. Allocate Payment.
+9. Update Financial Records.
+10. Refresh Reports.
+11. Audit.
+
+Không phải mọi nghiệp vụ đều cần bước Approval. Workflow phải cấu hình được theo Business và quyền hạn.
+
+28. STATUS MODEL
+
+28.1. Financial Event Status
+
+Status	Description
+Draft	Đang nhập
+Pending Approval	Chờ duyệt
+Approved	Đã duyệt
+Posted	Đã ghi nhận
+Reversed	Đã đảo
+Cancelled	Đã hủy
+
+28.2. Payment Status
+
+Status	Description
+Unpaid	Chưa thanh toán
+Partially Paid	Thanh toán một phần
+Paid	Đã thanh toán đủ
+Unapplied	Có khoản tiền chưa phân bổ
+Reversed	Đã đảo
+
+28.3. Receivable/Payable Status
+
+Status	Description
+Open	Còn số dư
+Partially Settled	Đã thanh toán một phần
+Settled	Đã thanh toán đủ
+Overdue	Quá hạn
+Disputed	Đang tranh chấp
+Written Off	Đã xử lý xóa nợ theo quyền hạn
+Cancelled	Đã hủy
+
+Status Overdue có thể được tính từ Due Date thay vì lưu như một trạng thái độc lập, nhằm tránh sai lệch khi ngày hệ thống thay đổi.
+
+⸻
+
+PART V. ACCEPTANCE & QUALITY REQUIREMENTS
+
+29. BUSINESS ACCEPTANCE CRITERIA
+
+Hệ thống được xem là đáp ứng yêu cầu nghiệp vụ khi:
+
+1. Có thể tạo và quản lý nhiều Business.
+2. Business có thể quản lý nhiều Store/Branch.
+3. Cấu hình được kế thừa theo cấp.
+4. Có thể override cấu hình trong phạm vi cho phép.
+5. Có version và lịch sử cấu hình.
+6. Ghi nhận được doanh thu và chi phí.
+7. Phân biệt được doanh thu và tiền thu.
+8. Phân biệt được chi phí và tiền chi.
+9. Hỗ trợ công nợ phải thu và phải trả.
+10. Hỗ trợ thanh toán một phần và nhiều lần.
+11. Hỗ trợ nhiều tài khoản tài chính.
+12. Không ghi nhận trùng doanh thu và chi phí.
+13. Hỗ trợ giá vốn cơ bản.
+14. Hỗ trợ chi phí cố định và biến đổi.
+15. Theo dõi được thuế và phí.
+16. Theo dõi được tài sản và khoản vay cơ bản.
+17. Có P&L và Cash Flow.
+18. Có Budget và Forecast cơ bản.
+19. Có Audit Trail.
+20. Có Period Closing.
+21. Có thể truy xuất báo cáo đến giao dịch nguồn.
+22. Có thể xuất báo cáo.
+23. Hỗ trợ cấu hình ngành nghề mà không cần xây workflow riêng.
+
+30. TESTING STRATEGY
+
+Các nhóm kiểm thử cần có:
+
+Test Group	Purpose
+Unit Tests	Kiểm tra công thức và quy tắc đơn lẻ
+Domain Tests	Kiểm tra hành vi nghiệp vụ
+Scenario Tests	Kiểm tra toàn bộ tình huống tài chính
+Integration Tests	Kiểm tra sự liên kết giữa các domain
+Configuration Tests	Kiểm tra inheritance và override
+Regression Tests	Đảm bảo thay đổi không làm sai nghiệp vụ cũ
+Report Tests	Kiểm tra tính đúng đắn báo cáo
+Permission Tests	Kiểm tra quyền truy cập
+Period Closing Tests	Kiểm tra khóa kỳ và điều chỉnh
+Import Tests	Kiểm tra dữ liệu nhập hàng loạt
+
+30.1. Mandatory Test Dataset
+
+Phải có bộ dữ liệu chuẩn để kiểm thử:
+
+* 1 Business.
+* 2 Branches.
+* 3 Financial Accounts.
+* 5 Revenue Categories.
+* 8 Expense Categories.
+* 2 Customers.
+* 2 Suppliers.
+* 5 Products.
+* Revenue có thanh toán ngay.
+* Revenue có công nợ.
+* Expense thanh toán ngay.
+* Expense chưa thanh toán.
+* Payment một phần.
+* Internal Transfer.
+* Inventory Purchase.
+* COGS.
+* Loan.
+* Asset.
+* Tax Obligation.
+* Budget.
+
+Bộ dữ liệu phải cho phép kiểm tra tổng hợp:
+
+* Revenue.
+* Expense.
+* Gross Profit.
+* Operating Profit.
+* Net Profit.
+* Cash Flow.
+* AR.
+* AP.
+* Inventory.
+* Assets.
+* Liabilities.
+
+⸻
+
+PART VI. MVP PRIORITIZATION
+
+31. MVP P0 – FINANCIAL CORE
+
+Các nghiệp vụ bắt buộc:
+
+1. Business Configuration.
+2. Hierarchical Configuration.
+3. Financial Accounts.
+4. Revenue.
+5. Expense.
+6. Payments.
+7. Receivables.
+8. Payables.
+9. Revenue Adjustments.
+10. Expense Categories.
+11. Cost Behavior.
+12. Basic COGS.
+13. P&L.
+14. Cash Flow.
+15. Audit Trail.
+16. Basic Financial Dashboard.
+17. Financial Event Workflow.
+
+32. MVP P1 – FINANCIAL CONTROL
+
+1. Branch/Department Dimensions.
+2. Tax Tracking.
+3. Fee Tracking.
+4. Assets & Liabilities.
+5. Basic Budget.
+6. Recurring Expenses.
+7. Financial Period Closing.
+8. Import/Export.
+9. Approval Workflow.
+10. Basic Forecast.
+11. Advanced Configuration Management.
+
+33. POST-MVP
+
+1. Advanced Inventory Valuation.
+2. Bank Integration.
+3. Marketplace Settlement Integration.
+4. E-invoice Integration.
+5. Advanced Tax Integration.
+6. Advanced Financial Forecast.
+7. Multi-currency.
+8. Consolidated Reporting.
+9. Advanced Cost Allocation.
+10. AI Financial Assistant.
+
+⸻
+
+PART VII. FINAL BUSINESS DESIGN PRINCIPLES
+
+34. NON-NEGOTIABLE PRINCIPLES
+
+1. Configuration First: Hạn chế tối đa hardcode các giá trị và quy tắc có thể cấu hình.
+2. Hierarchical Inheritance: Hỗ trợ System → Business → Store/Branch.
+3. Financial Integrity: Các quy tắc bảo vệ tính đúng đắn tài chính không được tùy tiện vô hiệu hóa.
+4. Economic Event Separation: Phân biệt sự kiện kinh tế và biến động tiền.
+5. Profit vs Cash: Không đánh đồng lợi nhuận với dòng tiền.
+6. Revenue vs Collection: Không ghi doanh thu lần hai khi thu công nợ.
+7. Expense vs Payment: Không ghi chi phí lần hai khi thanh toán.
+8. Inventory vs COGS: Không đồng nhất mua hàng tồn kho với giá vốn.
+9. Tax vs Fee: Quản lý hai nhóm độc lập.
+10. Asset vs Expense: Phân biệt mua tài sản và chi phí.
+11. Auditability: Mọi thay đổi tài chính phải có lịch sử.
+12. Versioning: Quy tắc có ảnh hưởng đến dữ liệu tài chính phải có version.
+13. Traceability: Báo cáo phải truy xuất được nguồn.
+14. Universal Core: Không xây dựng logic riêng cho từng ngành nếu có thể giải quyết bằng cấu hình.
+15. Progressive Complexity: Hỗ trợ nghiệp vụ chuyên nghiệp nhưng không bắt buộc doanh nghiệp nhỏ dùng mọi module.
+16. Deterministic Calculation: Cùng dữ liệu, cùng cấu hình và cùng phiên bản quy tắc phải cho cùng kết quả.
+
+⸻
+
+35. DEFINITION OF DONE – BUSINESS FOUNDATION
+
+Business Foundation chỉ được xem là hoàn thiện khi:
+
+* Các domain có ranh giới rõ ràng.
+* Các Entity có quan hệ và trách nhiệm rõ ràng.
+* Mọi Financial Event có vòng đời xác định.
+* Các loại giao dịch có ảnh hưởng tài chính được đặc tả.
+* Công thức tài chính có ví dụ kiểm chứng.
+* Các tình huống công nợ và thanh toán được kiểm thử.
+* Các quy tắc cấu hình và kế thừa được kiểm thử.
+* Các tình huống đảo giao dịch và điều chỉnh được kiểm thử.
+* Các báo cáo có thể đối chiếu với dữ liệu nguồn.
+* Các ngoại lệ tài chính quan trọng đã có phương án xử lý.
+* Không còn nghiệp vụ quan trọng chỉ được mô tả bằng giả định ngầm.
+
+Product Promise:
+
+Business Financial OS must provide a reliable, configurable and traceable financial view of every business.
+
+“Understand your business. Control your money. Know your profit.”

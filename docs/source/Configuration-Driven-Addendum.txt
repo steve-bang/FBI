@@ -1,0 +1,145 @@
+Đây là một nguyên tắc kiến trúc nghiệp vụ rất quan trọng. Tôi sẽ bổ sung vào PRD thành một requirement cấp cao: Configuration-Driven & Hierarchical Inheritance.
+
+Không chỉ hạn chế hardcode trong code, mà các quy tắc nghiệp vụ, danh mục và cấu hình tài chính cũng phải có khả năng thay đổi mà không cần sửa source code.
+
+1. Nguyên tắc cấu hình
+
+Business Financial OS cần hỗ trợ cấu hình theo nhiều cấp:
+
+System Configuration
+
+Cấu hình mặc định toàn hệ thống
+
+Inherit / Override
+
+Business Configuration
+
+Cấu hình riêng của doanh nghiệp
+
+Inherit / Override
+
+Store / Branch Configuration
+
+Cấu hình riêng của cửa hàng hoặc chi nhánh
+
+Ví dụ:
+
+* System định nghĩa danh mục chi phí mặc định.
+* Business kế thừa danh mục đó và bổ sung danh mục riêng.
+* Store kế thừa cấu hình Business nhưng có thể thêm hoặc điều chỉnh một số danh mục được phép.
+* Khi System cập nhật cấu hình mặc định, các cấp dưới chưa override sẽ nhận cấu hình mới.
+
+2. Những gì cần cấu hình thay vì hardcode
+
+Configuration Domain	Ví dụ
+Financial Categories	Danh mục doanh thu, chi phí
+Cost Behavior	Fixed, Variable, Semi-variable
+Revenue Types	Sales, Service, Contract
+Transaction Types	Receipt, Payment, Transfer, Refund
+Account Types	Cash, Bank, E-wallet
+Financial Rules	Quy tắc ghi nhận và tổng hợp
+Calculation Rules	Công thức, cách làm tròn
+Tax Configuration	Loại thuế, phương pháp, kỳ thuế
+Fee Categories	Phí sàn, phí thanh toán, vận chuyển
+Payment Methods	Cash, Bank Transfer, Card
+Financial Periods	Kỳ tài chính
+Budget Rules	Ngưỡng cảnh báo ngân sách
+Report Templates	Cấu trúc và chỉ tiêu báo cáo
+Industry Templates	Retail, F&B, Service, Trading
+Approval Workflow	Điều kiện duyệt giao dịch
+Permissions	Vai trò và quyền hạn
+
+Lưu ý: Không phải mọi thứ đều nên biến thành cấu hình tự do. Các quy tắc bất biến để bảo vệ tính đúng đắn tài chính vẫn phải được kiểm soát trong domain logic. Ví dụ: thanh toán công nợ không được tạo thêm doanh thu.
+
+3. Quy tắc kế thừa cấu hình
+
+Đề xuất cơ chế:
+
+System → Business → Store/Branch
+
+Tình huống	Kết quả
+Cấp dưới chưa cấu hình	Kế thừa cấp trên
+Cấp dưới override	Sử dụng giá trị riêng
+Cấp trên cập nhật	Cấp dưới chưa override nhận giá trị mới
+Cấp dưới bỏ override	Quay lại kế thừa cấp trên
+Cấp trên ngừng cung cấp cấu hình	Đánh dấu deprecated, xử lý dữ liệu phụ thuộc trước khi ngừng sử dụng
+
+Mỗi cấu hình cần có:
+
+* ConfigurationKey
+* ConfigurationValue
+* ScopeType
+* ScopeId
+* ParentConfigurationId
+* IsOverridden
+* Version
+* EffectiveFrom
+* EffectiveTo
+* Status
+
+Không nên chỉ lưu một bản sao cấu hình tại từng cửa hàng vì sẽ rất khó đồng bộ khi cấu hình toàn hệ thống thay đổi.
+
+4. Business Rules bổ sung
+
+ID	Rule
+CFG-001	Mọi cấu hình có thể kế thừa phải xác định rõ cấp sở hữu.
+CFG-002	System Configuration là nguồn cấu hình mặc định.
+CFG-003	Business được phép override các cấu hình được hệ thống cho phép.
+CFG-004	Store/Branch được phép override cấu hình trong phạm vi quyền hạn.
+CFG-005	Cấu hình cấp dưới không được ghi đè trực tiếp cấu hình cấp trên.
+CFG-006	Khi xóa override, hệ thống phải quay lại giá trị kế thừa.
+CFG-007	Mọi thay đổi cấu hình phải có lịch sử và người thực hiện.
+CFG-008	Cấu hình có ảnh hưởng đến báo cáo tài chính phải có version và thời gian hiệu lực.
+CFG-009	Thay đổi cấu hình không được âm thầm làm thay đổi kết quả của kỳ tài chính đã khóa.
+CFG-010	Các cấu hình bắt buộc của hệ thống không được xóa hoặc vô hiệu hóa tùy tiện.
+CFG-011	Mỗi loại cấu hình phải định nghĩa rõ khả năng kế thừa, override và phạm vi áp dụng.
+CFG-012	Phải hỗ trợ cấu hình mặc định theo Industry Template nhưng cho phép doanh nghiệp tùy chỉnh.
+
+5. Yêu cầu UI/UX cho Configuration Management
+
+Người dùng cần nhìn thấy cấu hình đang được kế thừa từ đâu.
+
+Ví dụ:
+
+Expense Categories
+
+Business configuration
+
+Inherited + Custom
+
+Rent & Facilities
+
+System default
+
+Marketing
+
+System default
+
+Marketplace Fees
+
+Business override
+
+Store Supplies
+
+Custom category
+
+Ví dụ minh họa trạng thái kế thừa cấu hình.
+
+Người dùng nên có thể:
+
+* Xem cấu hình gốc từ cấp trên.
+* Xem cấu hình đang sử dụng.
+* Override cấu hình.
+* Khôi phục cấu hình kế thừa.
+* Xem lịch sử thay đổi.
+* Biết cấu hình nào không được phép thay đổi.
+
+6. Bổ sung nguyên tắc vào Product Vision
+
+Tôi đề xuất thêm nguyên tắc số 8:
+
+Configuration-First Design: Hệ thống phải tối đa hóa khả năng cấu hình và giảm thiểu các giá trị, danh mục, quy tắc nghiệp vụ bị hardcode. Cấu hình được quản lý tập trung, có phân cấp kế thừa từ System đến Business và Store/Branch, có kiểm soát quyền override, versioning và audit history.
+
+Đây sẽ là yêu cầu nền tảng xuyên suốt PRD, Domain Model, Business Rules và thiết kế dữ liệu.
+
+Một lưu ý quan trọng: Tôi khuyên thiết kế ngay từ đầu theo mô hình configuration inheritance, thay vì làm cấu hình riêng cho từng cửa hàng rồi mới tìm cách đồng bộ sau. Đây là khác biệt lớn giữa một phần mềm quản lý cho một cửa hàng và một nền tảng có thể phục vụ hàng nghìn doanh nghiệp, hàng chục nghìn cửa hàng.
