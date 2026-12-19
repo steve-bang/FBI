@@ -26,13 +26,15 @@ Repo hiện chỉ chứa tài liệu (chưa có mã nguồn).
     ├── 02-Data-Model-and-Data-Dictionary.md
     ├── 03-User-Stories-and-Acceptance-Criteria.md
     ├── 04-Test-Scenarios.md
+    ├── 05-Tech-Stack-Proposal.md
+    ├── 06-Implementation-Plan.md
     ├── source/     # tài liệu gốc (PRD, addendum, business rules)
     └── ux/         # tài liệu UI/UX và Design System
 ```
 
 ## 1. Bộ tài liệu đặc tả (`docs/`)
 
-Viết bằng tiếng Việt, giữ nguyên thuật ngữ cốt lõi tiếng Anh. Được soạn dựa trên các tài liệu trong `docs/source/`.
+Viết bằng tiếng Việt, giữ nguyên thuật ngữ cốt lõi tiếng Anh. Tài liệu 01–04 được soạn dựa trên `docs/source/`; tài liệu 05–06 là đề xuất kỹ thuật, không có trong nguồn.
 
 | # | Tài liệu | Nội dung |
 |---|----------|----------|
@@ -40,6 +42,8 @@ Viết bằng tiếng Việt, giữ nguyên thuật ngữ cốt lõi tiếng Anh
 | 02 | [Data Model & Data Dictionary](docs/02-Data-Model-and-Data-Dictionary.md) | Mô hình dữ liệu, từ điển dữ liệu |
 | 03 | [User Stories & Acceptance Criteria](docs/03-User-Stories-and-Acceptance-Criteria.md) | User stories theo epic, ưu tiên P0/P1 |
 | 04 | [Test Scenarios](docs/04-Test-Scenarios.md) | Kịch bản kiểm thử (TC-xxx) và ma trận truy vết |
+| 05 | [Tech Stack Proposal](docs/05-Tech-Stack-Proposal.md) | Đề xuất công nghệ, kiến trúc, quyết định còn mở (đề xuất, chưa chốt) |
+| 06 | [Implementation Plan](docs/06-Implementation-Plan.md) | Kế hoạch triển khai theo phase, backlog sprint đầu (ước lượng theo giả định) |
 
 **Lưu ý về độ tin cậy:**
 - Tên cột, kiểu dữ liệu, bộ dữ liệu kiểm thử và giá trị kỳ vọng trong tài liệu 02 và 04 là bản đề xuất, không có trong tài liệu gốc.
