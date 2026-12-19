@@ -1,24 +1,84 @@
 # FBI – Business Financial OS
 
-Bộ tài liệu đặc tả cho Business Financial OS (hệ thống tài chính quản trị cho SME Việt Nam).
+Kho tài liệu đặc tả cho **Business Financial OS**: hệ thống quản trị tài chính dành cho doanh nghiệp, cửa hàng và SME Việt Nam.
 
-## docs/
-1. [01-SRS.md](docs/01-SRS.md) – SRS theo module
-2. [02-Data-Model-and-Data-Dictionary.md](docs/02-Data-Model-and-Data-Dictionary.md)
-3. [03-User-Stories-and-Acceptance-Criteria.md](docs/03-User-Stories-and-Acceptance-Criteria.md)
-4. [04-Test-Scenarios.md](docs/04-Test-Scenarios.md)
+Repo hiện chỉ chứa tài liệu (chưa có mã nguồn).
 
-## docs/source/
-Tài liệu gốc: PRD, Configuration-Driven addendum, Business Rules & Financial Scenarios.
+## Tổng quan sản phẩm
 
-## docs/ux/
-Tài liệu UI/UX:
-- [00-UX-Approach-Proposal.txt](docs/ux/00-UX-Approach-Proposal.txt) – đề xuất hướng tiếp cận UI/UX
-- [01-UX-Strategy-and-Design-Foundation.txt](docs/ux/01-UX-Strategy-and-Design-Foundation.txt) – UX Strategy & Design Foundation v1.0
-- [02-Information-Architecture-and-Sitemap.txt](docs/ux/02-Information-Architecture-and-Sitemap.txt) – IA & Sitemap Specification v1.0
-- [03-User-Journey-and-Core-UX-Flows.txt](docs/ux/03-User-Journey-and-Core-UX-Flows.txt) – User Journey & Core UX Flows v1.0
-- [04-Design-System-Specification.txt](docs/ux/04-Design-System-Specification.txt) – Design System Specification v1.0
-- [05-Design-Tokens-and-Component-Library.txt](docs/ux/05-Design-Tokens-and-Component-Library.txt) – Design Tokens & Component Library v1.0
-- [06-Design-System-Implementation-Blueprint.txt](docs/ux/06-Design-System-Implementation-Blueprint.txt) – Implementation Blueprint & AI Coding Agent Instructions v1.0
-- [07-Screen-Inventory-and-Page-Requirements.txt](docs/ux/07-Screen-Inventory-and-Page-Requirements.txt) – Screen Inventory & Page Requirements v1.0
-- [08-Application-Shell-and-Global-Navigation-Wireframe.txt](docs/ux/08-Application-Shell-and-Global-Navigation-Wireframe.txt) – Application Shell & Global Navigation Wireframe Spec (DOC-UI-001)
+- **Phạm vi:** Management Accounting (kế toán quản trị) và Tax Tracking (theo dõi thuế). Không phải phần mềm kế toán pháp định hay khai thuế điện tử.
+- **Kiến trúc nghiệp vụ:** Universal Financial Core + cấu hình theo ngành (Industry Template) + quy tắc cấu hình được.
+- **Phân cấp cấu hình:** System → Business → Store/Branch, có kế thừa, override, versioning và EffectiveFrom/EffectiveTo.
+- **Nguyên tắc cốt lõi:**
+  - Tách sự kiện kinh tế khỏi dòng tiền: Revenue ≠ Collection, Expense ≠ Payment, Profit ≠ Cash Flow.
+  - Hỗ trợ cả Accrual View và Cash View.
+  - Sổ quản trị `FinancialJournal`, không xóa cứng giao dịch (dùng reversal/adjustment).
+  - Đóng kỳ (Open/Closing/Closed) và AuditLog.
+- **Hướng thiết kế UI:** Modern Enterprise SaaS (lấy cảm hứng từ Stripe/Linear), desktop-first, mobile web là nền tảng phụ.
+
+## Cấu trúc thư mục
+
+```
+.
+├── README.md
+└── docs/
+    ├── 01-SRS.md
+    ├── 02-Data-Model-and-Data-Dictionary.md
+    ├── 03-User-Stories-and-Acceptance-Criteria.md
+    ├── 04-Test-Scenarios.md
+    ├── source/     # tài liệu gốc (PRD, addendum, business rules)
+    └── ux/         # tài liệu UI/UX và Design System
+```
+
+## 1. Bộ tài liệu đặc tả (`docs/`)
+
+Viết bằng tiếng Việt, giữ nguyên thuật ngữ cốt lõi tiếng Anh. Được soạn dựa trên các tài liệu trong `docs/source/`.
+
+| # | Tài liệu | Nội dung |
+|---|----------|----------|
+| 01 | [SRS theo module](docs/01-SRS.md) | Yêu cầu chức năng (FR-xxx) theo từng module, công thức tính toán |
+| 02 | [Data Model & Data Dictionary](docs/02-Data-Model-and-Data-Dictionary.md) | Mô hình dữ liệu, từ điển dữ liệu |
+| 03 | [User Stories & Acceptance Criteria](docs/03-User-Stories-and-Acceptance-Criteria.md) | User stories theo epic, ưu tiên P0/P1 |
+| 04 | [Test Scenarios](docs/04-Test-Scenarios.md) | Kịch bản kiểm thử (TC-xxx) và ma trận truy vết |
+
+**Lưu ý về độ tin cậy:**
+- Tên cột, kiểu dữ liệu, bộ dữ liệu kiểm thử và giá trị kỳ vọng trong tài liệu 02 và 04 là bản đề xuất, không có trong tài liệu gốc.
+- Các số liệu tổng hợp (số lượng story, số test case, tỷ lệ P0/P1) được tổng hợp thủ công, chưa đối chiếu lại.
+- Chưa có yêu cầu phi chức năng về hiệu năng, tải hay lưu trữ vì tài liệu gốc không đề cập.
+- File Business Rules gốc bị cắt ở mục 34 (Non-negotiable Principles) khi soạn, nên mục này chưa được đưa vào các tài liệu 01–04.
+
+## 2. Tài liệu gốc (`docs/source/`)
+
+| Tài liệu | File |
+|----------|------|
+| PRD – Business Financial OS | [PRD-Business-Financial-OS.txt](docs/source/PRD-Business-Financial-OS.txt) |
+| Addendum: Configuration-Driven & Hierarchical Inheritance | [Configuration-Driven-Addendum.txt](docs/source/Configuration-Driven-Addendum.txt) |
+| Business Rules & Financial Scenarios Specification | [Business-Rules-and-Financial-Scenarios.txt](docs/source/Business-Rules-and-Financial-Scenarios.txt) |
+
+## 3. Tài liệu UI/UX (`docs/ux/`)
+
+Thứ tự đọc đề xuất theo quy trình thiết kế:
+
+| # | Tài liệu | Giai đoạn |
+|---|----------|-----------|
+| 00 | [UX Approach Proposal](docs/ux/00-UX-Approach-Proposal.txt) | Đề xuất hướng tiếp cận |
+| 01 | [UX Strategy & Design Foundation](docs/ux/01-UX-Strategy-and-Design-Foundation.txt) | UX Foundation |
+| 02 | [Information Architecture & Sitemap](docs/ux/02-Information-Architecture-and-Sitemap.txt) | Information Architecture |
+| 03 | [User Journey & Core UX Flows](docs/ux/03-User-Journey-and-Core-UX-Flows.txt) | User Journey & UX Flow |
+| 04 | [Design System Specification](docs/ux/04-Design-System-Specification.txt) | Design System |
+| 05 | [Design Tokens & Component Library](docs/ux/05-Design-Tokens-and-Component-Library.txt) | Design Tokens, Component API |
+| 06 | [Design System Implementation Blueprint](docs/ux/06-Design-System-Implementation-Blueprint.txt) | Hướng dẫn triển khai và chỉ dẫn cho AI Coding Agent |
+| 07 | [Screen Inventory & Page Requirements](docs/ux/07-Screen-Inventory-and-Page-Requirements.txt) | Danh sách màn hình và yêu cầu trang |
+| 08 | [Application Shell & Global Navigation Wireframe](docs/ux/08-Application-Shell-and-Global-Navigation-Wireframe.txt) | Wireframe khung ứng dụng (DOC-UI-001) |
+
+## Lộ trình sử dụng tài liệu
+
+1. Đọc PRD và Business Rules (`docs/source/`) để nắm bối cảnh và quy tắc nghiệp vụ.
+2. Dùng SRS, Data Model, User Stories và Test Scenarios (`docs/01`–`04`) cho phân tích, thiết kế dữ liệu và kiểm thử.
+3. Dùng bộ tài liệu `docs/ux/` từ 01 đến 08 để thiết kế giao diện và xây dựng Design System.
+
+## Ghi chú
+
+- Phiên bản tài liệu: v1.0.
+- Mức ưu tiên dùng xuyên suốt: P0 (cốt lõi MVP), P1 (kiểm soát tài chính), P2 (nâng cao).
+- Khi các tài liệu mâu thuẫn nhau, ưu tiên tài liệu trong `docs/source/` và ghi nhận xung đột để làm rõ, không tự chọn ngầm.
