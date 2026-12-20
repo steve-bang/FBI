@@ -21,6 +21,7 @@ Repo hiện chỉ chứa tài liệu (chưa có mã nguồn).
 ```
 .
 ├── README.md
+├── tools/          # script sinh tài liệu (traceability, edge cases, contrast audit)
 └── docs/
     ├── 01-SRS.md
     ├── 02-Data-Model-and-Data-Dictionary.md
@@ -80,6 +81,7 @@ Thứ tự đọc đề xuất theo quy trình thiết kế:
 | 06 | [Design System Implementation Blueprint](docs/ux/06-Design-System-Implementation-Blueprint.txt) | Hướng dẫn triển khai và chỉ dẫn cho AI Coding Agent |
 | 07 | [Screen Inventory & Page Requirements](docs/ux/07-Screen-Inventory-and-Page-Requirements.txt) | Danh sách màn hình và yêu cầu trang |
 | 08 | [Application Shell & Global Navigation Wireframe](docs/ux/08-Application-Shell-and-Global-Navigation-Wireframe.txt) | Wireframe khung ứng dụng (DOC-UI-001) |
+| 09 | [Foundation Errata & Addendum](docs/ux/09-Foundation-Errata-and-Addendum.md) | Đính chính Color/Typography/Spacing/Radius/Elevation: kiểm tra contrast (sinh bằng `tools/gen_foundation_audit.py`), thống nhất mâu thuẫn `04` và `05`, token bổ sung, CSS baseline. **Đề xuất, chờ duyệt** |
 
 ## Lộ trình sử dụng tài liệu
 
