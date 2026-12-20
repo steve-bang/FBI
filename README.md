@@ -29,6 +29,7 @@ Repo hiện chỉ chứa tài liệu (chưa có mã nguồn).
     ├── 05-Tech-Stack-Proposal.md
     ├── 06-Implementation-Plan.md
     ├── 07-Traceability-Matrix.md
+    ├── 08-Edge-Cases.md
     ├── source/     # tài liệu gốc (PRD, addendum, business rules)
     └── ux/         # tài liệu UI/UX và Design System
 ```
@@ -46,6 +47,7 @@ Viết bằng tiếng Việt, giữ nguyên thuật ngữ cốt lõi tiếng Anh
 | 05 | [Tech Stack Proposal](docs/05-Tech-Stack-Proposal.md) | Đề xuất công nghệ, kiến trúc, quyết định còn mở (đề xuất, chưa chốt) |
 | 06 | [Implementation Plan](docs/06-Implementation-Plan.md) | Kế hoạch triển khai theo phase, backlog sprint đầu (ước lượng theo giả định) |
 | 07 | [Traceability Matrix](docs/07-Traceability-Matrix.md) | Ma trận truy vết Rule → FR → Story → Test → Screen, khoảng trống và vấn đề cần quyết định (sinh bằng `tools/gen_traceability.py`) |
+| 08 | [Edge Cases](docs/08-Edge-Cases.md) | 111 tình huống biên theo module (61 từ tài liệu gốc, 50 đề xuất chờ xác nhận), kèm test hiện có (sinh bằng `tools/gen_edge_cases.py`) |
 
 **Lưu ý về độ tin cậy:**
 - Tên cột, kiểu dữ liệu, bộ dữ liệu kiểm thử và giá trị kỳ vọng trong tài liệu 02 và 04 là bản đề xuất, không có trong tài liệu gốc.
