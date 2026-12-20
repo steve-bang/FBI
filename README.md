@@ -89,6 +89,7 @@ Thứ tự đọc đề xuất theo quy trình thiết kế:
 | 14 | [Transaction Management Screen Specification](docs/ux/14-Transaction-Management-Screen-Specification.md) | Pattern dùng chung (trạng thái, ma trận hành động, list/detail/form, Reverse) + SCR-REV-001/002/003, SCR-EXP-001/002/003 (P0): trường, validation, 70+ AC, 20 quyết định cần chốt. **Đề xuất, chờ duyệt** |
 | 15 | [Finance & Payment Screen Specification](docs/ux/15-Finance-and-Payment-Screen-Specification.md) | SCR-FIN-001..010: Accounts, Payments, Create Payment/Allocation, Receivables, Payables (aging), Transfers; số dư âm, nghi trùng, Reverse Payment; ~90 AC, 14 quyết định cần chốt. **Đề xuất, chờ duyệt** |
 | 16 | [Reporting & Analytics Screen Specification](docs/ux/16-Reporting-and-Analytics-Screen-Specification.md) | Khung báo cáo dùng chung (danh mục metric tạm M-xx, bộ lọc, drill-down, bảng, export, snapshot kỳ đóng) + SCR-RPT-001..007: ~100 AC, 13 quyết định cần chốt. **Đề xuất, chờ duyệt** |
+| 17 | [Decision Register](docs/ux/17-Decision-Register.md) | Gom 58 quyết định mở của docs 13–16 + V1–V8 thành 35 câu hỏi có đề xuất mặc định (★), kèm bảng ánh xạ ngược — để chốt một lượt. **Chờ trả lời** |
 
 ## Lộ trình sử dụng tài liệu
 
