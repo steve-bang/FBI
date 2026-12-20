@@ -85,6 +85,7 @@ Thứ tự đọc đề xuất theo quy trình thiết kế:
 | 10 | [Iconography Specification](docs/ux/10-Iconography-Specification.md) | Quy tắc stroke, màu, cỡ; bộ icon cho điều hướng, trạng thái tài chính, loại tài khoản/giao dịch, nguồn cấu hình; tên icon được kiểm bằng `tools/check_icons.py`. **Đề xuất, chờ duyệt** |
 | 11 | [Motion Specification](docs/ux/11-Motion-Specification.md) | Chuyển động theo component, quy tắc cho số liệu tài chính, ngưỡng phản hồi khi tải, Reduce Motion, tiêu chí kiểm thử. **Đề xuất, chờ duyệt** |
 | 12 | [Component Specification Addendum](docs/ux/12-Component-Specification-Addendum.md) | Đặc tả 10 component còn thiếu trong inventory, 5 component mới (FileUpload, PaymentAllocation, Stepper, SegmentedControl, Collapsible) và 6 đính chính cho `05` (status badge, alert, số dư tài khoản…). **Đề xuất, chờ duyệt** |
+| 13 | [Financial Overview Dashboard Specification](docs/ux/13-Financial-Overview-Dashboard-Specification.md) | Screen spec SCR-OV-001 (P0) theo template 20 mục: layout, KPI, chart, cảnh báo, Recent Transactions, state, quyền, responsive, 20 AC, 11 quyết định cần chốt. **Đề xuất, chờ duyệt** |
 
 ## Lộ trình sử dụng tài liệu
 
