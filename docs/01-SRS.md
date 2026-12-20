@@ -604,3 +604,29 @@ MVP đạt khi:
 | Phase 2: Financial Control | Budget, Tax Tracking, Assets & Liabilities, Period Closing, Advanced Cost Management, Multi-branch, Financial Forecast |
 | Phase 3: Business Intelligence | Channel, Product, Branch Profitability, Cash Forecast, Business Health Score, Financial Alerts, AI Financial Assistant |
 | Phase 4: Financial Ecosystem | Tích hợp ngân hàng, hóa đơn điện tử, sàn, cổng thanh toán, phần mềm kế toán; Advanced Inventory, Multi-currency, Consolidated Reporting |
+
+## Phụ lục A. Đối chiếu Business Rules mục 34–35
+
+### A.1 Mục 34 (Non-negotiable Principles)
+
+16 nguyên tắc ở mục 34 của tài liệu Business Rules đã có đủ tại mục 2.1 của SRS này (đối chiếu từng mục, thứ tự giống nhau). Không cần bổ sung thêm yêu cầu.
+
+### A.2 Mục 35 (Definition of Done – Business Foundation)
+
+| # | Điều kiện hoàn thiện (Business Rules mục 35) | Nơi kiểm chứng |
+| --- | --- | --- |
+| 1 | Các domain có ranh giới rõ ràng | SRS mục 3–15 (mỗi module một mục); `docs/02` |
+| 2 | Các Entity có quan hệ và trách nhiệm rõ ràng | `docs/02` (Data Model, Data Dictionary) |
+| 3 | Mọi Financial Event có vòng đời xác định | Mục lifecycle/trạng thái trong SRS mục 6–8, 13; `docs/02` |
+| 4 | Các loại giao dịch có ảnh hưởng tài chính được đặc tả | Business Rules mục 5–21; SRS mục 6–11 |
+| 5 | Công thức tài chính có ví dụ kiểm chứng | Business Rules mục 27–28 (CAL); `docs/04` mục 2, bộ số liệu P&L |
+| 6 | Tình huống công nợ và thanh toán được kiểm thử | TC-AR, TC-AP, TC-CASH |
+| 7 | Quy tắc cấu hình và kế thừa được kiểm thử | TC-CFG |
+| 8 | Đảo giao dịch và điều chỉnh được kiểm thử | TC-REV, TC-EXP, TC-INVT |
+| 9 | Báo cáo đối chiếu được với dữ liệu nguồn | TC-RPT-02, TC-INVT-13, TC-INVT-16 |
+| 10 | Ngoại lệ tài chính quan trọng có phương án xử lý | Scenario `*-Snn` và các TC tương ứng |
+| 11 | Không còn nghiệp vụ quan trọng chỉ mô tả bằng giả định ngầm | Chưa kiểm chứng được tự động. Cần chuyên gia kế toán rà soát (xem `docs/07` mục 9) |
+
+Product Promise: *"Understand your business. Control your money. Know your profit."*
+
+Cột "Nơi kiểm chứng" là ánh xạ của người soạn; chưa được chuyên gia nghiệp vụ xác nhận.

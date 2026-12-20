@@ -28,6 +28,7 @@ Repo hiện chỉ chứa tài liệu (chưa có mã nguồn).
     ├── 04-Test-Scenarios.md
     ├── 05-Tech-Stack-Proposal.md
     ├── 06-Implementation-Plan.md
+    ├── 07-Traceability-Matrix.md
     ├── source/     # tài liệu gốc (PRD, addendum, business rules)
     └── ux/         # tài liệu UI/UX và Design System
 ```
@@ -44,12 +45,13 @@ Viết bằng tiếng Việt, giữ nguyên thuật ngữ cốt lõi tiếng Anh
 | 04 | [Test Scenarios](docs/04-Test-Scenarios.md) | Kịch bản kiểm thử (TC-xxx) và ma trận truy vết |
 | 05 | [Tech Stack Proposal](docs/05-Tech-Stack-Proposal.md) | Đề xuất công nghệ, kiến trúc, quyết định còn mở (đề xuất, chưa chốt) |
 | 06 | [Implementation Plan](docs/06-Implementation-Plan.md) | Kế hoạch triển khai theo phase, backlog sprint đầu (ước lượng theo giả định) |
+| 07 | [Traceability Matrix](docs/07-Traceability-Matrix.md) | Ma trận truy vết Rule → FR → Story → Test → Screen, khoảng trống và vấn đề cần quyết định (sinh bằng `tools/gen_traceability.py`) |
 
 **Lưu ý về độ tin cậy:**
 - Tên cột, kiểu dữ liệu, bộ dữ liệu kiểm thử và giá trị kỳ vọng trong tài liệu 02 và 04 là bản đề xuất, không có trong tài liệu gốc.
-- Các số liệu tổng hợp (số lượng story, số test case, tỷ lệ P0/P1) được tổng hợp thủ công, chưa đối chiếu lại.
+- Số lượng story, test case, tỷ lệ P0/P1 đã được đối chiếu bằng script (`tools/gen_traceability.py`). Ánh xạ module–epic–screen và tiêu chí nghiệm thu vẫn đặt tay.
 - Chưa có yêu cầu phi chức năng về hiệu năng, tải hay lưu trữ vì tài liệu gốc không đề cập.
-- File Business Rules gốc bị cắt ở mục 34 (Non-negotiable Principles) khi soạn, nên mục này chưa được đưa vào các tài liệu 01–04.
+- Business Rules mục 34 trùng với SRS mục 2.1; mục 35 được đối chiếu ở SRS Phụ lục A. Ma trận truy vết (`docs/07`) sinh bằng script nên số liệu đã được đối chiếu với docs 03, 04.
 
 ## 2. Tài liệu gốc (`docs/source/`)
 
