@@ -408,11 +408,11 @@ Hiện docs chỉ có `budget.alert.thresholds`; bốn key trên **chưa tồn t
 
 ## 19. ACCEPTANCE CRITERIA
 
-Dạng Given/When/Then, có thể kiểm thử. Dataset tham chiếu: `docs/09` (Doanh thu thuần 195tr, COGS 80tr, Lợi nhuận hoạt động 70tr, OpEx 45tr, Cash cuối kỳ 143tr, AR 4tr, AP 5tr — theo giả định G1–G6 của docs/09; đối chiếu lại với dataset trước khi viết test).
+Dạng Given/When/Then, có thể kiểm thử. Có hai bộ số liệu mẫu, **không trộn với nhau**: (1) P&L mẫu ở `docs/04` §14.1 (Net Revenue 195tr, COGS 80tr, Gross Profit 115tr, OpEx 45tr = 20+10+8+7, Operating Profit 70tr, Net Profit 59tr — dùng cho K1–K3, Chart A/B/C, TC-RPT-01); (2) bộ dữ liệu chuẩn của `docs/09` (Cash cuối kỳ 143tr, AR 4tr, AP 5tr, theo giả định G1–G6 — dùng cho K4, K7, K8). Test tích hợp nên nạp **một** bộ và đối chiếu số tương ứng.
 
 | ID | Tiêu chí | Liên kết |
 |---|---|---|
-| AC-OV-01 | **Given** dữ liệu mẫu, **when** mở Overview kỳ tháng, **then** KPI K1–K4 khớp báo cáo SCR-RPT-002/003/004 và số dư tài khoản | TC-RPT, docs/09 |
+| AC-OV-01 | **Given** dữ liệu mẫu, **when** mở Overview kỳ tháng, **then** KPI K1–K4 khớp báo cáo SCR-RPT-002/003/004 và số dư tài khoản | TC-RPT-01, docs/04 §14.1 (K1–K3); docs/09 (K4, K7, K8) |
 | AC-OV-02 | **Given** đổi kỳ/Context, **when** dữ liệu đang tải, **then** không hiển thị số của kỳ/phạm vi cũ như số hiện tại (Context đổi → xóa số cũ) | 08 §8 |
 | AC-OV-03 | **Given** Chart A, **when** cộng các điểm trong kỳ, **then** bằng K1 và K2 (cùng định nghĩa) | 07 §12 |
 | AC-OV-04 | **Given** KPI không có dữ liệu, **then** hiển thị "—" kèm lý do, không phải 0 | 07 §12 |
@@ -458,7 +458,7 @@ Dạng Given/When/Then, có thể kiểm thử. Dataset tham chiếu: `docs/09` 
 | ID | Vấn đề | Đề xuất | Ảnh hưởng |
 |---|---|---|---|
 | D-01 | Switch Accrual/Cash: `ux/07` đặt trong dashboard P0, nhưng SRS FR-RPT-10 gán P1 | P0: chỉ Accrual cho KPI lợi nhuận + các chỉ số luôn là tiền (K4, Chart D) có nhãn rõ; switch ở P1 | Phạm vi MVP, mục 7, 11 |
-| D-02 | "Tổng chi phí" chưa được định nghĩa | COGS + OpEx, không gồm thuế/chi phí tài chính; tooltip breakdown. Dataset: 80tr + 45tr = 125tr | K2, Chart A/C, AC-OV-03 |
+| D-02 | "Tổng chi phí" chưa được định nghĩa | COGS + OpEx, không gồm thuế/chi phí tài chính; tooltip breakdown. Với P&L mẫu `docs/04` §14.1: 80tr + 45tr = 125tr | K2, Chart A/C, AC-OV-03 |
 | D-03 | Cash Balance dùng loại số dư nào | Book balance mặc định, tooltip nêu Reconciled/Available | K4 |
 | D-04 | Bộ lọc: FR-DSH-02 liệt kê Department/Project/Channel/BU, `ux/07` chỉ nêu Date/Compare | Branch ở Context Selector; 4 chiều còn lại ở "Bộ lọc khác" | Mục 11 |
 | D-05 | Ngưỡng cảnh báo (low cash, AP due) chưa có cấu hình | Thêm 4 ConfigurationItem (mục 18.3) vào docs/02 | AT-02/03 |

@@ -88,6 +88,7 @@ Thứ tự đọc đề xuất theo quy trình thiết kế:
 | 13 | [Financial Overview Dashboard Specification](docs/ux/13-Financial-Overview-Dashboard-Specification.md) | Screen spec SCR-OV-001 (P0) theo template 20 mục: layout, KPI, chart, cảnh báo, Recent Transactions, state, quyền, responsive, 20 AC, 11 quyết định cần chốt. **Đề xuất, chờ duyệt** |
 | 14 | [Transaction Management Screen Specification](docs/ux/14-Transaction-Management-Screen-Specification.md) | Pattern dùng chung (trạng thái, ma trận hành động, list/detail/form, Reverse) + SCR-REV-001/002/003, SCR-EXP-001/002/003 (P0): trường, validation, 70+ AC, 20 quyết định cần chốt. **Đề xuất, chờ duyệt** |
 | 15 | [Finance & Payment Screen Specification](docs/ux/15-Finance-and-Payment-Screen-Specification.md) | SCR-FIN-001..010: Accounts, Payments, Create Payment/Allocation, Receivables, Payables (aging), Transfers; số dư âm, nghi trùng, Reverse Payment; ~90 AC, 14 quyết định cần chốt. **Đề xuất, chờ duyệt** |
+| 16 | [Reporting & Analytics Screen Specification](docs/ux/16-Reporting-and-Analytics-Screen-Specification.md) | Khung báo cáo dùng chung (danh mục metric tạm M-xx, bộ lọc, drill-down, bảng, export, snapshot kỳ đóng) + SCR-RPT-001..007: ~100 AC, 13 quyết định cần chốt. **Đề xuất, chờ duyệt** |
 
 ## Lộ trình sử dụng tài liệu
 
