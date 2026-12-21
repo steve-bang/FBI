@@ -3,6 +3,7 @@
 > **Mục đích:** gom **58 quyết định** rải ở `ux/13`–`ux/16` (cùng các vấn đề V1–V8 của `docs/07` và mục mở của `ux/12`) thành **35 câu hỏi**, đã loại trùng, để bạn trả lời **một lượt**.
 > **Cách trả lời nhanh:** viết "đồng ý đề xuất, trừ Q04 = B, Q10 = A…" — hoặc chỉ liệt kê Q bạn muốn đổi. Mỗi câu có **đề xuất mặc định (★)**; nếu bạn không nói gì, mình hiểu là chấp nhận ★.
 > Sau khi bạn trả lời, mình sẽ cập nhật lại các tài liệu liên quan (docs 13–16, và đưa vào `04`/`05`/`docs/01–04` nếu bạn đồng ý), rồi mới tạo bản "đã chốt".
+> **Cập nhật 2026-12-21:** theo yêu cầu bổ sung màn hình P0, **Q07-A, Q09-A, Q10-A được áp dụng** (đặc tả ở `ux/18`). Các câu còn lại chưa có trả lời.
 > **Mức độ:** 🔴 chặn nhiều thứ (nên trả lời trước) · 🟡 ảnh hưởng một vài màn hình · 🟢 chi tiết, mặc định ★ thường ổn.
 
 ---

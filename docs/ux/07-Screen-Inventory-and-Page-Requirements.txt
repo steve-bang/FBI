@@ -147,12 +147,12 @@ Overview	3	Tổng quan kinh doanh và tài chính
 Revenue	5	Quản lý doanh thu
 Expenses	5	Quản lý chi phí
 Finance	12	Tài khoản, thanh toán, công nợ
-Inventory	4	Tồn kho và giá vốn
+Inventory	5	Tồn kho và giá vốn
 Planning	5	Ngân sách và kế hoạch
 Reports & Analytics	10	Phân tích tài chính
 Organization	5	Doanh nghiệp và chi nhánh
 Approvals	3	Phê duyệt
-Settings	12	Cấu hình và quản trị
+Settings	13	Cấu hình và quản trị
 
 Ngoài ra có các màn hình Global Utility.
 
@@ -206,6 +206,7 @@ SCR-INV-001	Inventory Overview	Dashboard	P1
 SCR-INV-002	Products & Items	List	P1
 SCR-INV-003	Inventory Transactions	List	P1
 SCR-INV-004	Inventory Detail	Detail	P1
+SCR-INV-005	Manual COGS	List/Create	P0
 
 7.6 Planning
 
@@ -255,12 +256,13 @@ SCR-SET-003	Financial Categories	Configuration	P0
 SCR-SET-004	Financial Accounts Settings	Configuration	P0
 SCR-SET-005	Payment Methods	Configuration	P1
 SCR-SET-006	Tax Configuration	Configuration	P1
-SCR-SET-007	Fee Configuration	Configuration	P1
+SCR-SET-007	Fee Configuration	Configuration	P0
 SCR-SET-008	Inventory Configuration	Configuration	P1
 SCR-SET-009	Financial Periods	Configuration	P1
 SCR-SET-010	Notifications	Configuration	P1
 SCR-SET-011	Audit Log	List/Detail	P1
 SCR-SET-012	Import & Export	Utility	P1
+SCR-SET-013	Income Tax Estimate	Configuration	P0
 
 7.11 Global Utility Screens
 
@@ -1556,6 +1558,27 @@ Sections:
 
 MVP inventory valuation phải tuân thủ đúng phạm vi đã chọn. Nếu chưa triển khai FIFO hoặc Weighted Average, không hiển thị như thể hệ thống đã có định giá tồn kho hoàn chỉnh.
 
+SCR-INV-005 — Manual COGS
+
+Priority: P0
+Template: List + Create/Edit (Drawer)
+
+[Đăng ký 2026-12-21 theo Decision Register Q10. Đặc tả đầy đủ: docs/ux/18-P0-Gap-Screens-Specification.md, Phần A.]
+
+Purpose: Cho Business không dùng quản lý tồn kho ghi giá vốn hàng bán thủ công, đánh dấu ước tính (BR-035, FR-INV-04).
+
+Fields:
+
+* Cost Entry Mode (theo giao dịch hoặc theo kỳ, cấu hình có version).
+* Related Revenue hoặc Financial Period.
+* Recognition Date.
+* COGS Amount.
+* Estimation Basis.
+* Notes.
+* Attachments.
+
+Không ghi giá vốn hai lần cho cùng một lượng hàng. Không hiển thị giá vốn thủ công như thể là định giá tồn kho.
+
 ⸻
 
 17. PLANNING MODULE
@@ -2225,6 +2248,8 @@ Không cung cấp chức năng khai hoặc nộp thuế chính thức trong ph�
 
 SCR-SET-007 — Fee Configuration
 
+Priority: P0 (nâng từ P1 theo Decision Register Q09; đặc tả đầy đủ: docs/ux/18-P0-Gap-Screens-Specification.md, Phần B)
+
 Fields:
 
 * Fee Name.
@@ -2324,6 +2349,25 @@ Import flow:
 7. View Results.
 
 Không tự động import các dòng chưa được xác thực.
+
+SCR-SET-013 — Income Tax Estimate
+
+Priority: P0
+Template: Configuration
+
+[Đăng ký 2026-12-21 theo Decision Register Q07. Đặc tả đầy đủ: docs/ux/18-P0-Gap-Screens-Specification.md, Phần C.]
+
+Configuration key: report.income_tax_estimate.
+
+Fields:
+
+* Financial Period.
+* Estimated Income Tax Amount.
+* Estimation Basis.
+* Notes.
+* Change Reason.
+
+Đây là số quản trị ước tính cho dòng Income Tax Expense của P&L, không phải số thuế phải nộp hoặc số kê khai. Không có tính thuế tự động trong phạm vi P0.
 
 ⸻
 
@@ -2826,12 +2870,18 @@ Reports
 * Receivables & Payables Reports.
 * Financial Account Reports.
 
+Inventory & Costing
+
+* Manual COGS.
+
 Organization & Settings
 
 * Business Profile.
 * Settings Overview.
 * Financial Configuration.
 * Financial Categories.
+* Fee Configuration.
+* Income Tax Estimate.
 * User Profile.
 
 Global
@@ -2851,7 +2901,7 @@ Global
 * Assets & Liabilities.
 * Inventory.
 * Budget.
-* Tax & Fee.
+* Tax & Fee (Tax Configuration, Tax & Fee Reports; Fee Configuration đã chuyển lên P0).
 * Store/Branch Management.
 * Members & Roles.
 * Approval Center.

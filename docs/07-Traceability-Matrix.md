@@ -24,7 +24,7 @@ Chưa có liên kết trực tiếp **từng FR ↔ từng Story**. Đây là vi
 | Functional Requirement (FR) | 144 | P0: 84, P1: 54, hỗn hợp (một FR có phần P0, phần P1): 6 |
 | User Story | 125 | P0: 67, P1: 58 |
 | Test Case | 143 | P0: 104, P1: 39 (gồm TC-RPT-01, 02 viết dạng văn xuôi) |
-| Screen | 71 | P0: 34, P1: 33, P2: 4 |
+| Screen | 73 | P0: 37, P1: 32, P2: 4 |
 | Business Rule (tài liệu Business Rules) | 153 | Quy tắc có ID dạng `XXX-nnn` |
 | Financial Invariant (mục 26) | 15 | INV-001..015 |
 | Scenario | 61 | ID dạng `XXX-Snn` |
@@ -48,8 +48,8 @@ Chưa có liên kết trực tiếp **từng FR ↔ từng Story**. Đây là vi
 | 6. Revenue | 12 (10/1/1) | 3 | 12 (11/1) | TC-REV | 13 (11/2) | 5 (4/1/0) |
 | 7. Expense & Cost Management | 12 (7/5/0) | 4 | 12 (6/6) | TC-EXP | 15 (14/1) | 5 (4/1/0) |
 | 8. Payments, Receivables, Payables | 13 (10/2/1) | 5 | 12 (9/3) | TC-AR, TC-AP | 10 (9/1) | 8 (7/1/0) |
-| 9. Inventory & COGS | 10 (8/2/0) | 6 | 10 (8/2) | TC-INV | 12 (10/2) | 6 (0/6/0) |
-| 10. Tax & Fee | 12 (4/8/0) | 7 | 11 (3/8) | TC-TAX, TC-FEE | 10 (4/6) | 3 (0/3/0) |
+| 9. Inventory & COGS | 10 (8/2/0) | 6 | 10 (8/2) | TC-INV | 12 (10/2) | 7 (1/6/0) |
+| 10. Tax & Fee | 12 (4/8/0) | 7 | 11 (3/8) | TC-TAX, TC-FEE | 10 (4/6) | 4 (2/2/0) |
 | 11. Assets, Liabilities, Equity | 9 (0/9/0) | 8 | 11 (0/11) | TC-FIN | 11 (7/4) | 1 (0/1/0) |
 | 14. Dashboard, Reports & Analytics | 13 (8/3/2) | 9 | 11 (6/5) | TC-RPT | 2 (2/0) | 10 (8/1/1) |
 | 12. Budget & Forecast | 7 (0/7/0) | 10 | 8 (0/8) | TC-BUD | 10 (0/10) | 5 (0/4/1) |
@@ -621,8 +621,8 @@ Không có.
 | 3. Revenue & Adjustments | 11 | 4 | 1 |  |
 | 4. Expense, Cost Behavior | 6 | 4 | 1 |  |
 | 5. Payments, Receivables, Payables | 9 | 7 | 1 |  |
-| 6. Inventory & COGS | 8 | 0 | 6 | **Thiếu screen P0** |
-| 7. Tax & Fee | 3 | 0 | 3 | **Thiếu screen P0** |
+| 6. Inventory & COGS | 8 | 1 | 6 |  |
+| 7. Tax & Fee | 3 | 2 | 2 |  |
 | 8. Assets, Liabilities, Equity | 0 | 0 | 1 |  |
 | 9. Dashboard, P&L, Cash Flow, Reports | 6 | 8 | 2 |  |
 | 10. Budget & Forecast | 0 | 0 | 5 |  |
@@ -638,10 +638,10 @@ SCR-OV-003 (Business Activity, P1), SCR-SET-010 (Notifications, P1), SCR-GLB-001
 | # | Vấn đề | Bằng chứng | Đề xuất |
 | --- | --- | --- | --- |
 | V1 | Tiêu chí nghiệm thu MVP (23 mục, BR mục 29) yêu cầu cả thuế/phí, tài sản/khoản vay, Budget/Forecast, Period Closing, xuất báo cáo, nhiều Store/Branch; nhưng các hạng mục này được xếp P1 ở BR mục 31–32. `docs/03` (Backlog tổng hợp) viết "P0 đủ để MVP giải quyết bài toán cốt lõi; P1 mở rộng MVP" | Mục 7 của tài liệu này | Chủ sản phẩm chốt: MVP = P0 hay P0+P1. Làm rõ "cốt lõi" so với "nghiệm thu" trong `docs/03`/`docs/01` cho khớp |
-| V2 | Fee Management: SRS 16.1 và Epic 7 (US-07-08..10) xếp P0; BR mục 32 xếp Fee Tracking P1; SCR-SET-007 P1 | `docs/01` mục 16.1, `docs/03` Epic 7, BR mục 32, `docs/ux/07` | Chốt một mức ưu tiên. Phí sàn gắn với doanh thu qua sàn nên nghiêng về P0 |
+| V2 | Fee Management: SRS 16.1 và Epic 7 (US-07-08..10) xếp P0; BR mục 32 xếp Fee Tracking P1; SCR-SET-007 P1. **Đã xử lý một phần:** `ux/17` Q09-A chọn P0, SCR-SET-007 đã nâng lên P0 (`docs/ux/18`). **Còn mở:** ghi phí trong Create Revenue và màn hình đối soát với sàn (US-07-09) chưa có Screen ID (`docs/ux/18` B.11) | `docs/01` mục 16.1, `docs/03` Epic 7, BR mục 32, `docs/ux/07`, `docs/ux/18` | Chốt D-B1: đăng ký màn hình đối soát sàn (P0) hoặc hạ phần đối soát về P1 |
 | V3 | Trùng mã `INV-001..010` trong tài liệu gốc: mục 9 (quy tắc tồn kho) và mục 26 (invariant) | BR dòng 587–605 và 1763–1791 | Đổi mã ở tài liệu gốc (ví dụ quy tắc tồn kho thành `ICG-001..010`), hoặc quy ước tiền tố. Ma trận này tách thành `INV-R`/`INV-I` theo ngữ cảnh |
 | V4 | Có 35 tham chiếu `INV-0xx` (≤010) mà ngữ cảnh không phân biệt được rule hay invariant; script gán theo epic/nhóm test | Danh sách ở cuối mục này | Ghi rõ tiền tố khi sửa V3 |
-| V5 | COGS cơ bản là P0 (Epic 6: 8 story P0) nhưng mọi screen Inventory và SCR-RPT-009 là P1; không có screen P0 để nhập/xem giá vốn thủ công | Mục 8.1 | Thêm screen P0 cho COGS thủ công hoặc hạ ưu tiên story |
+| V5 | COGS cơ bản là P0 (Epic 6: 8 story P0) nhưng mọi screen Inventory và SCR-RPT-009 là P1. **Đã xử lý:** `ux/17` Q10-A, đăng ký SCR-INV-005 Manual COGS (P0) trong `docs/ux/07` và đặc tả ở `docs/ux/18`. Các story nhập kho/tồn kho vẫn không có screen P0 | Mục 8.1, `docs/ux/18` | Xác nhận các story tồn kho (US-06-01/02/05/08) vẫn P0 hay hạ P1 |
 | V6 | Audit Trail là P0 (BR mục 31) nhưng screen xem Audit Log (SCR-SET-011) là P1; Event Workflow P0 nhưng Approval screens P1 | Mục 8.1, `docs/ux/07` | Xác nhận: ghi log P0 là bắt buộc, xem log có thể P1 |
 | V7 | Tính năng Notifications (SCR-GLB-002, SCR-SET-010), Global Search, Business Activity (SCR-OV-003) có trong UX nhưng không có FR/Story tương ứng | Mục 8.2 | Bổ sung FR/Story hoặc ghi nhận là yêu cầu UX không thuộc SRS |
 | V8 | FR chưa có liên kết tường minh tới Story (mục 6) | Mục 6 | Thêm cột `FR` vào bảng Story, hoặc cột `Story` vào SRS |

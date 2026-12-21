@@ -90,6 +90,7 @@ Thứ tự đọc đề xuất theo quy trình thiết kế:
 | 15 | [Finance & Payment Screen Specification](docs/ux/15-Finance-and-Payment-Screen-Specification.md) | SCR-FIN-001..010: Accounts, Payments, Create Payment/Allocation, Receivables, Payables (aging), Transfers; số dư âm, nghi trùng, Reverse Payment; ~90 AC, 14 quyết định cần chốt. **Đề xuất, chờ duyệt** |
 | 16 | [Reporting & Analytics Screen Specification](docs/ux/16-Reporting-and-Analytics-Screen-Specification.md) | Khung báo cáo dùng chung (danh mục metric tạm M-xx, bộ lọc, drill-down, bảng, export, snapshot kỳ đóng) + SCR-RPT-001..007: ~100 AC, 13 quyết định cần chốt. **Đề xuất, chờ duyệt** |
 | 17 | [Decision Register](docs/ux/17-Decision-Register.md) | Gom 58 quyết định mở của docs 13–16 + V1–V8 thành 35 câu hỏi có đề xuất mặc định (★), kèm bảng ánh xạ ngược — để chốt một lượt. **Chờ trả lời** |
+| 18 | [P0 Gap Screens Specification](docs/ux/18-P0-Gap-Screens-Specification.md) | SCR-INV-005 Manual COGS, SCR-SET-007 Fee Configuration (P0), SCR-SET-013 Income Tax Estimate (`report.income_tax_estimate`); đăng ký vào `ux/07`; độ phủ 37 màn hình P0; khoảng trống Fee P0. **Đề xuất, chờ duyệt** |
 
 ## Lộ trình sử dụng tài liệu
 

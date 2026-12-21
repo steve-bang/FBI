@@ -182,7 +182,7 @@ SCREEN_EPIC = {  # đặt tay: màn hình -> epic (None = không thuộc epic n�
  "SCR-FIN-001": 2, "SCR-FIN-002": 2, "SCR-FIN-003": 5, "SCR-FIN-004": 5, "SCR-FIN-005": 5,
  "SCR-FIN-006": 5, "SCR-FIN-007": 5, "SCR-FIN-008": 5, "SCR-FIN-009": 5, "SCR-FIN-010": 2,
  "SCR-FIN-011": 2, "SCR-FIN-012": 8,
- "SCR-INV-001": 6, "SCR-INV-002": 6, "SCR-INV-003": 6, "SCR-INV-004": 6,
+ "SCR-INV-001": 6, "SCR-INV-002": 6, "SCR-INV-003": 6, "SCR-INV-004": 6, "SCR-INV-005": 6,
  "SCR-PLN-001": 10, "SCR-PLN-002": 10, "SCR-PLN-003": 10, "SCR-PLN-004": 10, "SCR-PLN-005": 10,
  "SCR-RPT-001": 9, "SCR-RPT-002": 9, "SCR-RPT-003": 9, "SCR-RPT-004": 9, "SCR-RPT-005": 9,
  "SCR-RPT-006": 9, "SCR-RPT-007": 9, "SCR-RPT-008": 7, "SCR-RPT-009": 6, "SCR-RPT-010": 9,
@@ -190,7 +190,7 @@ SCREEN_EPIC = {  # đặt tay: màn hình -> epic (None = không thuộc epic n�
  "SCR-APR-001": 11, "SCR-APR-002": 11, "SCR-APR-003": 11,
  "SCR-SET-001": 1, "SCR-SET-002": 1, "SCR-SET-003": 1, "SCR-SET-004": 2, "SCR-SET-005": 5,
  "SCR-SET-006": 7, "SCR-SET-007": 7, "SCR-SET-008": 6, "SCR-SET-009": 11, "SCR-SET-010": None,
- "SCR-SET-011": 11, "SCR-SET-012": 12,
+ "SCR-SET-011": 11, "SCR-SET-012": 12, "SCR-SET-013": 7,
  "SCR-GLB-001": None, "SCR-GLB-002": None, "SCR-GLB-003": 12, "SCR-GLB-004": None,
  "SCR-GLB-005": 12, "SCR-GLB-006": None, "SCR-GLB-007": None,
 }
@@ -437,10 +437,10 @@ amb = Counter((a[0], a[3]) for a in AMBIGUOUS)
 w("| # | Vấn đề | Bằng chứng | Đề xuất |")
 w("| --- | --- | --- | --- |")
 w("| V1 | Tiêu chí nghiệm thu MVP (23 mục, BR mục 29) yêu cầu cả thuế/phí, tài sản/khoản vay, Budget/Forecast, Period Closing, xuất báo cáo, nhiều Store/Branch; nhưng các hạng mục này được xếp P1 ở BR mục 31–32. `docs/03` (Backlog tổng hợp) viết \"P0 đủ để MVP giải quyết bài toán cốt lõi; P1 mở rộng MVP\" | Mục 7 của tài liệu này | Chủ sản phẩm chốt: MVP = P0 hay P0+P1. Làm rõ \"cốt lõi\" so với \"nghiệm thu\" trong `docs/03`/`docs/01` cho khớp |")
-w("| V2 | Fee Management: SRS 16.1 và Epic 7 (US-07-08..10) xếp P0; BR mục 32 xếp Fee Tracking P1; SCR-SET-007 P1 | `docs/01` mục 16.1, `docs/03` Epic 7, BR mục 32, `docs/ux/07` | Chốt một mức ưu tiên. Phí sàn gắn với doanh thu qua sàn nên nghiêng về P0 |")
+w("| V2 | Fee Management: SRS 16.1 và Epic 7 (US-07-08..10) xếp P0; BR mục 32 xếp Fee Tracking P1; SCR-SET-007 P1. **Đã xử lý một phần:** `ux/17` Q09-A chọn P0, SCR-SET-007 đã nâng lên P0 (`docs/ux/18`). **Còn mở:** ghi phí trong Create Revenue và màn hình đối soát với sàn (US-07-09) chưa có Screen ID (`docs/ux/18` B.11) | `docs/01` mục 16.1, `docs/03` Epic 7, BR mục 32, `docs/ux/07`, `docs/ux/18` | Chốt D-B1: đăng ký màn hình đối soát sàn (P0) hoặc hạ phần đối soát về P1 |")
 w("| V3 | Trùng mã `INV-001..010` trong tài liệu gốc: mục 9 (quy tắc tồn kho) và mục 26 (invariant) | BR dòng 587–605 và 1763–1791 | Đổi mã ở tài liệu gốc (ví dụ quy tắc tồn kho thành `ICG-001..010`), hoặc quy ước tiền tố. Ma trận này tách thành `INV-R`/`INV-I` theo ngữ cảnh |")
 w(f"| V4 | Có {len(AMBIGUOUS)} tham chiếu `INV-0xx` (≤010) mà ngữ cảnh không phân biệt được rule hay invariant; script gán theo epic/nhóm test | Danh sách ở cuối mục này | Ghi rõ tiền tố khi sửa V3 |")
-w("| V5 | COGS cơ bản là P0 (Epic 6: 8 story P0) nhưng mọi screen Inventory và SCR-RPT-009 là P1; không có screen P0 để nhập/xem giá vốn thủ công | Mục 8.1 | Thêm screen P0 cho COGS thủ công hoặc hạ ưu tiên story |")
+w("| V5 | COGS cơ bản là P0 (Epic 6: 8 story P0) nhưng mọi screen Inventory và SCR-RPT-009 là P1. **Đã xử lý:** `ux/17` Q10-A, đăng ký SCR-INV-005 Manual COGS (P0) trong `docs/ux/07` và đặc tả ở `docs/ux/18`. Các story nhập kho/tồn kho vẫn không có screen P0 | Mục 8.1, `docs/ux/18` | Xác nhận các story tồn kho (US-06-01/02/05/08) vẫn P0 hay hạ P1 |")
 w("| V6 | Audit Trail là P0 (BR mục 31) nhưng screen xem Audit Log (SCR-SET-011) là P1; Event Workflow P0 nhưng Approval screens P1 | Mục 8.1, `docs/ux/07` | Xác nhận: ghi log P0 là bắt buộc, xem log có thể P1 |")
 w("| V7 | Tính năng Notifications (SCR-GLB-002, SCR-SET-010), Global Search, Business Activity (SCR-OV-003) có trong UX nhưng không có FR/Story tương ứng | Mục 8.2 | Bổ sung FR/Story hoặc ghi nhận là yêu cầu UX không thuộc SRS |")
 w("| V8 | FR chưa có liên kết tường minh tới Story (mục 6) | Mục 6 | Thêm cột `FR` vào bảng Story, hoặc cột `Story` vào SRS |")
