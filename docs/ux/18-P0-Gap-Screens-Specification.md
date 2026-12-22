@@ -502,6 +502,8 @@ Responsive: bảng → card list (Kỳ, Thuế ước tính, Trạng thái); Dra
 
 Tổng số màn hình **71 → 73**; số màn hình P0 **34 → 37**.
 
+> **Cập nhật 2026-12-22:** SCR-FIN-010 Transfers được nâng lên P0 (`docs/10`). Tổng P0 là **38**; số màn có đặc tả 20 mục là **27** (Transfers đã có đặc tả ở `ux/15` Phần VI); số màn chỉ có phác thảo vẫn là 11. Bảng dưới là số liệu trước cập nhật này.
+
 ### D.2 Độ phủ đặc tả của 37 màn hình P0 (sau tài liệu này)
 
 | Mức đặc tả | Số | Màn hình |

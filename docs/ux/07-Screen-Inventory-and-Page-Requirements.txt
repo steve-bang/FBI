@@ -195,7 +195,7 @@ SCR-FIN-006	Receivables	List	P0
 SCR-FIN-007	Receivable Detail	Detail	P0
 SCR-FIN-008	Payables	List	P0
 SCR-FIN-009	Payable Detail	Detail	P0
-SCR-FIN-010	Transfers	List/Create	P1
+SCR-FIN-010	Transfers	List/Create	P0
 SCR-FIN-011	Reconciliation	Workflow	P1
 SCR-FIN-012	Assets & Liabilities	List/Overview	P1
 
@@ -1397,7 +1397,7 @@ Actions:
 
 SCR-FIN-010 — Transfers
 
-Priority: P1
+Priority: P0 (đơn tiền tệ; tỷ giá và khác tiền tệ là P1)
 
 Purpose: Quản lý điều chuyển tiền giữa các tài khoản.
 
@@ -2859,6 +2859,7 @@ Finance
 * Receivable Detail.
 * Payables.
 * Payable Detail.
+* Transfers (đơn tiền tệ).
 
 Reports
 
@@ -2896,7 +2897,7 @@ Global
 * Business Activity.
 * Revenue Channels.
 * Recurring Expenses.
-* Transfers.
+* Transfers khác tiền tệ / tỷ giá (Transfers đơn tiền tệ đã chuyển lên P0).
 * Reconciliation.
 * Assets & Liabilities.
 * Inventory.

@@ -24,7 +24,7 @@ Chưa có liên kết trực tiếp **từng FR ↔ từng Story**. Đây là vi
 | Functional Requirement (FR) | 144 | P0: 84, P1: 54, hỗn hợp (một FR có phần P0, phần P1): 6 |
 | User Story | 125 | P0: 67, P1: 58 |
 | Test Case | 143 | P0: 104, P1: 39 (gồm TC-RPT-01, 02 viết dạng văn xuôi) |
-| Screen | 73 | P0: 37, P1: 32, P2: 4 |
+| Screen | 73 | P0: 38, P1: 31, P2: 4 |
 | Business Rule (tài liệu Business Rules) | 153 | Quy tắc có ID dạng `XXX-nnn` |
 | Financial Invariant (mục 26) | 15 | INV-001..015 |
 | Scenario | 61 | ID dạng `XXX-Snn` |
@@ -44,7 +44,7 @@ Chưa có liên kết trực tiếp **từng FR ↔ từng Story**. Đây là vi
 | Mục SRS / Module | FR (P0/P1/hỗn hợp) | Epic | Story (P0/P1) | Nhóm test | Test (P0/P1) | Screen (P0/P1/P2) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 3, 4. Configuration & Hierarchical Inheritance + Organization | 25 (17/7/1) | 1 | 11 (9/2) | TC-CFG | 16 (15/1) | 7 (4/2/1) |
-| 5. Financial Accounts & Internal Transfer | 10 (8/1/1) | 2 | 9 (8/1) | TC-CASH | 11 (9/2) | 5 (3/2/0) |
+| 5. Financial Accounts & Internal Transfer | 10 (8/1/1) | 2 | 9 (8/1) | TC-CASH | 11 (9/2) | 5 (4/1/0) |
 | 6. Revenue | 12 (10/1/1) | 3 | 12 (11/1) | TC-REV | 13 (11/2) | 5 (4/1/0) |
 | 7. Expense & Cost Management | 12 (7/5/0) | 4 | 12 (6/6) | TC-EXP | 15 (14/1) | 5 (4/1/0) |
 | 8. Payments, Receivables, Payables | 13 (10/2/1) | 5 | 12 (9/3) | TC-AR, TC-AP | 10 (9/1) | 8 (7/1/0) |
@@ -617,7 +617,7 @@ Không có.
 | Epic | Story P0 | Screen P0 | Screen P1/P2 | Nhận xét |
 | --- | --- | --- | --- | --- |
 | 1. Configuration, Business Setup, Organization | 9 | 4 | 3 |  |
-| 2. Financial Accounts & Transfer | 8 | 3 | 2 |  |
+| 2. Financial Accounts & Transfer | 8 | 4 | 1 |  |
 | 3. Revenue & Adjustments | 11 | 4 | 1 |  |
 | 4. Expense, Cost Behavior | 6 | 4 | 1 |  |
 | 5. Payments, Receivables, Payables | 9 | 7 | 1 |  |
@@ -673,8 +673,8 @@ SCR-OV-003 (Business Activity, P1), SCR-SET-010 (Notifications, P1), SCR-GLB-001
 - Test TC-INVT-08: `INV-008` → gán `INV-008` (invariant)
 - Test TC-INVT-09: `INV-009` → gán `INV-009` (invariant)
 - Test TC-INVT-10: `INV-010` → gán `INV-010` (invariant)
-- FR FR-INV-02: `INV-001` → gán `INV-001` (tồn kho)
 - FR FR-INV-02: `INV-003` → gán `INV-003` (tồn kho)
+- FR FR-INV-02: `INV-001` → gán `INV-001` (tồn kho)
 - FR FR-INV-03: `INV-002` → gán `INV-002` (tồn kho)
 - FR FR-INV-03: `INV-007` → gán `INV-007` (tồn kho)
 - FR FR-INV-04: `INV-010` → gán `INV-010` (tồn kho)

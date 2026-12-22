@@ -2,7 +2,7 @@
 
 > **Trạng thái: ĐỀ XUẤT — chờ duyệt.** Document D của Screen-level Design Specification (đợt 4).
 > **Kế thừa** từ `ux/14` (Document C): ma trận hành động P-2, List Pattern P-3, Detail Pattern P-4, Form Pattern P-5, Reverse Dialog P-6, UI states P-7, responsive P-8. Tài liệu này **chỉ nêu phần khác hoặc thêm**; ký hiệu "P-x" luôn trỏ về `ux/14`.
-> **Phạm vi:** SCR-FIN-001..010 (P0, riêng SCR-FIN-010 Transfers theo `ux/07` là P1 nhưng có yêu cầu P0 — xem D-02). SCR-FIN-011 Reconciliation và SCR-FIN-012 Assets & Liabilities (P1) chỉ ghi chú ở Phụ lục A.
+> **Phạm vi:** SCR-FIN-001..010 (P0, riêng SCR-FIN-010 Transfers: `ux/07` từng ghi P1, **đã nâng lên P0 ngày 2026-12-22** theo định hướng ở `docs/10` — xem D-02). SCR-FIN-011 Reconciliation và SCR-FIN-012 Assets & Liabilities (P1) chỉ ghi chú ở Phụ lục A.
 > Nguồn: `ux/07` §15, `ux/12` B2 (PaymentAllocation) và C3 (AccountBalanceCard), `docs/01` FR-ACC/PAY/AR/AP, `docs/02` §14, `docs/04` TC-CASH/AR/AP, `docs/08` EC-CASH/EC-PAY.
 
 ---
