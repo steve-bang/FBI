@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chữ, khoảng cách, bo góc, đổ bóng</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="ds.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" style="width: 1280px; height: 1780px">
+  <h1 class="sheet-title">Chữ, khoảng cách, bo góc, đổ bóng</h1>
+  <p class="sheet-sub">Font Inter, nền 4px. Dòng cao không hạ thấp vì dấu tiếng Việt (ví dụ "Ợ", "Ế", "Ổ") dễ bị cắt.</p>
+
+  <div style="display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; margin-top: 36px">
+    <div>
+      <h2 class="sec-h">Thang chữ</h2>
+      <p class="sec-d">Cỡ chữ / chiều cao dòng (px) và độ đậm. Mặc định cho nội dung là Body MD.</p>
+      <div class="card" style="padding: 8px 24px">
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)"><span class="cap tnum" style="width: 130px; flex: none">Display LG · 36/44 · 600</span><span style="font-size: 36px; line-height: 44px; font-weight: 600">1.250.000.000 ₫</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)"><span class="cap tnum" style="width: 130px; flex: none">Heading XL · 30/38 · 600</span><span style="font-size: 30px; line-height: 38px; font-weight: 600">Báo cáo kết quả kinh doanh</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)"><span class="cap tnum" style="width: 130px; flex: none">Heading LG · 24/32 · 600</span><span style="font-size: 24px; line-height: 32px; font-weight: 600">Doanh thu tháng 12</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)"><span class="cap tnum" style="width: 130px; flex: none">Heading MD · 20/28 · 600</span><span style="font-size: 20px; line-height: 28px; font-weight: 600">Công nợ phải thu</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)"><span class="cap tnum" style="width: 130px; flex: none">Heading SM · 18/26 · 600</span><span style="font-size: 18px; line-height: 26px; font-weight: 600">Chi phí cố định</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)"><span class="cap tnum" style="width: 130px; flex: none">Body LG · 16/24 · 400</span><span style="font-size: 16px; line-height: 24px">Khoản thu này chưa được phân bổ vào công nợ.</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)"><span class="cap tnum" style="width: 130px; flex: none">Body MD · 14/22 · 400</span><span style="font-size: 14px; line-height: 22px">Khoản thu này chưa được phân bổ vào công nợ.</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)"><span class="cap tnum" style="width: 130px; flex: none">Body SM (bảng) · 13/20 · 400</span><span style="font-size: 13px; line-height: 20px">Khoản thu này chưa được phân bổ vào công nợ.</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)"><span class="cap tnum" style="width: 130px; flex: none">Label · 13/18 · 500</span><span style="font-size: 13px; line-height: 18px; font-weight: 500">Ngày ghi nhận</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 14px 0"><span class="cap tnum" style="width: 130px; flex: none">Caption · 12/18 · 400</span><span style="font-size: 12px; line-height: 18px; color: var(--color-text-secondary)">Số liệu theo cơ sở dồn tích (Accrual), cập nhật lúc 10:42</span></div>
+      </div>
+    </div>
+    <div>
+      <h2 class="sec-h">Số tiền</h2>
+      <p class="sec-d">Chữ số cùng độ rộng (tabular), căn phải trong bảng. Định dạng theo locale của Business.</p>
+      <div class="card" style="display: flex; flex-direction: column; gap: 18px">
+        <div class="col" style="gap: 4px"><span class="cap">Cột số trong bảng, căn phải</span>
+          <div class="tnum" style="text-align: right; font-size: 13px; line-height: 22px">
+            <div>195.000.000 ₫</div><div>80.000.000 ₫</div><div style="font-weight: 600; border-top: 1px solid var(--color-border-strong)">115.000.000 ₫</div>
+          </div>
+        </div>
+        <div class="col" style="gap: 4px"><span class="cap">Không dùng tabular: các cột số lệch hàng</span>
+          <div style="text-align: right; font-size: 13px; line-height: 22px; font-variant-numeric: proportional-nums; color: var(--color-text-secondary)">
+            <div>111.111.111 ₫</div><div>888.888.888 ₫</div>
+          </div>
+        </div>
+        <div class="col" style="gap: 4px"><span class="cap">Rút gọn chỉ cho KPI và trục biểu đồ</span>
+          <div class="row" style="gap: 24px"><span class="tnum" style="font-size: 24px; line-height: 32px; font-weight: 600">195 tr</span><span class="tnum" style="font-size: 24px; line-height: 32px; font-weight: 600">1,2 tỷ</span><span class="cap">Tooltip và bảng luôn hiển thị đầy đủ</span></div>
+        </div>
+        <div class="col" style="gap: 4px"><span class="cap">Phần trăm</span>
+          <div class="tnum" style="font-size: 20px; line-height: 28px; font-weight: 600">30,3%</div>
+        </div>
+      </div>
+      <h2 class="sec-h" style="margin-top: 32px">Dấu tiếng Việt</h2>
+      <p class="sec-d">Kiểm tra không cắt dấu ở từng cỡ.</p>
+      <div class="card col" style="gap: 6px">
+        <span style="font-size: 24px; line-height: 32px; font-weight: 600">Ợ Ế Ổ Ặ Ữ Ở Ẫ Ỳ · Ưu đãi khách hàng</span>
+        <span style="font-size: 14px; line-height: 22px">Phải thu quá hạn 31–60 ngày: Nguyễn Thị Ánh, Trần Quốc Đạt</span>
+        <span style="font-size: 12px; line-height: 18px; color: var(--color-text-secondary)">Chưa có chứng từ đính kèm · Cần bổ sung hóa đơn</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; margin-top: 44px">
+    <div>
+      <h2 class="sec-h">Khoảng cách (nền 4px)</h2>
+      <p class="sec-d">Chỉ dùng các bậc này.</p>
+      <div class="card col" style="gap: 10px">
+        <div class="row" style="flex-wrap: nowrap; gap: 12px"><span class="cap tnum" style="width: 56px">spacing-1</span><div style="height: 12px; width: 4px; background: var(--primitive-brand-500)"></div><span class="cap">4</span></div>
+        <div class="row" style="flex-wrap: nowrap; gap: 12px"><span class="cap tnum" style="width: 56px">spacing-2</span><div style="height: 12px; width: 8px; background: var(--primitive-brand-500)"></div><span class="cap">8</span></div>
+        <div class="row" style="flex-wrap: nowrap; gap: 12px"><span class="cap tnum" style="width: 56px">spacing-3</span><div style="height: 12px; width: 12px; background: var(--primitive-brand-500)"></div><span class="cap">12</span></div>
+        <div class="row" style="flex-wrap: nowrap; gap: 12px"><span class="cap tnum" style="width: 56px">spacing-4</span><div style="height: 12px; width: 16px; background: var(--primitive-brand-500)"></div><span class="cap">16</span></div>
+        <div class="row" style="flex-wrap: nowrap; gap: 12px"><span class="cap tnum" style="width: 56px">spacing-5</span><div style="height: 12px; width: 20px; background: var(--primitive-brand-500)"></div><span class="cap">20</span></div>
+        <div class="row" style="flex-wrap: nowrap; gap: 12px"><span class="cap tnum" style="width: 56px">spacing-6</span><div style="height: 12px; width: 24px; background: var(--primitive-brand-500)"></div><span class="cap">24</span></div>
+        <div class="row" style="flex-wrap: nowrap; gap: 12px"><span class="cap tnum" style="width: 56px">spacing-8</span><div style="height: 12px; width: 32px; background: var(--primitive-brand-500)"></div><span class="cap">32</span></div>
+        <div class="row" style="flex-wrap: nowrap; gap: 12px"><span class="cap tnum" style="width: 56px">spacing-10</span><div style="height: 12px; width: 40px; background: var(--primitive-brand-500)"></div><span class="cap">40</span></div>
+        <div class="row" style="flex-wrap: nowrap; gap: 12px"><span class="cap tnum" style="width: 56px">spacing-12</span><div style="height: 12px; width: 48px; background: var(--primitive-brand-500)"></div><span class="cap">48</span></div>
+        <div class="row" style="flex-wrap: nowrap; gap: 12px"><span class="cap tnum" style="width: 56px">spacing-16</span><div style="height: 12px; width: 64px; background: var(--primitive-brand-500)"></div><span class="cap">64</span></div>
+      </div>
+    </div>
+    <div>
+      <h2 class="sec-h">Bo góc</h2>
+      <p class="sec-d">Control 8px, card 12px, hộp thoại 16px.</p>
+      <div class="card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
+        <div class="col" style="gap: 6px"><div style="height: 56px; background: var(--primitive-brand-100); border: 1px solid var(--primitive-brand-300); border-radius: 4px"></div><span class="cap">xs · 4 · tag</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 56px; background: var(--primitive-brand-100); border: 1px solid var(--primitive-brand-300); border-radius: 6px"></div><span class="cap">sm · 6 · checkbox</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 56px; background: var(--primitive-brand-100); border: 1px solid var(--primitive-brand-300); border-radius: 8px"></div><span class="cap">md · 8 · nút, ô nhập</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 56px; background: var(--primitive-brand-100); border: 1px solid var(--primitive-brand-300); border-radius: 12px"></div><span class="cap">lg · 12 · card</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 56px; background: var(--primitive-brand-100); border: 1px solid var(--primitive-brand-300); border-radius: 16px"></div><span class="cap">xl · 16 · hộp thoại</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 56px; background: var(--primitive-brand-100); border: 1px solid var(--primitive-brand-300); border-radius: 28px"></div><span class="cap">full · badge</span></div>
+      </div>
+    </div>
+    <div>
+      <h2 class="sec-h">Đổ bóng</h2>
+      <p class="sec-d">Card tĩnh dùng viền. Bóng dành cho lớp nổi.</p>
+      <div class="card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background: var(--color-background-primary)">
+        <div class="col" style="gap: 8px"><div style="height: 56px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-xs)"></div><span class="cap">xs · card</span></div>
+        <div class="col" style="gap: 8px"><div style="height: 56px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-sm)"></div><span class="cap">sm · dropdown</span></div>
+        <div class="col" style="gap: 8px"><div style="height: 56px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-md)"></div><span class="cap">md · popover</span></div>
+        <div class="col" style="gap: 8px"><div style="height: 56px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-lg)"></div><span class="cap">lg · drawer, toast</span></div>
+        <div class="col" style="gap: 8px"><div style="height: 56px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-xl)"></div><span class="cap">xl · hộp thoại</span></div>
+        <div class="col" style="gap: 8px"><div style="height: 56px; background: #fff; border-radius: 12px; outline: 2px solid var(--focus-ring-color); outline-offset: 2px"></div><span class="cap">focus · 2px, offset 2</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px">
+    <h2 class="sec-h">Chiều cao control và vùng chạm</h2>
+    <p class="sec-d">32 / 40 / 44px. Trên màn hình cảm ứng mọi vùng bấm tối thiểu 44px.</p>
+    <div class="row" style="gap: 24px; align-items: flex-end">
+      <div class="col" style="gap: 6px; align-items: flex-start"><button class="btn btn-secondary btn-sm">Lọc</button><span class="cap">sm · 32</span></div>
+      <div class="col" style="gap: 6px; align-items: flex-start"><button class="btn btn-secondary">Lọc</button><span class="cap">md · 40 (mặc định)</span></div>
+      <div class="col" style="gap: 6px; align-items: flex-start"><button class="btn btn-secondary btn-lg">Lọc</button><span class="cap">lg · 44 (mobile)</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1780}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

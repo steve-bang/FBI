@@ -1,0 +1,24 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-22T06:03:06Z" },
+  "title": "Nền tảng thiết kế Business Financial OS",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1280, "h": 1400, "title": "1. Màu sắc và contrast" },
+    "Type.dc.html": { "x": 1360, "y": 0, "w": 1280, "h": 1780, "title": "2. Chữ, khoảng cách, bo góc, đổ bóng" },
+    "Controls.dc.html": { "x": 0, "y": 1900, "w": 1280, "h": 1790, "title": "3. Nút và ô nhập" },
+    "Financial.dc.html": { "x": 1360, "y": 1900, "w": 1280, "h": 2040, "title": "4. Thành phần tài chính" },
+    "Feedback.dc.html": { "x": 0, "y": 4060, "w": 1280, "h": 1420, "title": "5. Phản hồi và trạng thái trang" }
+  },
+  "order": ["Main.dc.html", "Type.dc.html", "Controls.dc.html", "Financial.dc.html", "Feedback.dc.html"],
+  "notes": {
+    "title": { "x": 0, "y": -300, "text": "Nền tảng thiết kế · Giai đoạn 1", "kind": "title1", "maxW": 2640 },
+    "status": {
+      "x": 2720, "y": 0, "w": 380,
+      "text": "Trạng thái: ĐỀ XUẤT, chờ duyệt.\n\nToken lấy từ docs/design-system (ux/09 §8 và ux/11). Các errata màu E-01…E-07 chưa được duyệt; canvas này vẽ theo bộ đã sửa.\n\nCần anh xem: màu thương hiệu, độ dày icon 1,75px, cách hiển thị số tiền và 3 badge trạng thái.\n\nDữ liệu trong ví dụ là dữ liệu mẫu từ docs/04 và docs/09.",
+      "size": "m", "fill": "orange"
+    }
+  },
+  "designSystems": []
+}

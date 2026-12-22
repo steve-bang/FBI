@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phản hồi và trạng thái trang</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="ds.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" style="width: 1280px; height: 1420px">
+  <h1 class="sheet-title">Phản hồi và trạng thái trang</h1>
+  <p class="sheet-sub">Cách hệ thống báo kết quả, hỏi xác nhận việc không hoàn tác được, và hiển thị khi trang trống, đang tải, lỗi hoặc không có quyền.</p>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px">
+    <div class="col" style="gap: 32px">
+      <div>
+        <h2 class="sec-h">Thông báo trong trang (Alert)</h2>
+        <p class="sec-d">Dùng khi cần ở lại cạnh nội dung liên quan. Lỗi nghiệp vụ nêu mã lỗi ổn định để người dùng báo lại cho bộ phận hỗ trợ.</p>
+        <div class="col" style="gap: 12px">
+          <div class="alert al-info"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><div class="t">Kỳ tài chính tháng 12/2026 đang mở</div>Giao dịch mới sẽ được ghi vào kỳ này.</div></div>
+          <div class="alert al-success"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div><div class="t">Đã ghi nhận doanh thu REV-0142</div>Còn phải thu 4.000.000 ₫, đến hạn 19/01/2027.</div></div>
+          <div class="alert al-warning"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><div class="t">Thiếu chứng từ</div>Giao dịch vẫn ghi sổ được. Bổ sung chứng từ trước khi đóng kỳ.</div></div>
+          <div class="alert al-danger"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg><div><div class="t">Số tiền thu vượt số còn phải thu</div>Nhập tối đa 4.000.000 ₫ hoặc ghi phần dư là khoản chưa áp dụng. <span class="cap" style="color: inherit">Mã lỗi: payment.over_allocation</span></div></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="sec-h">Toast</h2>
+        <p class="sec-d">Chỉ cho kết quả của thao tác vừa làm, tự tắt sau 6 giây, có thể hoàn tác nếu việc đó cho phép. Lỗi không dùng toast.</p>
+        <div class="col" style="gap: 12px">
+          <div class="toast"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Đã lưu nháp REV-0143</span><span class="act">Xem</span></div>
+          <div class="toast"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg><span>Đã đảo REV-0139</span><span class="act">Mở bản đảo</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col" style="gap: 32px">
+      <div>
+        <h2 class="sec-h">Hộp thoại đảo bút toán</h2>
+        <p class="sec-d">Hệ thống không xóa giao dịch đã ghi sổ, chỉ đảo. Bắt buộc nhập lý do. Nút chính nói rõ hành động, không dùng "OK".</p>
+        <div style="background: var(--color-background-overlay); border-radius: var(--radius-lg); padding: 32px; display: flex; justify-content: center">
+          <div class="dialog" style="width: 440px">
+            <h3 style="margin: 0 0 8px; font-size: 18px; line-height: 28px; font-weight: 600; color: var(--color-text-primary)">Đảo doanh thu REV-0139?</h3>
+            <p style="margin: 0 0 16px; font-size: 14px; line-height: 22px; color: var(--color-text-secondary)">Hệ thống tạo một bút toán đảo 7.500.000 ₫ và giữ nguyên bản gốc. Việc này không hoàn tác được.</p>
+            <div class="field"><label class="lbl">Lý do đảo <span style="color: var(--color-danger, var(--primitive-danger-600))">*</span></label><textarea class="input" style="height: 72px; padding-top: 8px" placeholder="Ví dụ: nhập nhầm khách hàng"></textarea></div>
+            <div class="row" style="justify-content: flex-end; gap: 8px; margin-top: 20px"><button class="btn btn-secondary">Giữ nguyên</button><button class="btn btn-danger">Đảo doanh thu</button></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="sec-h">Đang tải (Skeleton)</h2>
+        <p class="sec-d">Giữ đúng khung bảng để trang không nhảy. Bỏ chuyển động khi người dùng chọn giảm chuyển động.</p>
+        <div class="card col" style="gap: 12px">
+          <div class="skel" style="height: 16px; width: 40%"></div>
+          <div class="skel" style="height: 36px"></div>
+          <div class="skel" style="height: 36px"></div>
+          <div class="skel" style="height: 36px; width: 85%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sec-h" style="margin-top: 48px">Trạng thái cả trang</h2>
+  <p class="sec-d">Mỗi danh sách cần đủ bốn trạng thái. Câu chữ nói điều đã xảy ra và việc tiếp theo.</p>
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px">
+    <div class="card"><div class="empty"><div class="em-i"><svg class="ic" viewBox="0 0 24 24" style="width: 24px; height: 24px" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="lbl">Chưa có doanh thu nào</div><p class="cap" style="margin: 0 0 8px">Ghi nhận doanh thu đầu tiên để theo dõi công nợ và lợi nhuận.</p><button class="btn btn-primary">Tạo doanh thu</button></div></div>
+    <div class="card"><div class="empty"><div class="em-i" style="background: var(--status-danger-bg); color: var(--status-danger-fg)"><svg class="ic" viewBox="0 0 24 24" style="width: 24px; height: 24px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div><div class="lbl">Không tải được danh sách</div><p class="cap" style="margin: 0 0 8px">Kết nối bị gián đoạn. Dữ liệu của bạn không bị mất. Mã lỗi: net.timeout</p><button class="btn btn-secondary">Thử lại</button></div></div>
+    <div class="card"><div class="empty"><div class="em-i"><svg class="ic" viewBox="0 0 24 24" style="width: 24px; height: 24px" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="lbl">Bạn chưa có quyền xem trang này</div><p class="cap" style="margin: 0 0 8px">Cần quyền Xem doanh thu. Liên hệ chủ doanh nghiệp để được cấp.</p><button class="btn btn-secondary">Về Tổng quan</button></div></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1420}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

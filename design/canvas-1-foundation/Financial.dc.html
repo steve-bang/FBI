@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thành phần tài chính</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="ds.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" style="width: 1280px; height: 2040px">
+  <h1 class="sheet-title">Thành phần tài chính</h1>
+  <p class="sheet-sub">Những thành phần riêng của sản phẩm: ba trục trạng thái, số tiền, thẻ KPI, bảng giao dịch, thanh tuổi nợ, tác động tài chính, số dư tài khoản. Mọi số trong ví dụ là dữ liệu mẫu.</p>
+
+  <div class="sec">
+    <h2 class="sec-h">Ba trục trạng thái</h2>
+    <p class="sec-d">Doanh thu và chi phí có ba trạng thái độc lập: vòng đời ghi sổ, tình trạng thu/chi tiền, và chứng từ. Mỗi trục một badge, thứ tự cố định. Màu luôn đi kèm icon và chữ.</p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px">
+      <div class="card col" style="gap: 12px">
+        <span class="lbl">Trạng thái ghi sổ</span>
+        <div class="row" style="gap: 8px">
+          <span class="badge b-neutral"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Nháp</span>
+          <span class="badge b-success"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Đã ghi nhận</span>
+          <span class="badge b-neutral"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>Đã đảo</span>
+          <span class="badge b-neutral"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>Đã hủy</span>
+        </div>
+        <span class="cap">Chờ duyệt và Đã duyệt có trong dữ liệu nhưng ẩn ở Giai đoạn 1.</span>
+      </div>
+      <div class="card col" style="gap: 12px">
+        <span class="lbl">Thanh toán</span>
+        <div class="row" style="gap: 8px">
+          <span class="badge b-warning"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>Chưa thu</span>
+          <span class="badge b-info"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>Thu một phần</span>
+          <span class="badge b-success"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>Đã thu đủ</span>
+          <span class="badge b-info"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71"/><path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71"/><path d="M8 2v3"/><path d="M2 8h3"/><path d="M16 19v3"/><path d="M19 16h3"/></svg>Chưa áp dụng</span>
+          <span class="badge b-danger"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>Quá hạn</span>
+          <span class="badge b-neutral"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>Không áp dụng</span>
+        </div>
+        <span class="cap">Quá hạn suy ra từ ngày đến hạn, không lưu thành trạng thái.</span>
+      </div>
+      <div class="card col" style="gap: 12px">
+        <span class="lbl">Chứng từ</span>
+        <div class="row" style="gap: 8px">
+          <span class="badge b-success"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>Đủ chứng từ</span>
+          <span class="badge b-warning"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v3"/><path d="M12 17h.01"/></svg>Thiếu chứng từ</span>
+        </div>
+        <span class="cap">Một dòng giao dịch hiển thị cả ba, ví dụ: Đã ghi nhận · Thu một phần · Đủ chứng từ.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2 class="sec-h">Thẻ KPI và số tiền</h2>
+    <p class="sec-d">Mỗi thẻ ghi rõ cơ sở ghi nhận (Accrual hoặc Cash) vì Giai đoạn 1 chưa có công tắc chuyển đổi. Số mẫu theo bộ dữ liệu P&amp;L của docs/04: doanh thu thuần 195 tr, giá vốn 80 tr, chi phí vận hành 45 tr.</p>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px">
+      <div class="kpi">
+        <div class="k-l"><span>Doanh thu thuần</span><span class="tag">Accrual</span></div>
+        <div class="k-v">195.000.000 <span style="font-size: 16px; color: var(--color-text-secondary); font-weight: 500">₫</span></div>
+        <div class="k-d"><span class="pos" style="display: inline-flex; gap: 4px; align-items: center; color: var(--financial-positive)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>+12,4%</span><span>so với tháng trước</span></div>
+      </div>
+      <div class="kpi">
+        <div class="k-l"><span>Tổng chi phí</span><span class="tag">Accrual</span></div>
+        <div class="k-v">125.000.000 <span style="font-size: 16px; color: var(--color-text-secondary); font-weight: 500">₫</span></div>
+        <div class="k-d"><span style="display: inline-flex; gap: 4px; align-items: center; color: var(--financial-negative)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg>+5,1%</span><span>Giá vốn 80 tr + vận hành 45 tr</span></div>
+      </div>
+      <div class="kpi">
+        <div class="k-l"><span>Lợi nhuận ròng</span><span class="tag">Accrual</span></div>
+        <div class="k-v">59.000.000 <span style="font-size: 16px; color: var(--color-text-secondary); font-weight: 500">₫</span></div>
+        <div class="k-d"><span>Đã gồm thuế thu nhập ước tính 10 tr</span></div>
+      </div>
+      <div class="kpi">
+        <div class="k-l"><span>Tiền mặt cuối kỳ</span><span class="tag">Cash</span></div>
+        <div class="k-v">143.000.000 <span style="font-size: 16px; color: var(--color-text-secondary); font-weight: 500">₫</span></div>
+        <div class="k-d"><span class="nul">—</span><span>Chưa có số liệu kỳ trước</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2 class="sec-h">Bảng giao dịch (DataTable)</h2>
+    <p class="sec-d">Cột số căn phải, cột trạng thái cố định thứ tự. Bản đảo hiển thị là dòng riêng, nhạt màu, liên kết bản gốc. Hàng hover và hàng chọn dùng nền khác nhau.</p>
+    <div class="card" style="padding: 0; overflow: hidden">
+      <table class="tbl">
+        <thead><tr><th>Ngày ghi nhận</th><th>Mã</th><th>Khách hàng</th><th>Trạng thái</th><th>Thanh toán</th><th class="r">Số tiền</th><th class="r">Còn phải thu</th><th style="width: 48px"></th></tr></thead>
+        <tbody>
+          <tr class="sel"><td class="tnum">20/12/2026</td><td class="tnum">REV-0142</td><td>Khách hàng A</td><td><span class="badge b-success"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Đã ghi nhận</span></td><td><span class="badge b-info"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>Thu một phần</span></td><td class="r amt">10.000.000 ₫</td><td class="r amt" style="font-weight: 500">4.000.000 ₫</td><td><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg></td></tr>
+          <tr class="hov"><td class="tnum">19/12/2026</td><td class="tnum">REV-0141</td><td>Khách hàng B</td><td><span class="badge b-success"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Đã ghi nhận</span></td><td><span class="badge b-success"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>Đã thu đủ</span></td><td class="r amt">25.000.000 ₫</td><td class="r amt nul">0 ₫</td><td><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg></td></tr>
+          <tr><td class="tnum">18/12/2026</td><td class="tnum">REV-0140</td><td>Khách lẻ</td><td><span class="badge b-neutral"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Nháp</span></td><td><span class="badge b-neutral"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>Không áp dụng</span></td><td class="r amt">3.200.000 ₫</td><td class="r amt nul">—</td><td><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg></td></tr>
+          <tr class="rev"><td class="tnum">17/12/2026</td><td class="tnum">REV-0139</td><td>Khách hàng C</td><td><span class="badge b-neutral"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>Đã đảo</span></td><td><span class="badge b-neutral"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>Đã đảo</span></td><td class="r amt">7.500.000 ₫</td><td class="r amt">—</td><td><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg></td></tr>
+          <tr class="tot"><td colspan="5">Tổng (bộ lọc hiện tại, không gồm Nháp và bản đã đảo)</td><td class="r amt">35.000.000 ₫</td><td class="r amt">4.000.000 ₫</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; margin-top: 40px">
+    <div>
+      <h2 class="sec-h">Thanh tuổi nợ (AgingBar)</h2>
+      <p class="sec-d">5 nhóm theo số ngày quá hạn. Mức nặng dần bằng màu và bằng nhãn chữ. Bấm một nhóm để lọc bảng bên dưới.</p>
+      <div class="card col" style="gap: 16px">
+        <div class="row" style="justify-content: space-between; flex-wrap: nowrap"><span class="lbl">Phải thu theo tuổi nợ</span><span class="amt" style="font-weight: 600">28.000.000 ₫</span></div>
+        <div class="aging">
+          <span style="flex: 12; background: var(--primitive-neutral-300)"></span>
+          <span style="flex: 8; background: var(--primitive-warning-200)"></span>
+          <span style="flex: 5; background: var(--primitive-warning-500)"></span>
+          <span style="flex: 2; background: var(--primitive-danger-500)"></span>
+          <span style="flex: 1; background: var(--primitive-danger-700)"></span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px">
+          <div class="col" style="gap: 2px"><span class="cap" style="display: flex; gap: 6px; align-items: center"><i style="width: 8px; height: 8px; border-radius: 2px; background: var(--primitive-neutral-300)"></i>Chưa đến hạn</span><span class="amt" style="font-weight: 500">12.000.000</span></div>
+          <div class="col" style="gap: 2px"><span class="cap" style="display: flex; gap: 6px; align-items: center"><i style="width: 8px; height: 8px; border-radius: 2px; background: var(--primitive-warning-200)"></i>1–30 ngày</span><span class="amt" style="font-weight: 500">8.000.000</span></div>
+          <div class="col" style="gap: 2px"><span class="cap" style="display: flex; gap: 6px; align-items: center"><i style="width: 8px; height: 8px; border-radius: 2px; background: var(--primitive-warning-500)"></i>31–60 ngày</span><span class="amt" style="font-weight: 500">5.000.000</span></div>
+          <div class="col" style="gap: 2px"><span class="cap" style="display: flex; gap: 6px; align-items: center"><i style="width: 8px; height: 8px; border-radius: 2px; background: var(--primitive-danger-500)"></i>61–90 ngày</span><span class="amt" style="font-weight: 500">2.000.000</span></div>
+          <div class="col" style="gap: 2px"><span class="cap" style="display: flex; gap: 6px; align-items: center"><i style="width: 8px; height: 8px; border-radius: 2px; background: var(--primitive-danger-700)"></i>Trên 90 ngày</span><span class="amt" style="font-weight: 500">1.000.000</span></div>
+        </div>
+      </div>
+
+      <h2 class="sec-h" style="margin-top: 32px">Số dư tài khoản</h2>
+      <p class="sec-d">Ba loại số dư không mặc định bằng nhau. Số dư đối soát hiển thị "—" cho đến khi có đối soát.</p>
+      <div class="card col" style="gap: 14px">
+        <div class="row" style="justify-content: space-between; flex-wrap: nowrap"><div class="col" style="gap: 2px"><span class="lbl">Vietcombank VND</span><span class="cap">Ngân hàng · VND</span></div><span class="badge b-success">Đang hoạt động</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+          <div class="col" style="gap: 2px"><span class="cap">Số dư sổ sách</span><span class="amt" style="font-size: 20px; line-height: 28px; font-weight: 600">100.000.000 ₫</span></div>
+          <div class="col" style="gap: 2px"><span class="cap">Số dư đã đối soát</span><span class="amt nul" style="font-size: 20px; line-height: 28px; font-weight: 600">—</span></div>
+          <div class="col" style="gap: 2px"><span class="cap">Số dư khả dụng</span><span class="amt" style="font-size: 20px; line-height: 28px; font-weight: 600">100.000.000 ₫</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2 class="sec-h">Tác động tài chính (ImpactPreview)</h2>
+      <p class="sec-d">Hiện bên phải form, tính lại khi gõ. Luôn ghi "Tạm tính". Dòng chưa tính được hiện "Sẽ tính khi lưu", không đoán số.</p>
+      <div class="impact">
+        <div class="row" style="justify-content: space-between; flex-wrap: nowrap; margin-bottom: 8px"><span class="lbl">Doanh thu bán chịu</span><span class="badge b-neutral">Tạm tính</span></div>
+        <div class="ir"><span>Doanh thu ghi nhận</span><span class="amt">10.000.000 ₫</span></div>
+        <div class="ir"><span>Thu ngay vào Vietcombank VND</span><span class="amt pos">+6.000.000 ₫</span></div>
+        <div class="ir"><span>Phí cổng thanh toán</span><span class="amt nul">Sẽ tính khi lưu</span></div>
+        <div class="ir tot"><span>Công nợ phải thu, đến hạn 19/01/2027</span><span class="amt">4.000.000 ₫</span></div>
+        <p class="note">Số chính thức do hệ thống xác nhận khi lưu. Kỳ tài chính tháng 12/2026: đang mở.</p>
+      </div>
+      <div class="impact" style="margin-top: 20px">
+        <div class="row" style="justify-content: space-between; flex-wrap: nowrap; margin-bottom: 8px"><span class="lbl">Chuyển tiền nội bộ</span><span class="badge b-neutral">Tạm tính</span></div>
+        <div class="ir"><span>Vietcombank VND: 100.000.000 ₫ →</span><span class="amt neg">−10.010.000 ₫</span></div>
+        <div class="ir"><span>Tiền mặt: 20.000.000 ₫ →</span><span class="amt pos">+10.000.000 ₫</span></div>
+        <div class="ir"><span>Chi phí phí chuyển khoản</span><span class="amt">10.000 ₫</span></div>
+        <div class="ir tot"><span>Số dư sau: Vietcombank VND</span><span class="amt">89.990.000 ₫</span></div>
+        <div class="ir" style="border-bottom: 0"><span>Số dư sau: Tiền mặt</span><span class="amt" style="font-weight: 600">30.000.000 ₫</span></div>
+        <p class="note">Chuyển nội bộ không phải doanh thu hay chi phí. Chỉ phí chuyển được ghi là chi phí riêng.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2040}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

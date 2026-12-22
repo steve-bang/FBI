@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Màu sắc và contrast</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="ds.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" style="width: 1280px; height: 1400px">
+  <h1 class="sheet-title">Màu sắc</h1>
+  <p class="sheet-sub">Ba tầng: primitive (chỉ nằm trong file token), semantic (dùng trong component), và nhóm tài chính, biểu đồ. Bộ màu dưới đây là bản đã sửa theo errata ux/09, chưa được duyệt chính thức.</p>
+
+  <div class="sec">
+    <h2 class="sec-h">Brand</h2>
+    <p class="sec-d">Tím brand-600 cho hành động chính, vòng focus và liên kết (brand-700). Chữ trắng trên brand-600 đạt 5,49:1.</p>
+    <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px">
+      <div class="col" style="gap: 6px"><div style="height: 64px; border-radius: 8px; background: var(--primitive-brand-50); border: 1px solid var(--color-border-default)"></div><span class="cap">50</span><span class="cap tnum">#F5F3FF</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 64px; border-radius: 8px; background: var(--primitive-brand-100)"></div><span class="cap">100</span><span class="cap tnum">#EDE9FE</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 64px; border-radius: 8px; background: var(--primitive-brand-200)"></div><span class="cap">200</span><span class="cap tnum">#DDD6FE</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 64px; border-radius: 8px; background: var(--primitive-brand-300)"></div><span class="cap">300</span><span class="cap tnum">#C4B5FD</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 64px; border-radius: 8px; background: var(--primitive-brand-400)"></div><span class="cap">400</span><span class="cap tnum">#A78BFA</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 64px; border-radius: 8px; background: var(--primitive-brand-500)"></div><span class="cap">500</span><span class="cap tnum">#7C6AE6</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 64px; border-radius: 8px; background: var(--primitive-brand-600); outline: 2px solid var(--color-text-primary); outline-offset: 2px"></div><span class="lbl">600 · chính</span><span class="cap tnum">#6554D9</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 64px; border-radius: 8px; background: var(--primitive-brand-700)"></div><span class="cap">700</span><span class="cap tnum">#5142B8</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 64px; border-radius: 8px; background: var(--primitive-brand-800)"></div><span class="cap">800</span><span class="cap tnum">#403494</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 64px; border-radius: 8px; background: var(--primitive-brand-900)"></div><span class="cap">900</span><span class="cap tnum">#30266F</span></div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top: 32px">
+    <h2 class="sec-h">Neutral</h2>
+    <p class="sec-d">Thang xám xanh. Neutral-450 (#8190A6) là shade mới thêm để viền ô nhập đạt 3:1 trên nền trắng (3,24:1). Neutral-400 và 300 không dùng cho viền control.</p>
+    <div style="display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 6px">
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-0); border: 1px solid var(--color-border-default)"></div><span class="cap">0</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-25); border: 1px solid var(--color-border-default)"></div><span class="cap">25</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-50); border: 1px solid var(--color-border-default)"></div><span class="cap">50</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-100)"></div><span class="cap">100</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-200)"></div><span class="cap">200</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-300)"></div><span class="cap">300</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-400)"></div><span class="cap">400</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-450); outline: 2px solid var(--color-text-primary); outline-offset: 2px"></div><span class="lbl">450</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-500)"></div><span class="cap">500</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-600)"></div><span class="cap">600</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-700)"></div><span class="cap">700</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-800)"></div><span class="cap">800</span></div>
+      <div class="col" style="gap: 6px"><div style="height: 56px; border-radius: 8px; background: var(--primitive-neutral-900)"></div><span class="cap">900</span></div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top: 32px">
+    <h2 class="sec-h">Trạng thái</h2>
+    <p class="sec-d">Mỗi nhóm có nền nhạt (50), viền (200), màu icon (500 hoặc 600) và màu chữ (700). Chữ luôn dùng shade 700 trên nền 50.</p>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+      <div class="col" style="gap: 8px"><span class="lbl">Thành công</span>
+        <div style="display: flex; height: 56px; border-radius: 8px; overflow: hidden; border: 1px solid var(--color-border-default)">
+          <div style="flex: 1; background: var(--primitive-success-50)"></div><div style="flex: 1; background: var(--primitive-success-200)"></div><div style="flex: 1; background: var(--primitive-success-500)"></div><div style="flex: 1; background: var(--primitive-success-600)"></div><div style="flex: 1; background: var(--primitive-success-700)"></div>
+        </div><span class="cap">50 · 200 · 500 · 600 · 700</span></div>
+      <div class="col" style="gap: 8px"><span class="lbl">Cảnh báo</span>
+        <div style="display: flex; height: 56px; border-radius: 8px; overflow: hidden; border: 1px solid var(--color-border-default)">
+          <div style="flex: 1; background: var(--primitive-warning-50)"></div><div style="flex: 1; background: var(--primitive-warning-200)"></div><div style="flex: 1; background: var(--primitive-warning-500)"></div><div style="flex: 1; background: var(--primitive-warning-600)"></div><div style="flex: 1; background: var(--primitive-warning-700)"></div>
+        </div><span class="cap">50 · 200 · 500 · 600 · 700</span></div>
+      <div class="col" style="gap: 8px"><span class="lbl">Lỗi</span>
+        <div style="display: flex; height: 56px; border-radius: 8px; overflow: hidden; border: 1px solid var(--color-border-default)">
+          <div style="flex: 1; background: var(--primitive-danger-50)"></div><div style="flex: 1; background: var(--primitive-danger-200)"></div><div style="flex: 1; background: var(--primitive-danger-500)"></div><div style="flex: 1; background: var(--primitive-danger-600)"></div><div style="flex: 1; background: var(--primitive-danger-700)"></div>
+        </div><span class="cap">50 · 200 · 500 · 600 · 700</span></div>
+      <div class="col" style="gap: 8px"><span class="lbl">Thông tin</span>
+        <div style="display: flex; height: 56px; border-radius: 8px; overflow: hidden; border: 1px solid var(--color-border-default)">
+          <div style="flex: 1; background: var(--primitive-info-50)"></div><div style="flex: 1; background: var(--primitive-info-200)"></div><div style="flex: 1; background: var(--primitive-info-500)"></div><div style="flex: 1; background: var(--primitive-info-600)"></div><div style="flex: 1; background: var(--primitive-info-700)"></div>
+        </div><span class="cap">50 · 200 · 500 · 600 · 700</span></div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px">
+    <div>
+      <h2 class="sec-h">Cặp chữ và nền (đã đo)</h2>
+      <p class="sec-d">Ngưỡng: chữ 4,5:1, thành phần giao diện 3:1. Số lấy từ contrast-report.md.</p>
+      <div class="card" style="padding: 8px 20px">
+        <div class="row" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--color-border-subtle); flex-wrap: nowrap"><span style="color: var(--color-text-primary)">Chữ chính trên card</span><span class="cap tnum">17,85:1</span></div>
+        <div class="row" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--color-border-subtle); flex-wrap: nowrap"><span style="color: var(--color-text-secondary)">Chữ phụ trên card</span><span class="cap tnum">7,58:1</span></div>
+        <div class="row" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--color-border-subtle); flex-wrap: nowrap"><span style="color: var(--color-text-tertiary)">Chữ tertiary và placeholder trên card</span><span class="cap tnum">4,76:1</span></div>
+        <div class="row" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--color-border-subtle); flex-wrap: nowrap"><span style="color: var(--color-text-link)">Liên kết (brand-700)</span><span class="cap tnum">7,44:1</span></div>
+        <div class="row" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--color-border-subtle); flex-wrap: nowrap"><span style="background: var(--color-action-primary); color: #fff; padding: 2px 10px; border-radius: 6px">Chữ trắng trên nút chính</span><span class="cap tnum">5,49:1</span></div>
+        <div class="row" style="justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--color-border-subtle); flex-wrap: nowrap"><span style="background: var(--color-action-destructive); color: #fff; padding: 2px 10px; border-radius: 6px">Chữ trắng trên nút xóa, đảo</span><span class="cap tnum">6,57:1</span></div>
+        <div class="row" style="justify-content: space-between; padding: 10px 0; flex-wrap: nowrap"><span style="border: 1px solid var(--color-border-input); padding: 2px 10px; border-radius: 6px">Viền ô nhập (neutral-450)</span><span class="cap tnum">3,24:1</span></div>
+      </div>
+      <div class="alert al-warning" style="margin-top: 16px">
+        <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <div><span class="t">Hai cặp bị cấm dùng.</span> Chữ tertiary trên nền hover chỉ đạt 4,34:1. Số dương (success-600) trên nền xanh nhạt chỉ đạt 4,45:1: dùng success-700 (6,17:1).</div>
+      </div>
+    </div>
+    <div>
+      <h2 class="sec-h">Tài chính</h2>
+      <p class="sec-d">Số dương, số âm, trung tính. Không dựa riêng vào màu: luôn có dấu hoặc mũi tên đi kèm.</p>
+      <div class="card" style="display: flex; flex-direction: column; gap: 14px">
+        <div class="row" style="justify-content: space-between; flex-wrap: nowrap"><span>Doanh thu, tiền vào</span><span class="amt pos" style="font-weight: 500">+10.000.000 ₫</span></div>
+        <div class="row" style="justify-content: space-between; flex-wrap: nowrap"><span>Chi phí, tiền ra</span><span class="amt neg" style="font-weight: 500">−8.000.000 ₫</span></div>
+        <div class="row" style="justify-content: space-between; flex-wrap: nowrap"><span>Chuyển nội bộ</span><span class="amt" style="color: var(--financial-neutral); font-weight: 500">10.000.000 ₫</span></div>
+        <div class="row" style="justify-content: space-between; flex-wrap: nowrap"><span>Chưa theo dõi</span><span class="amt nul">—</span></div>
+        <div class="row" style="justify-content: space-between; flex-wrap: nowrap; background: var(--status-success-bg); padding: 10px 12px; border-radius: 8px"><span style="color: var(--status-success-fg)">Trên nền xanh nhạt</span><span class="amt" style="color: var(--financial-positive-on-tint); font-weight: 500">+4.000.000 ₫</span></div>
+      </div>
+      <h2 class="sec-h" style="margin-top: 28px">Biểu đồ (8 series)</h2>
+      <p class="sec-d">Mọi series đạt 3:1 trên nền trắng. Series 4 đã đổi sang #B7791F (bản cũ #D69E36 chỉ đạt 2,39:1).</p>
+      <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px">
+        <div class="col" style="gap: 6px"><div style="height: 40px; border-radius: 8px; background: var(--chart-1)"></div><span class="cap">1</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 40px; border-radius: 8px; background: var(--chart-2)"></div><span class="cap">2</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 40px; border-radius: 8px; background: var(--chart-3)"></div><span class="cap">3</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 40px; border-radius: 8px; background: var(--chart-4)"></div><span class="cap">4</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 40px; border-radius: 8px; background: var(--chart-5)"></div><span class="cap">5</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 40px; border-radius: 8px; background: var(--chart-6)"></div><span class="cap">6</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 40px; border-radius: 8px; background: var(--chart-7)"></div><span class="cap">7</span></div>
+        <div class="col" style="gap: 6px"><div style="height: 40px; border-radius: 8px; background: var(--chart-8)"></div><span class="cap">8</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nút và ô nhập</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="ds.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="sheet" style="width: 1280px; height: 1790px">
+  <h1 class="sheet-title">Nút và ô nhập</h1>
+  <p class="sheet-sub">Mỗi component có đủ trạng thái: mặc định, hover, nhấn, focus, vô hiệu, đang tải, lỗi. Ảnh dưới đây ép các trạng thái hiển thị cạnh nhau để so sánh.</p>
+
+  <div class="sec">
+    <h2 class="sec-h">Nút</h2>
+    <p class="sec-d">Một nút chính (primary) mỗi khu vực. Hành động phá hủy (Đảo, Hủy) dùng destructive và luôn qua hộp thoại xác nhận. Icon cỡ 16px, độ dày 1,75px.</p>
+    <div class="card" style="padding: 8px 24px">
+      <div style="display: grid; grid-template-columns: 110px repeat(6, 1fr); gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--color-border-subtle)">
+        <span class="cap">Biến thể</span><span class="cap">Mặc định</span><span class="cap">Hover</span><span class="cap">Nhấn</span><span class="cap">Focus</span><span class="cap">Vô hiệu</span><span class="cap">Đang tải</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 110px repeat(6, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)">
+        <span class="lbl">Primary</span>
+        <div><button class="btn btn-primary">Lưu nháp</button></div>
+        <div><button class="btn btn-primary is-hover">Lưu nháp</button></div>
+        <div><button class="btn btn-primary is-active">Lưu nháp</button></div>
+        <div><button class="btn btn-primary is-focus">Lưu nháp</button></div>
+        <div><button class="btn btn-primary is-disabled" disabled>Lưu nháp</button></div>
+        <div><button class="btn btn-primary"><span class="spin"></span>Đang lưu</button></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 110px repeat(6, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)">
+        <span class="lbl">Secondary</span>
+        <div><button class="btn btn-secondary">Hủy</button></div>
+        <div><button class="btn btn-secondary is-hover">Hủy</button></div>
+        <div><button class="btn btn-secondary is-active">Hủy</button></div>
+        <div><button class="btn btn-secondary is-focus">Hủy</button></div>
+        <div><button class="btn btn-secondary is-disabled" disabled>Hủy</button></div>
+        <div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 110px repeat(6, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)">
+        <span class="lbl">Outline</span>
+        <div><button class="btn btn-outline">Ghi nhận thu</button></div>
+        <div><button class="btn btn-outline is-hover">Ghi nhận thu</button></div>
+        <div></div>
+        <div><button class="btn btn-outline is-focus">Ghi nhận thu</button></div>
+        <div><button class="btn btn-outline is-disabled" disabled>Ghi nhận thu</button></div>
+        <div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 110px repeat(6, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)">
+        <span class="lbl">Ghost</span>
+        <div><button class="btn btn-ghost">Xem chi tiết</button></div>
+        <div><button class="btn btn-ghost is-hover">Xem chi tiết</button></div>
+        <div></div>
+        <div><button class="btn btn-ghost is-focus">Xem chi tiết</button></div>
+        <div><button class="btn btn-ghost is-disabled" disabled>Xem chi tiết</button></div>
+        <div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 110px repeat(6, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--color-border-subtle)">
+        <span class="lbl">Destructive</span>
+        <div><button class="btn btn-destructive">Đảo bút toán</button></div>
+        <div><button class="btn btn-destructive is-hover">Đảo bút toán</button></div>
+        <div></div>
+        <div><button class="btn btn-destructive is-focus">Đảo bút toán</button></div>
+        <div><button class="btn btn-destructive is-disabled" disabled>Đảo bút toán</button></div>
+        <div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: 110px repeat(6, 1fr); gap: 16px; align-items: center; padding: 14px 0">
+        <span class="lbl">Icon</span>
+        <div class="row" style="gap: 8px">
+          <button class="btn btn-primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Tạo doanh thu</button>
+        </div>
+        <div class="row" style="gap: 8px">
+          <button class="btn btn-secondary btn-icon" aria-label="Tìm kiếm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+          <button class="btn btn-ghost btn-icon" aria-label="Đảo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+        </div>
+        <div><button class="btn btn-link">Xem thêm</button></div>
+        <div></div><div></div><div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 40px">
+    <div>
+      <h2 class="sec-h">Ô nhập</h2>
+      <p class="sec-d">Nhãn luôn ở trên, không chỉ dùng placeholder. Viền neutral-450 đạt 3:1.</p>
+      <div class="col" style="gap: 20px">
+        <div class="row" style="gap: 24px; align-items: flex-start">
+          <div class="field"><span class="lbl">Mô tả <span class="cap">(tùy chọn)</span></span><div class="input"><span class="grow ph">Ví dụ: Bán hàng tháng 12</span></div></div>
+          <div class="field"><span class="lbl">Hover</span><div class="input is-hover"><span class="grow">Khách lẻ</span></div></div>
+        </div>
+        <div class="row" style="gap: 24px; align-items: flex-start">
+          <div class="field"><span class="lbl">Focus</span><div class="input is-focus"><span class="grow">Công ty Minh Phát</span></div></div>
+          <div class="field"><span class="lbl">Vô hiệu</span><div class="input is-disabled"><span class="grow">Tự động sinh</span></div></div>
+        </div>
+        <div class="row" style="gap: 24px; align-items: flex-start">
+          <div class="field"><span class="lbl">Mã tham chiếu <span class="req">*</span></span>
+            <div class="input is-error"><span class="grow ph">Nhập mã</span>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--primitive-danger-600)"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></div>
+            <span class="err"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; margin-top: 2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Mã tham chiếu là bắt buộc.</span></div>
+          <div class="field"><span class="lbl">Danh mục</span>
+            <div class="input"><span class="grow">Doanh thu bán hàng</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--color-text-secondary)"><path d="m6 9 6 6 6-6"/></svg></div>
+            <span class="hint">Chọn từ danh mục đã cấu hình.</span></div>
+        </div>
+        <div class="field" style="width: 100%"><span class="lbl">Ghi chú</span><div class="input textarea"><span class="grow ph">Thêm ghi chú nội bộ (không hiển thị cho khách)</span></div></div>
+      </div>
+    </div>
+    <div>
+      <h2 class="sec-h">Ô nhập tiền (CurrencyInput)</h2>
+      <p class="sec-d">Căn phải, chữ số cùng độ rộng. Giá trị gửi lên server luôn là chuỗi decimal; hiển thị theo locale khi rời ô. Không có số âm trừ khi cho phép.</p>
+      <div class="col" style="gap: 20px">
+        <div class="row" style="gap: 24px; align-items: flex-start">
+          <div class="field"><span class="lbl">Số tiền <span class="req">*</span></span><div class="input num"><span class="grow">10.000.000</span><span class="addon">₫</span></div><span class="hint">Chữ số nguyên tối đa 15.</span></div>
+          <div class="field"><span class="lbl">Đang nhập</span><div class="input num is-focus"><span class="grow">6000000</span><span class="addon">₫</span></div><span class="hint">Dạng dễ sửa khi focus.</span></div>
+        </div>
+        <div class="row" style="gap: 24px; align-items: flex-start">
+          <div class="field"><span class="lbl">Lỗi</span><div class="input num is-error"><span class="grow">12.5</span><span class="addon">₫</span></div>
+            <span class="err"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px; margin-top: 2px"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>Tiền VND không có phần thập phân.</span></div>
+          <div class="field"><span class="lbl">Vô hiệu</span><div class="input num is-disabled"><span class="grow">4.000.000</span><span class="addon">₫</span></div><span class="hint">Tính từ công nợ còn lại.</span></div>
+        </div>
+      </div>
+      <h2 class="sec-h" style="margin-top: 32px">Chọn và chuyển đổi</h2>
+      <p class="sec-d">Hộp chọn, nút radio, công tắc, thanh phân đoạn, tab.</p>
+      <div class="card col" style="gap: 20px">
+        <div class="row" style="gap: 28px">
+          <label class="chk"><i class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width: 12px; height: 12px; stroke-width: 2.5"><path d="M20 6 9 17l-5-5"/></svg></i>Đã có chứng từ</label>
+          <label class="chk"><i></i>Chưa có chứng từ</label>
+          <label class="chk"><i class="round on"></i>Thu một phần</label>
+          <label class="chk"><i class="round"></i>Thu đủ</label>
+        </div>
+        <div class="row" style="gap: 12px"><span class="sw on"></span><span>Đặt cọc, chưa giao hàng</span><span class="sw" style="margin-left: 16px"></span><span style="color: var(--color-text-secondary)">Tắt</span></div>
+        <div class="seg" style="align-self: flex-start"><span class="on">Tất cả</span><span>Nháp</span><span>Đã ghi nhận</span><span>Đã đảo</span></div>
+        <div class="tabs"><span class="on">Thông tin</span><span>Thanh toán</span><span>Lịch sử</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1790}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
