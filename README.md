@@ -92,6 +92,14 @@ Thứ tự đọc đề xuất theo quy trình thiết kế:
 | 17 | [Decision Register](docs/ux/17-Decision-Register.md) | Gom 58 quyết định mở của docs 13–16 + V1–V8 thành 35 câu hỏi có đề xuất mặc định (★), kèm bảng ánh xạ ngược — để chốt một lượt. **Chờ trả lời** |
 | 18 | [P0 Gap Screens Specification](docs/ux/18-P0-Gap-Screens-Specification.md) | SCR-INV-005 Manual COGS, SCR-SET-007 Fee Configuration (P0), SCR-SET-013 Income Tax Estimate (`report.income_tax_estimate`); đăng ký vào `ux/07`; độ phủ 37 màn hình P0; khoảng trống Fee P0. **Đề xuất, chờ duyệt** |
 
+### Design System (bản hợp nhất)
+
+| Mục | Tài liệu | Nội dung |
+| --- | --- | --- |
+| DS | [Design System](docs/design-system/README.md) | Điểm vào duy nhất: nguồn chuẩn và thứ tự ưu tiên giữa `ux/04`–`ux/12`, quy tắc foundation, quy ước hiển thị tiền tệ, pattern, 6 khoảng trống component (G-1…G-6), quy trình duyệt, CI. **Bản nháp chờ duyệt** |
+| DS | [tokens.css](docs/design-system/tokens/tokens.css), [tokens.json](docs/design-system/tokens/tokens.json) | 206 token, tự sinh từ `ux/09` §8 và `ux/11` §2.2 (`tools/gen_design_system.py`) |
+| DS | [Contrast report](docs/design-system/contrast-report.md), [Component Registry](docs/design-system/component-registry.md) | 34 cặp contrast tính từ token; 50 component kèm nguồn đặc tả, trạng thái duyệt, màn hình sử dụng |
+
 ## Lộ trình sử dụng tài liệu
 
 1. Đọc PRD và Business Rules (`docs/source/`) để nắm bối cảnh và quy tắc nghiệp vụ.

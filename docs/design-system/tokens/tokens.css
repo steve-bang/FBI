@@ -1,0 +1,165 @@
+/* TỰ SINH bởi tools/gen_design_system.py từ docs/ux/09 §8 và docs/ux/11 §2.2.
+ * KHÔNG sửa tay. Sửa nguồn rồi chạy lại script.
+ * Trạng thái: errata ux/09 là ĐỀ XUẤT, chưa duyệt. */
+:root {
+  /* ---------- Primitive: Brand ---------- */
+  --primitive-brand-50: #F5F3FF;  --primitive-brand-100: #EDE9FE;
+  --primitive-brand-200: #DDD6FE; --primitive-brand-300: #C4B5FD;
+  --primitive-brand-400: #A78BFA; --primitive-brand-500: #7C6AE6;
+  --primitive-brand-600: #6554D9; --primitive-brand-700: #5142B8;
+  --primitive-brand-800: #403494; --primitive-brand-900: #30266F;
+
+  /* ---------- Primitive: Neutral (neutral-450 là token mới, E-02) ---------- */
+  --primitive-neutral-0: #FFFFFF;   --primitive-neutral-25: #FCFCFD;
+  --primitive-neutral-50: #F8FAFC;  --primitive-neutral-100: #F1F5F9;
+  --primitive-neutral-200: #E2E8F0; --primitive-neutral-300: #CBD5E1;
+  --primitive-neutral-400: #94A3B8; --primitive-neutral-450: #8190A6;
+  --primitive-neutral-500: #64748B; --primitive-neutral-600: #475569;
+  --primitive-neutral-700: #334155; --primitive-neutral-800: #1E293B;
+  --primitive-neutral-900: #0F172A;
+
+  /* ---------- Primitive: Success / Warning / Danger / Info ---------- */
+  --primitive-success-50: #ECFDF3;  --primitive-success-100: #D1FAE5;  --primitive-success-200: #A7F3D0;
+  --primitive-success-500: #16A36A; --primitive-success-600: #13845A;  --primitive-success-700: #116B4A;
+  --primitive-warning-50: #FFFAEB;  --primitive-warning-100: #FEF0C7;  --primitive-warning-200: #FDE68A;
+  --primitive-warning-500: #DFA000; --primitive-warning-600: #B7791F;  --primitive-warning-700: #925F14;
+  --primitive-danger-50: #FEF3F2;   --primitive-danger-100: #FEE4E2;   --primitive-danger-200: #FECDCA;
+  --primitive-danger-500: #D92D20;  --primitive-danger-600: #B42318;   --primitive-danger-700: #912018;
+  --primitive-info-50: #EFF8FF;     --primitive-info-100: #D1E9FF;     --primitive-info-200: #B2DDFF;
+  --primitive-info-500: #2E90FA;    --primitive-info-600: #1570EF;     --primitive-info-700: #175CD3;
+
+  /* ---------- Semantic: Background / Surface ---------- */
+  --color-background-primary: var(--primitive-neutral-50);
+  --color-background-secondary: var(--primitive-neutral-100);
+  --color-background-tertiary: var(--primitive-neutral-200);
+  --color-background-inverse: var(--primitive-neutral-900);
+  --color-background-overlay: rgba(15, 23, 42, 0.48);
+  --color-surface-default: var(--primitive-neutral-0);
+  --color-surface-subtle: var(--primitive-neutral-25);
+  --color-surface-muted: var(--primitive-neutral-100);
+  --color-surface-hover: var(--primitive-neutral-100);      /* K-01 */
+  --color-surface-selected: var(--primitive-brand-50);
+  --color-surface-disabled: var(--primitive-neutral-100);
+
+  /* ---------- Semantic: Text ---------- */
+  --color-text-primary: var(--primitive-neutral-900);
+  --color-text-secondary: var(--primitive-neutral-600);
+  --color-text-tertiary: var(--primitive-neutral-500);      /* chỉ trên surface-default / background-primary (E-03) */
+  --color-text-placeholder: var(--primitive-neutral-500);   /* E-01 */
+  --color-text-disabled: var(--primitive-neutral-400);
+  --color-text-inverse: var(--primitive-neutral-0);
+  --color-text-link: var(--primitive-brand-700);
+
+  /* ---------- Semantic: Border ---------- */
+  --color-border-subtle: var(--primitive-neutral-100);
+  --color-border-default: var(--primitive-neutral-200);
+  --color-border-strong: var(--primitive-neutral-300);
+  --color-border-input: var(--primitive-neutral-450);       /* E-02 */
+  --color-border-input-hover: var(--primitive-neutral-500);
+  --color-border-focus: var(--primitive-brand-600);
+  --color-border-error: var(--primitive-danger-500);
+  --color-border-success: var(--primitive-success-500);
+
+  /* ---------- Semantic: Action ---------- */
+  --color-action-primary: var(--primitive-brand-600);
+  --color-action-primary-hover: var(--primitive-brand-700);
+  --color-action-primary-active: var(--primitive-brand-800);
+  --color-action-primary-disabled: var(--primitive-brand-300);
+  --color-action-secondary: var(--primitive-neutral-0);
+  --color-action-secondary-hover: var(--primitive-neutral-50);
+  --color-action-destructive: var(--primitive-danger-600);
+  --color-action-destructive-hover: var(--primitive-danger-700);
+  --color-action-success-solid: var(--primitive-success-600);  /* E-05 */
+
+  /* ---------- Semantic: Status (nền / chữ / icon) ---------- */
+  --status-success-bg: var(--primitive-success-50);  --status-success-fg: var(--primitive-success-700);
+  --status-warning-bg: var(--primitive-warning-50);  --status-warning-fg: var(--primitive-warning-700);
+  --status-danger-bg:  var(--primitive-danger-50);   --status-danger-fg:  var(--primitive-danger-700);
+  --status-info-bg:    var(--primitive-info-50);     --status-info-fg:    var(--primitive-info-700);
+  --status-neutral-bg: var(--primitive-neutral-100); --status-neutral-fg: var(--primitive-neutral-700);
+  --status-brand-bg:   var(--primitive-brand-50);    --status-brand-fg:   var(--primitive-brand-700);
+  --icon-warning: var(--primitive-warning-600);       /* E-06 */
+  --icon-success: var(--primitive-success-500);
+  --icon-danger:  var(--primitive-danger-500);
+  --icon-info:    var(--primitive-info-500);
+
+  /* ---------- Product: Financial ---------- */
+  --financial-positive: var(--primitive-success-600);          /* trên nền nhạt dùng success-700 (E-04) */
+  --financial-positive-on-tint: var(--primitive-success-700);
+  --financial-negative: var(--primitive-danger-600);
+  --financial-neutral: var(--primitive-neutral-600);
+  --financial-actual: var(--primitive-neutral-800);
+  --financial-budget: var(--primitive-brand-600);
+  --financial-forecast: var(--primitive-info-600);
+  --financial-inflow: var(--primitive-success-600);
+  --financial-outflow: var(--primitive-danger-600);
+
+  /* ---------- Chart (E-07: series 4 đổi) ---------- */
+  --chart-1: #6554D9; --chart-2: #2498A5; --chart-3: #3984D6; --chart-4: #B7791F;
+  --chart-5: #D97757; --chart-6: #7C8CA5; --chart-7: #8A6BC1; --chart-8: #4E9B76;
+
+  /* ---------- Typography ---------- */
+  --font-family-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-size-2xs: 11px; --font-size-xs: 12px; --font-size-sm: 13px; --font-size-md: 14px;
+  --font-size-lg: 16px;  --font-size-xl: 18px; --font-size-2xl: 20px; --font-size-3xl: 24px;
+  --font-size-4xl: 30px; --font-size-5xl: 36px; --font-size-6xl: 40px;
+  --font-weight-regular: 400; --font-weight-medium: 500; --font-weight-semibold: 600; --font-weight-bold: 700;
+  --line-height-tight: 1.2; --line-height-heading: 1.35; --line-height-normal: 1.5; --line-height-relaxed: 1.65;
+
+  /* ---------- Spacing (nền 4px) ---------- */
+  --spacing-0: 0;      --spacing-1: 4px;   --spacing-2: 8px;   --spacing-3: 12px;
+  --spacing-4: 16px;   --spacing-5: 20px;  --spacing-6: 24px;  --spacing-8: 32px;
+  --spacing-10: 40px;  --spacing-12: 48px; --spacing-16: 64px; --spacing-20: 80px; --spacing-24: 96px;
+
+  /* ---------- Radius / Border ---------- */
+  --radius-none: 0; --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px;
+  --radius-lg: 12px; --radius-xl: 16px; --radius-2xl: 20px; --radius-full: 9999px;
+  --border-width-0: 0; --border-width-1: 1px; --border-width-2: 2px;
+
+  /* ---------- Elevation (K-07) ---------- */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 8px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.12);
+  --shadow-xl: 0 20px 40px rgba(15, 23, 42, 0.16);
+
+  /* ---------- Focus / Control / Touch / Z-index / Opacity (mục 7) ---------- */
+  --focus-ring-width: 2px; --focus-ring-offset: 2px; --focus-ring-color: var(--primitive-brand-600);
+  --control-height-sm: 32px; --control-height-md: 40px; --control-height-lg: 44px;
+  --touch-target-min: 44px;
+  --z-base: 0; --z-sticky: 100; --z-dropdown: 200; --z-drawer: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --opacity-disabled: 0.5;
+
+  /* ---------- Motion (không đổi so với 05 §8) ---------- */
+  --duration-instant: 0ms; --duration-fast: 100ms; --duration-normal: 180ms;
+  --duration-moderate: 240ms; --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---------- Breakpoints (dùng trong JS/CSS-in-JS; CSS thuần dùng media query trực tiếp) ---------- */
+  --breakpoint-sm: 640px; --breakpoint-md: 768px; --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px; --breakpoint-2xl: 1536px;
+
+  /* ---------- Layout ---------- */
+  --sidebar-width: 248px; --sidebar-collapsed-width: 72px;
+  --topbar-height: 64px;  --topbar-height-mobile: 56px; --bottom-nav-height: 64px;
+  --content-max-width: 1440px;
+  --content-padding: 32px;           /* tablet 24px, mobile 16px */
+  --grid-gap: 24px;                  /* tablet 20px, mobile 16px */
+
+  /* ---------- Motion bổ sung (ux/11 §2.2, ĐỀ XUẤT) ---------- */
+  --ease-emphasis: cubic-bezier(0.42, 0, 0.58, 1);
+  --duration-highlight: 1000ms;
+  --duration-spin: 800ms;
+  --duration-loop: 1600ms;
+  --delay-tooltip: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms; --duration-normal: 0ms; --duration-moderate: 0ms; --duration-slow: 0ms;
+    --duration-highlight: 0ms;
+  }
+}
