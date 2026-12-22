@@ -4,6 +4,7 @@
 > **Cách trả lời nhanh:** viết "đồng ý đề xuất, trừ Q04 = B, Q10 = A…" — hoặc chỉ liệt kê Q bạn muốn đổi. Mỗi câu có **đề xuất mặc định (★)**; nếu bạn không nói gì, mình hiểu là chấp nhận ★.
 > Sau khi bạn trả lời, mình sẽ cập nhật lại các tài liệu liên quan (docs 13–16, và đưa vào `04`/`05`/`docs/01–04` nếu bạn đồng ý), rồi mới tạo bản "đã chốt".
 > **Cập nhật 2026-12-21:** theo yêu cầu bổ sung màn hình P0, **Q07-A, Q09-A, Q10-A được áp dụng** (đặc tả ở `ux/18`). Các câu còn lại chưa có trả lời.
+> **Cập nhật 2026-12-22:** Steve định hướng chia giai đoạn (Giai đoạn 1 = ghi nhận doanh thu/chi phí/tài chính/lợi nhuận, kèm công nợ cơ bản, P&L + Cash Flow + Overview cơ bản; Transfers sang Giai đoạn 2). Ánh xạ: **Q04 = B** (đã trả lời); **Q01 = A, Q02 = A, Q03 = A, Q17 = A** (suy ra từ định hướng, chờ xác nhận). Q11, Q18, Q20, Q34 còn mở. Chi tiết: `docs/10-Release-Phasing.md`.
 > **Mức độ:** 🔴 chặn nhiều thứ (nên trả lời trước) · 🟡 ảnh hưởng một vài màn hình · 🟢 chi tiết, mặc định ★ thường ổn.
 
 ---
