@@ -1,0 +1,20 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-23T01:10:00Z" },
+  "title": "Màn hình lõi: Tổng quan tài chính",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Overview.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 2260, "title": "1. Tổng quan tài chính" },
+    "OverviewEmpty.dc.html": { "x": 1560, "y": 0, "w": 1440, "h": 760, "title": "2. Tổng quan - chưa có dữ liệu" }
+  },
+  "order": ["Overview.dc.html", "OverviewEmpty.dc.html"],
+  "notes": {
+    "title": { "x": 0, "y": -300, "text": "Canvas 6 · SCR-OV-001 Tổng quan tài chính", "kind": "title1", "maxW": 3000 },
+    "status": {
+      "x": 3080, "y": 0, "w": 380,
+      "text": "Trạng thái: ĐỀ XUẤT, chờ duyệt.\n\nTheo docs/ux/13. Giai đoạn 1: chưa có công tắc Accrual/Cash, mỗi KPI ghi nhãn cơ sở (Dồn tích, Hiện tại, Cuối kỳ). Chưa có Phê duyệt, Tồn kho, Ngân sách trong Cần chú ý.\n\nSố mẫu khớp Canvas 5: Doanh thu thuần 57.000.000, gộp 58.200.000, phải thu 9.000.000 (quá hạn 5.000.000).\nLợi nhuận hoạt động 15.000.000 = 57 − giá vốn 30 − vận hành 12. Chi phí 42.000.000 = tổng Chart C.\nDòng tiền: vào 50 tr, ra 37 tr, ròng +13 tr.\n\nBiểu đồ không chỉ dùng màu: cột chi phí có vân chéo, kỳ so sánh nét đứt.\n\nCần anh xem: công thức Tổng chi phí (D-02, đang giả định COGS + vận hành) và 8 KPI.\n\nDữ liệu là dữ liệu mẫu.",
+      "size": "m", "fill": "orange"
+    }
+  }
+}
