@@ -1,0 +1,5 @@
+{
+  "nav": { "overview": "Overview", "revenues": "Revenue", "expenses": "Expenses", "payments": "Payments", "accounts": "Accounts", "reports": "Reports", "settings": "Settings" },
+  "common": { "create": "Create", "save": "Save", "cancel": "Cancel", "loading": "Loading…", "comingSoon": "This screen will be built from the design canvas." },
+  "status": { "Draft": "Draft", "Posted": "Posted", "Reversed": "Reversed", "Unapplied": "Unapplied" }
+}

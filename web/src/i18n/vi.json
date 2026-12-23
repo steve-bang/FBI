@@ -1,0 +1,5 @@
+{
+  "nav": { "overview": "Tổng quan", "revenues": "Doanh thu", "expenses": "Chi phí", "payments": "Thu chi", "accounts": "Tài khoản", "reports": "Báo cáo", "settings": "Cài đặt" },
+  "common": { "create": "Tạo mới", "save": "Lưu", "cancel": "Hủy", "loading": "Đang tải…", "comingSoon": "Màn hình này sẽ được dựng theo thiết kế canvas." },
+  "status": { "Draft": "Nháp", "Posted": "Đã ghi nhận", "Reversed": "Đã đảo", "Unapplied": "Chưa áp dụng" }
+}
