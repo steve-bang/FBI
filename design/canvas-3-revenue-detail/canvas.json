@@ -1,20 +1,49 @@
 {
   "v": 3,
-  "createdOnFiles": { "v": 1, "at": "2026-12-22T11:40:00Z" },
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-22T11:40:00Z"
+  },
   "title": "Màn hình lõi: Chi tiết doanh thu",
-  "launch": { "view": "canvas" },
+  "launch": {
+    "view": "canvas"
+  },
   "pages": [],
   "boards": {
-    "RevenueDetail.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1700, "title": "1. Chi tiết doanh thu - đã ghi nhận, thu một phần" },
-    "RevenueDetailReversed.dc.html": { "x": 1560, "y": 0, "w": 1440, "h": 1880, "title": "2. Chi tiết doanh thu - đã đảo" }
+    "RevenueDetail.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1700,
+      "title": "1. Chi tiết doanh thu - đã ghi nhận, thu một phần"
+    },
+    "RevenueDetailReversed.dc.html": {
+      "x": 1560,
+      "y": 0,
+      "w": 1440,
+      "h": 1880,
+      "title": "2. Chi tiết doanh thu - đã đảo"
+    }
   },
-  "order": ["RevenueDetail.dc.html", "RevenueDetailReversed.dc.html"],
+  "order": [
+    "RevenueDetail.dc.html",
+    "RevenueDetailReversed.dc.html"
+  ],
   "notes": {
-    "title": { "x": 0, "y": -300, "text": "Canvas 3 · SCR-REV-003 Chi tiết doanh thu", "kind": "title1", "maxW": 3000 },
+    "title": {
+      "x": 0,
+      "y": -300,
+      "text": "Canvas 3 · SCR-REV-003 Chi tiết doanh thu",
+      "kind": "title1",
+      "maxW": 3000
+    },
     "status": {
-      "x": 3080, "y": 0, "w": 380,
-      "text": "Trạng thái: ĐỀ XUẤT, chờ duyệt.\n\nTheo docs/ux/14 Phần IV (P-4). Giai đoạn 1: không có Gửi duyệt, Duyệt, kỳ đóng.\n\nBản 1: cùng giao dịch ở Canvas 2 sau khi ghi nhận. Net 10.000.000, đã thu 6.000.000, còn phải thu 4.000.000.\nBản 2: sau khi đảo. Banner, hai badge Đã đảo, không có nút Sửa hoặc Thu tiền, bản gốc giữ nguyên.\n\nMỗi số tiền có liên kết Xem bút toán. Lịch sử và thông tin kiểm toán chỉ đọc.\n\nDữ liệu là dữ liệu mẫu (mã PAY, REV-0150).",
-      "size": "m", "fill": "orange"
+      "x": 3080,
+      "y": 0,
+      "w": 380,
+      "text": "Trạng thái: ĐỀ XUẤT, chờ duyệt.\n\nTheo docs/ux/14 Phần IV (P-4). Giai đoạn 1: không có Gửi duyệt, Duyệt, kỳ đóng.\n\nBản 1: cùng giao dịch ở Canvas 2 sau khi ghi nhận. Net 10.000.000, đã thu 6.000.000, còn phải thu 4.000.000.\nBản 2: sau khi đảo. Banner, badge ghi sổ Đã đảo, không có nút Sửa hoặc Thu tiền, bản gốc giữ nguyên. Khoản thu PAY-0087 vẫn ghi sổ (tiền đã vào tài khoản), phân bổ được gỡ, 6.000.000 thành tín dụng chưa áp dụng (theo EC-PAY-08, đề xuất sửa so với bản trước).\n\nMỗi số tiền có liên kết Xem bút toán. Lịch sử và thông tin kiểm toán chỉ đọc.\n\nDữ liệu là dữ liệu mẫu (mã PAY, REV-0150).",
+      "size": "m",
+      "fill": "orange"
     }
   }
 }
