@@ -1,5 +1,129 @@
 {
-  "nav": { "overview": "Overview", "revenues": "Revenue", "expenses": "Expenses", "payments": "Payments", "accounts": "Accounts", "reports": "Reports", "settings": "Settings" },
-  "common": { "create": "Create", "save": "Save", "cancel": "Cancel", "loading": "Loading…", "comingSoon": "This screen will be built from the design canvas." },
-  "status": { "Draft": "Draft", "Posted": "Posted", "Reversed": "Reversed", "Unapplied": "Unapplied" }
+  "nav": {
+    "overview": "Overview",
+    "revenues": "Revenue",
+    "expenses": "Expenses",
+    "payments": "Payments",
+    "accounts": "Accounts",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "common": {
+    "create": "Create",
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "comingSoon": "This screen will be built from the design canvas.",
+    "remove": "Remove",
+    "saving": "Saving…"
+  },
+  "status": {
+    "Draft": "Draft",
+    "Posted": "Posted",
+    "Reversed": "Reversed",
+    "Unapplied": "Unapplied"
+  },
+  "form": {
+    "select": "Select…",
+    "err": {
+      "required": "Required.",
+      "invalid_money": "Invalid amount.",
+      "invalid_quantity": "Invalid quantity.",
+      "customerRequiredForDebt": "Customer is required because there is a receivable.",
+      "dueDateRequiredForDebt": "Due date is required because an amount is outstanding."
+    }
+  },
+  "impact": {
+    "title": "Financial impact",
+    "provisional": "Estimate",
+    "empty": "Enter date, category and amount to see the impact.",
+    "note": "The system confirms official figures on save.",
+    "recognized": "Revenue recognized (Net)",
+    "collectedInto": "Collected into {{account}}",
+    "outstanding": "Receivable",
+    "outstandingDue": "Receivable, due {{date}}",
+    "period": "Fiscal period",
+    "periodStatus": {
+      "Open": "Open",
+      "Closing": "Closing",
+      "Closed": "Closed",
+      "NoPeriod": "No period"
+    }
+  },
+  "revenue": {
+    "create": {
+      "title": "Create revenue",
+      "subtitle": "Recorded on the date it occurred, not the date cash is received.",
+      "basic": "Basics",
+      "details": "Revenue details",
+      "collection": "Collection",
+      "collectionNote": "This records a single collection at creation. Later collections use \"Record payment\" on the detail page.",
+      "afterTitle": "After posting",
+      "afterBody": "Revenue becomes Posted. To correct it, reverse and create a new one. Posted transactions are never deleted.",
+      "footNote": "Not saved. Drafts do not affect reports or balances.",
+      "saveDraft": "Save draft",
+      "post": "Post revenue",
+      "duplicate": "A similar transaction already exists. Check before creating another.",
+      "confirmDuplicate": "Post anyway",
+      "err": {
+        "collectedOverNet": "Collected {{collected}} exceeds Net {{net}}. Enter at most Net; the system does not trim amounts.",
+        "network": "Could not reach the server. Nothing was saved; retrying will not create a duplicate.",
+        "fixFields": "Some fields are invalid. Check the highlighted fields."
+      }
+    },
+    "f": {
+      "date": "Transaction date",
+      "type": "Revenue type",
+      "customer": "Customer",
+      "customerHint": "Required because there is a receivable.",
+      "noCustomer": "Walk-in / none",
+      "category": "Revenue category",
+      "channel": "Revenue channel",
+      "channelHint": "For classification only; it does not mean cash was received.",
+      "noChannel": "None",
+      "reference": "Reference",
+      "referencePh": "Order or invoice number",
+      "description": "Description",
+      "gross": "Total amount",
+      "collected": "Amount collected",
+      "collectedHint": "At most Net {{net}}.",
+      "method": "Method",
+      "account": "Financial account",
+      "accountHint": "Required when cash is collected.",
+      "paymentDate": "Collection date",
+      "dueDate": "Due date",
+      "dueDateHint": "Required when an amount is outstanding.",
+      "advance": "This is a deposit or advance (not yet delivered, no revenue recognized)"
+    },
+    "mode": {
+      "items": "By line item",
+      "total": "By total"
+    },
+    "line": {
+      "name": "Item or service",
+      "qty": "Qty",
+      "price": "Unit price",
+      "amount": "Amount",
+      "add": "Add line"
+    },
+    "sum": {
+      "gross": "Total before discount",
+      "discount": "Discount"
+    },
+    "type": {
+      "ProductSales": "Product sales",
+      "ServiceRevenue": "Services",
+      "ContractRevenue": "Contract",
+      "OnlineSales": "Online sales",
+      "OtherOperatingRevenue": "Other operating revenue",
+      "FinancialIncome": "Financial income",
+      "OtherIncome": "Other income"
+    },
+    "method": {
+      "Cash": "Cash",
+      "BankTransfer": "Bank transfer",
+      "EWallet": "E-wallet",
+      "Card": "Card"
+    }
+  }
 }

@@ -1,5 +1,129 @@
 {
-  "nav": { "overview": "Tổng quan", "revenues": "Doanh thu", "expenses": "Chi phí", "payments": "Thu chi", "accounts": "Tài khoản", "reports": "Báo cáo", "settings": "Cài đặt" },
-  "common": { "create": "Tạo mới", "save": "Lưu", "cancel": "Hủy", "loading": "Đang tải…", "comingSoon": "Màn hình này sẽ được dựng theo thiết kế canvas." },
-  "status": { "Draft": "Nháp", "Posted": "Đã ghi nhận", "Reversed": "Đã đảo", "Unapplied": "Chưa áp dụng" }
+  "nav": {
+    "overview": "Tổng quan",
+    "revenues": "Doanh thu",
+    "expenses": "Chi phí",
+    "payments": "Thu chi",
+    "accounts": "Tài khoản",
+    "reports": "Báo cáo",
+    "settings": "Cài đặt"
+  },
+  "common": {
+    "create": "Tạo mới",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "loading": "Đang tải…",
+    "comingSoon": "Màn hình này sẽ được dựng theo thiết kế canvas.",
+    "remove": "Xóa",
+    "saving": "Đang lưu…"
+  },
+  "status": {
+    "Draft": "Nháp",
+    "Posted": "Đã ghi nhận",
+    "Reversed": "Đã đảo",
+    "Unapplied": "Chưa áp dụng"
+  },
+  "form": {
+    "select": "Chọn…",
+    "err": {
+      "required": "Bắt buộc nhập.",
+      "invalid_money": "Số tiền không hợp lệ.",
+      "invalid_quantity": "Số lượng không hợp lệ.",
+      "customerRequiredForDebt": "Bắt buộc chọn khách hàng vì còn công nợ.",
+      "dueDateRequiredForDebt": "Bắt buộc nhập hạn thanh toán vì còn phải thu."
+    }
+  },
+  "impact": {
+    "title": "Tác động tài chính",
+    "provisional": "Tạm tính",
+    "empty": "Nhập ngày, danh mục và số tiền để xem tác động.",
+    "note": "Số chính thức do hệ thống xác nhận khi lưu.",
+    "recognized": "Doanh thu ghi nhận (Net)",
+    "collectedInto": "Thu ngay vào {{account}}",
+    "outstanding": "Công nợ phải thu",
+    "outstandingDue": "Công nợ phải thu, hạn {{date}}",
+    "period": "Kỳ tài chính",
+    "periodStatus": {
+      "Open": "Đang mở",
+      "Closing": "Đang đóng",
+      "Closed": "Đã đóng",
+      "NoPeriod": "Chưa có kỳ"
+    }
+  },
+  "revenue": {
+    "create": {
+      "title": "Tạo doanh thu",
+      "subtitle": "Ghi nhận theo ngày phát sinh, không phải ngày thu tiền.",
+      "basic": "Thông tin cơ bản",
+      "details": "Chi tiết doanh thu",
+      "collection": "Thu tiền",
+      "collectionNote": "Phần này chỉ ghi một lần thu khi tạo. Các lần thu tiếp theo dùng \"Ghi nhận thu tiền\" trong trang chi tiết.",
+      "afterTitle": "Sau khi ghi nhận",
+      "afterBody": "Doanh thu ở trạng thái Đã ghi nhận. Để sửa, đảo bút toán và tạo bản mới. Hệ thống không xóa giao dịch đã ghi sổ.",
+      "footNote": "Chưa lưu. Nháp không ảnh hưởng báo cáo và số dư.",
+      "saveDraft": "Lưu nháp",
+      "post": "Ghi nhận doanh thu",
+      "duplicate": "Có giao dịch trông giống đã tồn tại. Kiểm tra trước khi tạo thêm.",
+      "confirmDuplicate": "Vẫn ghi nhận",
+      "err": {
+        "collectedOverNet": "Số tiền thu {{collected}} vượt Net {{net}}. Nhập tối đa bằng Net; hệ thống không tự cắt số tiền.",
+        "network": "Không kết nối được máy chủ. Dữ liệu chưa được lưu, thử lại sẽ không tạo trùng.",
+        "fixFields": "Có trường chưa hợp lệ. Kiểm tra các ô được đánh dấu."
+      }
+    },
+    "f": {
+      "date": "Ngày giao dịch",
+      "type": "Loại doanh thu",
+      "customer": "Khách hàng",
+      "customerHint": "Bắt buộc vì còn công nợ.",
+      "noCustomer": "Khách lẻ / không chọn",
+      "category": "Danh mục doanh thu",
+      "channel": "Kênh doanh thu",
+      "channelHint": "Chỉ để phân loại, không cho biết đã thu tiền.",
+      "noChannel": "Không chọn",
+      "reference": "Số tham chiếu",
+      "referencePh": "Mã đơn hàng, hóa đơn",
+      "description": "Mô tả",
+      "gross": "Tổng tiền",
+      "collected": "Số tiền đã thu",
+      "collectedHint": "Tối đa bằng Net {{net}}.",
+      "method": "Phương thức",
+      "account": "Tài khoản tài chính",
+      "accountHint": "Bắt buộc khi đã thu tiền.",
+      "paymentDate": "Ngày thu",
+      "dueDate": "Hạn thanh toán",
+      "dueDateHint": "Bắt buộc khi còn phải thu.",
+      "advance": "Đây là khoản đặt cọc, tạm ứng (chưa giao hàng, chưa ghi doanh thu)"
+    },
+    "mode": {
+      "items": "Theo dòng hàng",
+      "total": "Theo tổng"
+    },
+    "line": {
+      "name": "Mô tả hàng, dịch vụ",
+      "qty": "Số lượng",
+      "price": "Đơn giá",
+      "amount": "Thành tiền",
+      "add": "Thêm dòng"
+    },
+    "sum": {
+      "gross": "Tổng trước giảm giá",
+      "discount": "Giảm giá"
+    },
+    "type": {
+      "ProductSales": "Bán hàng hóa",
+      "ServiceRevenue": "Dịch vụ",
+      "ContractRevenue": "Hợp đồng",
+      "OnlineSales": "Bán hàng online",
+      "OtherOperatingRevenue": "Doanh thu hoạt động khác",
+      "FinancialIncome": "Thu nhập tài chính",
+      "OtherIncome": "Thu nhập khác"
+    },
+    "method": {
+      "Cash": "Tiền mặt",
+      "BankTransfer": "Chuyển khoản",
+      "EWallet": "Ví điện tử",
+      "Card": "Thẻ"
+    }
+  }
 }

@@ -46,6 +46,15 @@ python3 tools/gen_api_summary.py      # sinh lại endpoints.md
 | 9 | Không có thời hạn lưu key idempotency trong nguồn; chọn 24 giờ | ADR-0006 |
 | 10 | Phân trang kiểu trang với `size` 25/50/100 | `ux/14` P-3 |
 
+### Khoảng trống phát hiện khi dựng màn Tạo doanh thu (2026-12-23, cần quyết định)
+
+| # | Khoảng trống | Hiện trạng | Đề xuất |
+| --- | --- | --- | --- |
+| G1 | Danh mục doanh thu, kênh doanh thu, khách hàng chưa có endpoint | Frontend đang giả định `GET …/revenue-categories`, `…/revenue-channels`, `…/customers` trả `{items:[{id,name}]}` (mock) | Thêm nhóm tham chiếu ở OpenAPI vòng 2 |
+| G2 | Canvas 2 có cột "Giảm giá" theo từng dòng, API chỉ có `discountAmount` toàn phiếu | Frontend làm theo API (một ô Giảm giá ở phần tổng) | Chọn: giữ theo API, hoặc thêm `discountAmount` vào `RevenueItem` |
+| G3 | Panel tác động trong canvas hiển thị "Số dư sau khi thu", `TransactionPreview` không có | Frontend bỏ dòng này (không tự tính số dư ở client) | Thêm `accountBalanceAfter` vào `TransactionPreview` |
+| G4 | Preview không trả `lineAmount` từng dòng | Frontend hiển thị Thành tiền theo dòng là số ước tính (số lượng × đơn giá), tổng và Net lấy từ server | Trả `items[].lineAmount` trong preview |
+
 ## Khoảng trống giữa màn hình UX và hợp đồng này
 
 Các màn hình `ux/14`, `ux/15` đã yêu cầu những thứ dưới đây mà hợp đồng **chưa có**. Cần bổ sung trước khi nối giao diện:

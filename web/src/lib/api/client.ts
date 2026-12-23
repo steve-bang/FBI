@@ -5,13 +5,19 @@
  *  - Lệnh ghi gửi Idempotency-Key
  *  - Tiền là chuỗi decimal, không parse thành number
  */
+export interface FieldError {
+  field: string; // đường dẫn JSON, ví dụ items[0].unitPrice
+  code: string;
+  message?: string;
+}
+
 export interface ProblemDetails {
   type?: string;
   title: string;
   status: number;
   detail?: string;
   code?: string;
-  errors?: Record<string, string[]>;
+  errors?: FieldError[];
   traceId?: string;
 }
 

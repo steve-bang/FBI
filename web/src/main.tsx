@@ -18,6 +18,16 @@ const queryClient = new QueryClient({
   },
 });
 
+async function start() {
+  // VITE_MOCK=1 npm run dev  -> chạy với API giả (msw) khi backend chưa có
+  if (import.meta.env.DEV && import.meta.env.VITE_MOCK === '1') {
+    const { worker } = await import('./mocks/browser');
+    await worker.start({ onUnhandledFrame: 'bypass' });
+  }
+  render();
+}
+
+function render() {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
@@ -27,3 +37,6 @@ createRoot(document.getElementById('root')!).render(
     </QueryClientProvider>
   </StrictMode>,
 );
+}
+
+void start();
