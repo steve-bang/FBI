@@ -1,0 +1,20 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-23T00:45:00Z" },
+  "title": "Màn hình lõi: Danh sách doanh thu",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "RevenueList.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 960, "title": "1. Danh sách doanh thu" },
+    "RevenueListEmpty.dc.html": { "x": 1560, "y": 0, "w": 1440, "h": 820, "title": "2. Danh sách doanh thu - không có kết quả lọc" }
+  },
+  "order": ["RevenueList.dc.html", "RevenueListEmpty.dc.html"],
+  "notes": {
+    "title": { "x": 0, "y": -300, "text": "Canvas 5 · SCR-REV-001 Danh sách doanh thu", "kind": "title1", "maxW": 3000 },
+    "status": {
+      "x": 3080, "y": 0, "w": 380,
+      "text": "Trạng thái: ĐỀ XUẤT, chờ duyệt.\n\nTheo docs/ux/14 Phần II. 6 thẻ tổng hợp tính cùng bộ lọc, chỉ giao dịch đã ghi nhận. Bản nháp không vào tổng và có chú thích.\n\nSố mẫu khớp nhau: Net 57.000.000 − Đã thu 48.000.000 = Còn phải thu 9.000.000 (trong đó quá hạn 5.000.000).\n\nBản 2: lọc không có kết quả, có nút Xóa bộ lọc (AC-RV-10).\n\nCần anh xem: cột hiển thị mặc định, bộ lọc nằm một hàng, ba badge xếp dọc trong một ô.\n\nDữ liệu là dữ liệu mẫu.",
+      "size": "m", "fill": "orange"
+    }
+  }
+}

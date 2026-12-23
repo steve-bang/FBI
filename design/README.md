@@ -8,5 +8,6 @@ Mã nguồn các Design canvas (bản xem chính là artifact trên claude.ai). 
 | canvas-2-create-revenue | SCR-REV-002 Tạo doanh thu (bình thường, lỗi thu vượt Net) |
 | canvas-3-revenue-detail | SCR-REV-003 Chi tiết doanh thu (đã ghi nhận, đã đảo) |
 | canvas-4-create-payment | SCR-FIN-005 Ghi nhận thu tiền (phân bổ đủ, thu thừa thành tín dụng) |
+| canvas-5-revenue-list | SCR-REV-001 Danh sách doanh thu (đầy đủ, không có kết quả lọc) |
 
-Chưa làm: Tổng quan, Danh sách doanh thu. Cần `support.js` của Design canvas để mở trực tiếp các file `.dc.html`.
+Chưa làm: Tổng quan. Cần `support.js` của Design canvas để mở trực tiếp các file `.dc.html`.
