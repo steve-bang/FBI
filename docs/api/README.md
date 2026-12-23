@@ -55,6 +55,16 @@ python3 tools/gen_api_summary.py      # sinh lại endpoints.md
 | G3 | Panel tác động trong canvas hiển thị "Số dư sau khi thu", `TransactionPreview` không có | Frontend bỏ dòng này (không tự tính số dư ở client) | Thêm `accountBalanceAfter` vào `TransactionPreview` |
 | G4 | Preview không trả `lineAmount` từng dòng | Frontend hiển thị Thành tiền theo dòng là số ước tính (số lượng × đơn giá), tổng và Net lấy từ server | Trả `items[].lineAmount` trong preview |
 
+### Khoảng trống phát hiện khi dựng màn Chi tiết doanh thu (2026-12-23, cần quyết định)
+
+| # | Khoảng trống | Hiện trạng | Đề xuất |
+| --- | --- | --- | --- |
+| G5 | `Revenue` chỉ có ID, thiếu trường hiển thị | Frontend giả định thêm: `customerName`, `categoryName`, `channelName`, `createdByName`, `period {label,status}`, `reversedBy {id,reference,reason,date}`, `collectedAmount`, `effectiveNetAmount`, `unappliedCreditAmount`; `LinkedPayment.reference` và `accountName` | Thêm vào schema `Revenue` và `LinkedPayment` (tên hiển thị do server trả, tránh tải cả danh sách khách hàng ở client) |
+| G6 | Chưa có lịch sử hoạt động | Frontend giả định `GET …/revenues/{id}/timeline` trả `{items:[{id,type,occurredAt,actorName,data}]}`; `type` là mã (Created, Posted, CollectionRecorded, Reversed, Cancelled), frontend tự dịch | Thêm endpoint (đã dự kiến ở vòng 2) |
+| G7 | Hộp thoại đảo cần hệ quả trước khi đảo | Frontend giả định `GET …/revenues/{id}/reverse-preview` trả `{collectedAmount, unappliedCreditAmount, customerName, warnings}` | Thêm endpoint; một endpoint cho từng loại giao dịch |
+| G8 | **Lỗ hổng nghiệp vụ:** đảo doanh thu đã thu tiền nhưng **không có khách hàng** (khách lẻ) thì tín dụng chưa áp dụng gắn cho ai? | Chưa có quy tắc. Preview trả `warnings` để hiển thị | Chọn: bắt buộc có khách hàng khi tạo doanh thu có thu tiền, hoặc chặn đảo cho đến khi có khách, hoặc tạo "Khách lẻ" mặc định. Cần quyết định cùng kế toán (liên quan C1 ở doc 11) |
+| G9 | Chứng từ đính kèm | OpenAPI chưa có endpoint tệp đính kèm; màn hình chưa hiển thị khối Chứng từ, chỉ có badge `documentStatus` | Thêm nhóm Attachments (`FileUpload`, ux/12 B1) |
+
 ## Khoảng trống giữa màn hình UX và hợp đồng này
 
 Các màn hình `ux/14`, `ux/15` đã yêu cầu những thứ dưới đây mà hợp đồng **chưa có**. Cần bổ sung trước khi nối giao diện:

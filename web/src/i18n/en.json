@@ -15,13 +15,27 @@
     "loading": "Loading…",
     "comingSoon": "This screen will be built from the design canvas.",
     "remove": "Remove",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "close": "Close",
+    "retry": "Retry"
   },
   "status": {
-    "Draft": "Draft",
-    "Posted": "Posted",
-    "Reversed": "Reversed",
-    "Unapplied": "Unapplied"
+    "transaction": {
+      "Draft": "Draft",
+      "PendingApproval": "Pending approval",
+      "Approved": "Approved",
+      "Posted": "Posted",
+      "Reversed": "Reversed",
+      "Cancelled": "Cancelled"
+    },
+    "payment": {
+      "Unpaid": "Unpaid",
+      "PartiallyPaid": "Partially paid",
+      "Paid": "Paid",
+      "Unapplied": "Unapplied",
+      "Reversed": "Reversed",
+      "NotApplicable": "Not applicable"
+    }
   },
   "form": {
     "select": "Select…",
@@ -124,6 +138,81 @@
       "BankTransfer": "Bank transfer",
       "EWallet": "E-wallet",
       "Card": "Card"
+    },
+    "doc": {
+      "Present": "Documents complete",
+      "Missing": "Documents missing"
+    },
+    "debt": {
+      "Open": "Open",
+      "PartiallySettled": "Partially settled",
+      "Settled": "Settled",
+      "Disputed": "Disputed",
+      "WrittenOff": "Written off",
+      "Cancelled": "Cancelled"
+    },
+    "timeline": {
+      "Created": "Draft created",
+      "Posted": "Revenue posted",
+      "CollectionRecorded": "Collected {{amount}} into {{account}}",
+      "Reversed": "Revenue reversed",
+      "Cancelled": "Draft cancelled"
+    },
+    "detail": {
+      "notFound": "Revenue not found",
+      "notFoundHint": "It does not exist or you do not have access.",
+      "loadError": "Could not load revenue",
+      "backToList": "Back to revenue list",
+      "versionConflict": "Someone else just changed this transaction. Reload to see the latest.",
+      "reversedBy": "Reversed by {{ref}} on {{date}}",
+      "reason": "Reason: {{reason}}.",
+      "reversedBanner": "The original is kept, not deleted.",
+      "creditBanner": "The collected amount stays in the account and becomes unapplied credit for {{customer}}: {{amount}}.",
+      "period": "Period {{label}}",
+      "reverse": "Reverse revenue",
+      "cancelDraft": "Cancel draft",
+      "recordCollection": "Record payment",
+      "info": "Revenue information",
+      "recognizedOn": "Recognition date",
+      "items": "Line items",
+      "analysis": "Financial breakdown",
+      "adjustments": "Returns, adjustments",
+      "reversalLine": "Reversed by {{ref}}",
+      "effective": "Effective amount",
+      "collected": "Collected",
+      "collectedReversed": "0 ({{credit}} became credit)",
+      "outstanding": "Receivable",
+      "collectionDebt": "Collection and receivable",
+      "progress": "Collection progress",
+      "collectionCount": "Collections",
+      "lastCollection": "Last collection",
+      "debtBalance": "Receivable balance",
+      "debtStatus": "Receivable status",
+      "debtClosedByReversal": "Closed by reversal",
+      "date": "Date",
+      "code": "Code",
+      "allocated": "Allocated amount",
+      "status": "Status",
+      "released": "0 (allocation released)",
+      "history": "Activity history",
+      "historyNote": "History is read-only.",
+      "historyError": "Could not load history.",
+      "audit": "Audit information",
+      "createdBy": "Created by",
+      "updatedAt": "Updated",
+      "version": "Version"
+    },
+    "reverseDlg": {
+      "title": "Reverse {{ref}}",
+      "desc": "The original is kept and a linked reversal is created. This cannot be undone.",
+      "confirm": "Reverse revenue",
+      "previewError": "Could not load the consequences. Try again later.",
+      "reversesRevenue": "Revenue reversed",
+      "paymentStays": "Collected cash stays in the account",
+      "credit": "Becomes unapplied credit for {{customer}}",
+      "noRefund": "This does not refund the customer. To return the money, create a separate refund payment.",
+      "reason": "Reason",
+      "reasonHint": "At least 3 characters. Recorded in history."
     }
   }
 }

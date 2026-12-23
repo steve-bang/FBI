@@ -6,6 +6,7 @@ React 19 + TypeScript strict + Vite (SPA), theo `docs/05` §5 và ADR-0001..0008
 ```bash
 cd web
 npm ci
+npm run dev:mock   # API giả (msw) theo openapi.yaml, dùng khi backend chưa có
 npm run dev        # http://localhost:5173, proxy /v1 -> VITE_API_TARGET (mặc định http://localhost:5000)
 npm run typecheck && npm run lint && npm test && npm run build
 ```
@@ -27,6 +28,9 @@ npm run typecheck && npm run lint && npm test && npm run build
 - Không dùng `number`/`parseFloat` cho tiền (ESLint chặn `parseFloat`).
 - Trạng thái dùng mã chuẩn hóa, không suy từ nhãn. Phân biệt `0`, `null`, `N/A`.
 - Thiết kế tham chiếu: `design/canvas-*`. Danh sách component P0/P1: `docs/ux/12` §2.
+
+## Màn hình đã dựng
+- SCR-REV-002 Tạo doanh thu, SCR-REV-003 Chi tiết doanh thu (gồm đảo doanh thu). Chưa làm: Nhân bản, In, khối Chứng từ, Financial Journal drawer.
 
 ## Chưa làm
 Context Selector thật, auth, sinh client từ `docs/api/openapi.yaml`, Radix primitives (thêm khi dựng Dialog/Tabs), Storybook, Playwright.

@@ -15,13 +15,27 @@
     "loading": "Đang tải…",
     "comingSoon": "Màn hình này sẽ được dựng theo thiết kế canvas.",
     "remove": "Xóa",
-    "saving": "Đang lưu…"
+    "saving": "Đang lưu…",
+    "close": "Đóng",
+    "retry": "Thử lại"
   },
   "status": {
-    "Draft": "Nháp",
-    "Posted": "Đã ghi nhận",
-    "Reversed": "Đã đảo",
-    "Unapplied": "Chưa áp dụng"
+    "transaction": {
+      "Draft": "Nháp",
+      "PendingApproval": "Chờ duyệt",
+      "Approved": "Đã duyệt",
+      "Posted": "Đã ghi nhận",
+      "Reversed": "Đã đảo",
+      "Cancelled": "Đã hủy"
+    },
+    "payment": {
+      "Unpaid": "Chưa thu",
+      "PartiallyPaid": "Thu một phần",
+      "Paid": "Đã thu đủ",
+      "Unapplied": "Chưa áp dụng",
+      "Reversed": "Đã đảo",
+      "NotApplicable": "Không áp dụng"
+    }
   },
   "form": {
     "select": "Chọn…",
@@ -124,6 +138,81 @@
       "BankTransfer": "Chuyển khoản",
       "EWallet": "Ví điện tử",
       "Card": "Thẻ"
+    },
+    "doc": {
+      "Present": "Đủ chứng từ",
+      "Missing": "Thiếu chứng từ"
+    },
+    "debt": {
+      "Open": "Đang mở",
+      "PartiallySettled": "Đã tất toán một phần",
+      "Settled": "Đã tất toán",
+      "Disputed": "Đang tranh chấp",
+      "WrittenOff": "Đã xóa nợ",
+      "Cancelled": "Đã hủy"
+    },
+    "timeline": {
+      "Created": "Tạo bản nháp",
+      "Posted": "Ghi nhận doanh thu",
+      "CollectionRecorded": "Thu tiền {{amount}} vào {{account}}",
+      "Reversed": "Đảo doanh thu",
+      "Cancelled": "Hủy bản nháp"
+    },
+    "detail": {
+      "notFound": "Không tìm thấy doanh thu",
+      "notFoundHint": "Giao dịch không tồn tại hoặc anh không có quyền xem.",
+      "loadError": "Không tải được doanh thu",
+      "backToList": "Về danh sách doanh thu",
+      "versionConflict": "Giao dịch vừa được người khác thay đổi. Tải lại trang để xem bản mới nhất.",
+      "reversedBy": "Đã đảo bởi {{ref}} ngày {{date}}",
+      "reason": "Lý do: {{reason}}.",
+      "reversedBanner": "Bản gốc được giữ nguyên, không xóa.",
+      "creditBanner": "Khoản đã thu vẫn nằm trong tài khoản và chuyển thành tín dụng chưa áp dụng của {{customer}}: {{amount}}.",
+      "period": "Kỳ {{label}}",
+      "reverse": "Đảo doanh thu",
+      "cancelDraft": "Hủy bản nháp",
+      "recordCollection": "Ghi nhận thu tiền",
+      "info": "Thông tin doanh thu",
+      "recognizedOn": "Ngày ghi nhận",
+      "items": "Dòng hàng",
+      "analysis": "Phân tích tài chính",
+      "adjustments": "Trả hàng, điều chỉnh",
+      "reversalLine": "Đảo bởi {{ref}}",
+      "effective": "Số còn hiệu lực",
+      "collected": "Đã thu",
+      "collectedReversed": "0 ₫ ({{credit}} thành tín dụng)",
+      "outstanding": "Còn phải thu",
+      "collectionDebt": "Thu tiền và công nợ",
+      "progress": "Tiến độ thu",
+      "collectionCount": "Số lần thu",
+      "lastCollection": "Lần thu gần nhất",
+      "debtBalance": "Số dư công nợ",
+      "debtStatus": "Trạng thái công nợ",
+      "debtClosedByReversal": "Đã đóng do đảo",
+      "date": "Ngày",
+      "code": "Mã",
+      "allocated": "Số tiền phân bổ",
+      "status": "Trạng thái",
+      "released": "0 ₫ (đã gỡ phân bổ)",
+      "history": "Lịch sử hoạt động",
+      "historyNote": "Lịch sử chỉ đọc, không sửa hoặc xóa.",
+      "historyError": "Không tải được lịch sử.",
+      "audit": "Thông tin kiểm toán",
+      "createdBy": "Tạo bởi",
+      "updatedAt": "Cập nhật",
+      "version": "Phiên bản"
+    },
+    "reverseDlg": {
+      "title": "Đảo {{ref}}",
+      "desc": "Bản gốc được giữ nguyên và tạo một bản đảo liên kết. Không thể hoàn tác.",
+      "confirm": "Đảo doanh thu",
+      "previewError": "Không tải được hệ quả của việc đảo. Thử lại sau.",
+      "reversesRevenue": "Doanh thu bị đảo",
+      "paymentStays": "Khoản đã thu vẫn nằm trong tài khoản",
+      "credit": "Thành tín dụng chưa áp dụng của {{customer}}",
+      "noRefund": "Việc này không hoàn tiền cho khách. Muốn trả lại tiền, tạo khoản chi hoàn tiền riêng.",
+      "reason": "Lý do đảo",
+      "reasonHint": "Tối thiểu 3 ký tự. Được ghi vào lịch sử."
     }
   }
 }
