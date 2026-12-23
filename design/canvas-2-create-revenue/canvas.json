@@ -1,0 +1,20 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-22T11:30:00Z" },
+  "title": "Màn hình lõi: Tạo doanh thu",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "CreateRevenue.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1890, "title": "1. Tạo doanh thu - bán chịu, thu một phần" },
+    "CreateRevenueError.dc.html": { "x": 1560, "y": 0, "w": 1440, "h": 1890, "title": "2. Tạo doanh thu - lỗi thu vượt Net" }
+  },
+  "order": ["CreateRevenue.dc.html", "CreateRevenueError.dc.html"],
+  "notes": {
+    "title": { "x": 0, "y": -300, "text": "Canvas 2 · SCR-REV-002 Tạo doanh thu", "kind": "title1", "maxW": 3000 },
+    "status": {
+      "x": 3080, "y": 0, "w": 380,
+      "text": "Trạng thái: ĐỀ XUẤT, chờ duyệt.\n\nTheo docs/ux/14 Phần III. Giai đoạn 1: không có nút Gửi duyệt, không có thuế.\n\nBản 1: bán chịu, Net 10.000.000, thu 6.000.000, còn phải thu 4.000.000 (AC-REL-07).\nBản 2: thu 12.500.000 vượt Net, nút Ghi nhận bị khóa, tác động tài chính chưa tính.\n\nCần anh xem: thứ tự các section, vị trí Tác động tài chính, câu chữ lỗi.\n\nDữ liệu là dữ liệu mẫu.",
+      "size": "m", "fill": "orange"
+    }
+  }
+}

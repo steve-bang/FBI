@@ -1,0 +1,20 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-23T00:40:00Z" },
+  "title": "Màn hình lõi: Ghi nhận thu tiền",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "CreatePayment.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1500, "title": "1. Ghi nhận thu tiền - phân bổ đủ" },
+    "CreatePaymentCredit.dc.html": { "x": 1560, "y": 0, "w": 1440, "h": 1560, "title": "2. Ghi nhận thu tiền - thu thừa thành tín dụng" }
+  },
+  "order": ["CreatePayment.dc.html", "CreatePaymentCredit.dc.html"],
+  "notes": {
+    "title": { "x": 0, "y": -300, "text": "Canvas 4 · SCR-FIN-005 Ghi nhận thu tiền", "kind": "title1", "maxW": 3000 },
+    "status": {
+      "x": 3080, "y": 0, "w": 380,
+      "text": "Trạng thái: ĐỀ XUẤT, chờ duyệt.\n\nTheo docs/ux/15 Phần III. Giai đoạn 1: không có Lưu nháp, không có Gửi duyệt.\n\nBản 1: thu 6.000.000 phân bổ 5.000.000 cho REV-0131 (quá hạn) và 1.000.000 cho REV-0142. Chưa phân bổ 0.\nBản 2: thu 12.000.000, phân bổ 9.000.000, 3.000.000 thành tín dụng chưa áp dụng (AC-PM-42), không ghi doanh thu.\n\nKhoản của giao dịch đã đảo bị vô hiệu (AC-PM-45). Preview luôn ghi Doanh thu không thay đổi.\n\nCần anh xem: chính sách thu thừa (giữ tín dụng hay chặn) đang vẽ theo giữ tín dụng.\n\nDữ liệu là dữ liệu mẫu.",
+      "size": "m", "fill": "orange"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# Design canvases
+
+Mã nguồn các Design canvas (bản xem chính là artifact trên claude.ai). Trạng thái: ĐỀ XUẤT, chờ duyệt. Dữ liệu trong ví dụ là dữ liệu mẫu.
+
+| Thư mục | Nội dung |
+|---|---|
+| canvas-1-foundation | Nền tảng: màu, chữ, nút, ô nhập, thành phần tài chính, phản hồi |
+| canvas-2-create-revenue | SCR-REV-002 Tạo doanh thu (bình thường, lỗi thu vượt Net) |
+| canvas-3-revenue-detail | SCR-REV-003 Chi tiết doanh thu (đã ghi nhận, đã đảo) |
+| canvas-4-create-payment | SCR-FIN-005 Ghi nhận thu tiền (phân bổ đủ, thu thừa thành tín dụng) |
+
+Chưa làm: Tổng quan, Danh sách doanh thu. Cần `support.js` của Design canvas để mở trực tiếp các file `.dc.html`.

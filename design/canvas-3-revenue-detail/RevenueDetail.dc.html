@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Chi tiết doanh thu REV-0142</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="ds.css">
+</head><body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.app{display:flex;width:1440px;height:1700px;background:var(--color-background-primary)}
+.side{width:240px;flex:none;background:var(--color-surface-default);border-right:1px solid var(--color-border-default);padding:16px 12px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;font-weight:600;font-size:15px}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--primitive-brand-600);display:block}
+.nv{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:var(--radius-md);color:var(--color-text-secondary);font-size:14px;font-weight:500}
+.nv.on{background:var(--color-surface-selected);color:var(--color-text-link)}
+.sub{padding:2px 0 4px 36px;font-size:13px}.sub span{display:block;padding:6px 10px;border-radius:var(--radius-md);color:var(--color-text-secondary)}
+.sub span.on{color:var(--color-text-link);font-weight:500}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:56px;flex:none;background:var(--color-surface-default);border-bottom:1px solid var(--color-border-default);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.ctx{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--color-border-input);border-radius:var(--radius-md);font-size:14px;font-weight:500}
+.av{width:32px;height:32px;border-radius:50%;background:var(--primitive-brand-100);color:var(--primitive-brand-700);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.content{padding:24px 32px 32px;display:flex;flex-direction:column;gap:20px}
+.crumb{font-size:13px;color:var(--color-text-secondary)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.ph h1{font-size:24px;line-height:32px;font-weight:600}
+.ph p{font-size:14px;color:var(--color-text-secondary);margin-top:2px}
+.cols{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.sc{background:var(--color-surface-default);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--shadow-xs)}
+.sc h2{font-size:16px;line-height:24px;font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.g2 .field,.f2{width:auto}
+.full{grid-column:1/-1}
+.input .grow{flex:1}
+.lines th{font-size:12px;padding:8px 10px}.lines td{height:56px;padding:0 10px;font-size:13px}
+.lines .input{height:36px}
+.sum{margin-left:auto;width:300px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.sum div{display:flex;justify-content:space-between}.sum .net{border-top:1px solid var(--color-border-strong);padding-top:8px;font-weight:600;font-size:16px}
+.sticky{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px}
+.al-mini{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--status-danger-fg)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--color-surface-default);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);padding:16px 24px}
+.tl{display:flex;flex-direction:column;gap:0}.tl .it{display:flex;gap:12px;padding-bottom:16px;position:relative}
+.tl .it:not(:last-child)::before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:1px;background:var(--color-border-default)}
+.tl .dot{width:24px;height:24px;border-radius:50%;background:var(--color-surface-muted);color:var(--color-text-secondary);display:flex;align-items:center;justify-content:center;flex:none}
+.kv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 24px}.kv .k{font-size:12px;color:var(--color-text-secondary)}.kv .v{font-size:14px;font-weight:500;margin-top:2px}
+.bd{display:flex;flex-direction:column}.bd .r{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid var(--color-border-subtle);font-size:14px}
+.bd .r.t{font-weight:600;border-top:1px solid var(--color-border-strong);border-bottom:0}
+.bd a,.lk{color:var(--color-text-link);font-size:12px;text-decoration:underline;text-underline-offset:3px;margin-left:12px;font-weight:400}
+.prog{height:10px;border-radius:5px;background:var(--color-surface-muted);overflow:hidden}.prog i{display:block;height:100%;background:var(--primitive-brand-600)}
+.ban{display:flex;gap:12px}
+</style>
+</helmet>
+<div class="app">
+ <aside class="side">
+  <div class="brand"><i></i>Business Financial OS</div>
+  <div class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Tổng quan</span></div><div class="nv on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg><span>Doanh thu</span></div><div class="sub"><span class="on">Tạo doanh thu</span></div><div class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M16 17h6v-6"/><path d="m22 17-8.5-8.5-5 5L2 7"/></svg><span>Chi phí</span></div><div class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Tài chính</span></div><div class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span>Báo cáo</span></div><div class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Cài đặt</span></div>
+ </aside>
+ <div class="main">
+  <header class="top">
+   <div class="ctx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>Sang Auto · Cửa hàng mặc định<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="m6 9 6 6 6-6"/></svg></div>
+   <div class="row" style="gap:16px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" class="ic ic-lg" style="width:20px;height:20px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><div class="av">PS</div></div>
+  </header>
+  <div class="content">
+   <div class="crumb">Doanh thu / REV-0142</div>
+   
+   <div class="ph"><div><div class="row" style="gap:12px;flex-wrap:nowrap"><h1>REV-0142</h1><span class="amt" style="font-size:24px;line-height:32px;font-weight:600">10.000.000 ₫</span></div>
+     <div class="row" style="gap:8px;margin-top:8px"><span class="badge b-success"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Đã ghi nhận</span><span class="badge b-info"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></svg>Thu một phần</span><span class="badge b-success"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>Đủ chứng từ</span><span class="badge b-brand">Sang Auto · Cửa hàng mặc định</span><span class="badge b-neutral">Kỳ 12/2026 · Đang mở</span></div></div>
+     <div class="row" style="gap:8px;flex-wrap:nowrap"><button class="btn btn-secondary btn-icon" aria-label="In"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="btn btn-secondary">Thêm<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="m6 9 6 6 6-6"/></svg></button><button class="btn btn-primary">Ghi nhận thu tiền</button></div></div>
+   <div class="cols">
+    <div class="col" style="gap:20px">
+     <section class="sc"><h2>Thông tin doanh thu</h2>
+      <div class="kv">
+       <div><div class="k">Ngày giao dịch</div><div class="v">22/12/2026</div></div><div><div class="k">Ngày ghi nhận</div><div class="v">22/12/2026</div></div><div><div class="k">Loại doanh thu</div><div class="v">Doanh thu hoạt động</div></div>
+       <div><div class="k">Khách hàng</div><div class="v">Khách hàng A</div></div><div><div class="k">Danh mục</div><div class="v">Bán phụ kiện ô tô</div></div><div><div class="k">Kênh</div><div class="v">TikTok Shop</div></div>
+       <div style="grid-column:1/-1"><div class="k">Mô tả</div><div class="v" style="font-weight:400">Bán bộ mâm 18 inch và công lắp đặt</div></div>
+      </div></section>
+     <section class="sc"><h2>Dòng hàng</h2>
+      <table class="tbl"><thead><tr><th>Mô tả</th><th class="r">Số lượng</th><th class="r">Đơn giá</th><th class="r">Giảm giá</th><th class="r">Thành tiền</th></tr></thead><tbody>
+       <tr><td>Bộ mâm xe 18 inch</td><td class="r tnum">2</td><td class="r amt">4.500.000 ₫</td><td class="r nul">—</td><td class="r amt">9.000.000 ₫</td></tr>
+       <tr><td>Công lắp đặt</td><td class="r tnum">1</td><td class="r amt">1.200.000 ₫</td><td class="r amt">200.000 ₫</td><td class="r amt">1.000.000 ₫</td></tr></tbody></table></section>
+     <section class="sc"><h2>Phân tích tài chính</h2>
+      <div class="bd ">
+       <div class="r"><span>Tổng trước giảm giá<a class="lk">Xem bút toán</a></span><span class="amt">10.200.000 ₫</span></div>
+       <div class="r"><span>Giảm giá</span><span class="amt">−200.000 ₫</span></div>
+       <div class="r"><span>Trả hàng, điều chỉnh</span><span class="amt nul">0 ₫</span></div>
+       <div class="r t"><span>Net<a class="lk">Xem bút toán</a></span><span class="amt">10.000.000 ₫</span></div>
+       
+       <div class="r"><span>Đã thu<a class="lk">Xem bút toán</a></span><span class="amt">−6.000.000 ₫</span></div>
+       <div class="r t"><span>Còn phải thu</span><span class="amt">4.000.000 ₫</span></div>
+      </div></section>
+     <section class="sc"><h2>Thu tiền và công nợ</h2>
+      <div class="col" style="gap:8px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="lbl">Tiến độ thu</span><span class="amt">6.000.000 ₫ / 10.000.000 ₫ (60%)</span></div><div class="prog"><i style="width:60%"></i></div></div>
+      <div class="kv"><div><div class="k">Số lần thu</div><div class="v">1</div></div><div><div class="k">Lần thu gần nhất</div><div class="v">22/12/2026</div></div><div><div class="k">Hạn thanh toán</div><div class="v">19/01/2027</div></div>
+       <div><div class="k">Tuổi nợ</div><div class="v">Chưa đến hạn</div></div><div><div class="k">Số dư công nợ</div><div class="v amt">4.000.000 ₫</div></div><div><div class="k">Trạng thái công nợ</div><div class="v">Đang mở</div></div></div>
+      <table class="tbl"><thead><tr><th>Ngày</th><th>Mã</th><th>Tài khoản</th><th class="r">Số tiền phân bổ</th><th>Trạng thái</th></tr></thead><tbody>
+       <tr><td class="tnum">22/12/2026</td><td class="tnum">PAY-0087</td><td>Vietcombank VND</td><td class="r amt">6.000.000 ₫</td><td><span class="badge b-success"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Đã ghi nhận</span></td></tr></tbody></table></section>
+     <section class="sc"><h2>Chứng từ đính kèm</h2><div class="row" style="gap:12px"><span class="badge b-neutral">hoa-don-0142.pdf · 214 KB</span></div></section>
+    </div>
+    <aside class="sticky">
+     <div class="card"><h2 style="font-size:16px;line-height:24px;margin-bottom:16px">Lịch sử hoạt động</h2><div class="tl">
+      
+      <div class="it"><div class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></div><div><div class="lbl">Thu tiền 6.000.000 ₫ vào Vietcombank VND</div><div class="cap">22/12/2026 18:02 · Phạm Thanh Sang</div></div></div>
+      <div class="it"><div class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg></div><div><div class="lbl">Ghi nhận doanh thu</div><div class="cap">22/12/2026 18:02 · Phạm Thanh Sang</div></div></div>
+      <div class="it"><div class="dot"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" ><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><div><div class="lbl">Tạo bản nháp</div><div class="cap">22/12/2026 17:58 · Phạm Thanh Sang</div></div></div></div>
+      <p class="cap">Lịch sử chỉ đọc, không sửa hoặc xóa.</p></div>
+     <div class="card"><h2 style="font-size:16px;line-height:24px;margin-bottom:12px">Thông tin kiểm toán</h2><div class="bd"><div class="r"><span class="nul">Tạo bởi</span><span>Phạm Thanh Sang</span></div><div class="r"><span class="nul">Cập nhật</span><span class="tnum">22/12/2026 18:02</span></div><div class="r"><span class="nul">Phiên bản</span><span class="tnum">3</span></div><div class="r" style="border-bottom:0"><span class="nul">Sổ bút toán</span><a class="lk" style="margin:0">Xem Financial Journal</a></div></div></div>
+    </aside>
+   </div>
+ </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script></body></html>
