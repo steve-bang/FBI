@@ -118,7 +118,7 @@ FinancialAccount là nơi chứa tiền; số dư tính từ giao dịch Posted,
 | Transfer | FromAccountId, ToAccountId, Amount, FeeAmount?, FxRate?, Date, Status | Hai tài khoản cùng Business; không tạo Revenue/Expense; phí là Expense riêng |
 | Reconciliation | AccountId, PeriodId, StatementBalance, ReconciledBalance, Difference, Status | Đánh dấu giao dịch đã đối soát; giao dịch đã đối soát không xóa nếu không có điều chỉnh |
 
-AccountType: Cash, Bank, EWallet, PaymentGateway, OtherFinancialAccount.
+AccountType: Cash, Bank, EWallet, PaymentGateway, Other.
 
 ## 5. Revenue
 

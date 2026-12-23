@@ -1,6 +1,7 @@
 # 11 — Đề xuất phương án cho các quyết định đang treo
 
-> **Trạng thái:** ĐỀ XUẤT, chờ Steve duyệt. Ngày soạn 2026-12-23.
+> **Trạng thái:** Steve duyệt "làm đi" ngày 2026-12-23. Các mục tôi đề xuất được coi là chốt tạm, trừ Q11, Q20 và C1 vẫn cần kế toán xác nhận.
+> **Đã áp dụng vào tài liệu:** EC-REV-08, TC-REV-10, OpenAPI `reverseRevenue` (bỏ `has_active_payments`), docs/02 §4 AccountType. Bảng component P0/P1 đã có sẵn ở `ux/12` §2 (P0: SearchInput, DropdownMenu, Tabs, Separator, SegmentedControl, FileUpload/AttachmentList, PaymentAllocation, FinancialStatusBadge, Alert, AccountBalanceCard; còn lại P1).
 > **Phạm vi:** các mục chờ duyệt sau khi có ADR, OpenAPI và 6 canvas thiết kế (`design/`).
 > **Cách đọc:** mỗi mục có phương án đề xuất, phương án thay thế và cái giá của nó. Cột "Ai chốt" cho biết có cần người ngoài Steve (kế toán) hay không. Tôi đã cố nêu rõ chỗ tôi **không chắc** thay vì mặc định đề xuất là đúng.
 

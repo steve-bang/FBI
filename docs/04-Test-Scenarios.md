@@ -82,7 +82,7 @@ Revenue, Expense, Gross Profit, Operating Profit, Net Profit, Cash Flow, AR, AP,
 | TC-REV-07 | P0 | Nhận tiền đặt cọc | Deposit 5.000.000, chưa giao hàng | Cash +5.000.000, Customer Advance Liability +5.000.000, Revenue = 0 | REV-S06 |
 | TC-REV-08 | P1 | Giao hàng sau đặt cọc | Giao một phần theo giá trị 3.000.000 | Chuyển 3.000.000 từ Customer Advance sang Revenue; 2.000.000 còn là nghĩa vụ | REV-S06 |
 | TC-REV-09 | P0 | Doanh thu nhiều kênh | Direct 20.000.000, Facebook 10.000.000, Marketplace 30.000.000 | Total Gross 60.000.000; báo cáo tách theo Revenue Channel; phí nền tảng ghi riêng | REV-S07 |
-| TC-REV-10 | P0 | Hủy Revenue đã Posted có Payment | Revenue Posted và Payment đã ghi | Tạo Reversal tham chiếu bản gốc; đảo công nợ và biến động tiền liên quan; không xóa lịch sử | REV-S08 |
+| TC-REV-10 | P0 | Hủy Revenue đã Posted có Payment | Revenue Posted và Payment đã ghi | Tạo Reversal tham chiếu bản gốc; công nợ phải thu về 0; Payment vẫn Posted, phân bổ được gỡ, số tiền thành Unapplied Credit của khách; số dư tài khoản không đổi; không xóa lịch sử | REV-S08 |
 | TC-REV-11 | P0 | Revenue không có Category | Bỏ trống Revenue Category | Bị chặn khi lưu | REV-006 |
 | TC-REV-12 | P0 | Một Payment cho nhiều Revenue | Thu 6.000.000 cho hai hóa đơn 3.000.000 và 5.000.000 | Phân bổ 3.000.000 và 3.000.000; hóa đơn thứ hai còn 2.000.000; Cash +6.000.000 | AR-S02 |
 | TC-REV-13 | P1 | Doanh thu tài chính và thu nhập khác | Financial Income 1.000.000 | Không gộp vào doanh thu hoạt động; hiển thị ở Profit Before Tax | REV-010 |

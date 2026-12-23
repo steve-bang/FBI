@@ -544,7 +544,9 @@ paths:
       summary: Đảo doanh thu đã ghi nhận
       description: |
         Tạo bản đảo (`reversalOfId` trỏ về bản gốc); bản gốc chuyển `Reversed`. Bắt buộc `reason`.
-        Nếu doanh thu còn Payment đã phân bổ, trả `422 has_active_payments` kèm danh sách Payment phải đảo trước.
+        Nếu doanh thu đã có Payment phân bổ: Payment **giữ nguyên Posted** (tiền vẫn nằm trong tài khoản), các phân bổ được gỡ
+        và số đã thu thành Unapplied Credit của khách hàng (EC-REV-08, EC-PAY-08). Số dư tài khoản không đổi.
+        Muốn trả tiền cho khách thì tạo chi tiền hoàn riêng. Client nên gọi trước endpoint xem hệ quả để hiển thị trong hộp thoại.
         Kỳ đã đóng: tạo Adjustment ở kỳ đang mở (Giai đoạn 2).
       x-permission: revenue.reverse
       parameters:
